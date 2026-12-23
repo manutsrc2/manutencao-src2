@@ -16,7 +16,7 @@ a{color:var(--zf)}
 header{background:var(--top);color:#fff;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
 header b{padding:14px 0;font-size:17px}
 nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
-nav a{color:#cfdcf0;text-decoration:none;padding:14px 12px;border-bottom:3px solid transparent}
+nav a{display:inline-flex;align-items:center;gap:7px;color:#cfdcf0;text-decoration:none;padding:14px 12px;border-bottom:3px solid transparent}
 nav a:hover{color:#fff}nav a[aria-current=page]{color:#fff;border-color:#22b8f0}
 header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
 main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
@@ -24,12 +24,12 @@ h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0}
 p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
 .pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
-.cards a{display:block;padding:20px;text-decoration:none;color:inherit}
+.cards a{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start;padding:20px;text-decoration:none;color:inherit}
 .cards a:hover{border-color:var(--zf)}.cards h2{color:var(--zf);margin-bottom:6px}
 .busca{display:flex;gap:8px;margin:16px 0 10px}
 .busca input{flex:1;min-width:0;padding:13px 16px;border:2px solid var(--zf);border-radius:10px;background:var(--pn);font-size:18px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.fil select{padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);max-width:240px}
+.fil select{flex:1 1 180px;min-width:0;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)}
 .fil label{display:flex;gap:6px;align-items:center;padding:6px 4px}
 .bt{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:8px 14px;cursor:pointer}
 .bt.p{background:var(--zf);border-color:var(--zf);color:light-dark(#fff,#08182c);font-weight:600}
@@ -49,12 +49,16 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 th{text-align:left;color:var(--mut);font-weight:600}th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--ln);vertical-align:top}
 td.n{white-space:nowrap}
 .tag{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 8px;margin:0 4px 4px 0;font-size:14px}
-#login{position:fixed;inset:0;background:var(--top);display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+#login{position:fixed;inset:0;background:linear-gradient(#00102e calc(100% - max(25.5vw,230px)),#00102e00 calc(100% - max(15vw,135px))),#00102e url(onda.webp) center bottom/max(100%,900px) auto no-repeat;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
 #login form{background:var(--pn);border-radius:12px;padding:28px;width:min(380px,100%);display:grid;gap:14px}
 #login label{display:grid;gap:4px;font-size:14px}
 #login input{padding:11px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.fg.pn{padding:18px;margin-top:16px}.fg .s2{grid-column:1/-1}.fg label{display:block}.fg input:not([type=checkbox]),.fg select,.fg textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:inherit}
 .fg fieldset{border:1px solid var(--ln);border-radius:8px;margin:0;padding:8px 14px}.fg label.ck{padding:4px 0}#pJa:empty{display:none}.pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px}a.bt{text-decoration:none;color:inherit}a.bt.p{color:light-dark(#fff,#08182c)}
+.ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tl{width:44px;height:44px;flex:none;border-radius:12px;background:var(--top);display:inline-grid;place-items:center;font-size:21px}h1 .tl{width:40px;height:40px;font-size:19px}
+h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.capa{background:linear-gradient(#00102e 88px,#00102e00 145px),#00102e url(onda.webp) center bottom/max(100%,640px) auto no-repeat;color:#fff;border-radius:14px;padding:24px 28px clamp(140px,17vw,190px)}.capa h1{font-size:30px}.capa p{color:#d6e2f5}
 .er{color:var(--bad);font-size:14px}.er:empty{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
@@ -72,7 +76,7 @@ td.n{white-space:nowrap}
   <button type="button" class="lnk sm" id="lgM"></button>
 </form></div>
 <header><b>Manutenção SRC2</b>
-  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">Materiais</a><a href="#/pedidos">Pedidos de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
+  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartRadar</a><a href="#/pedidos">Pedidos de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
   <button id="sair" hidden>Sair</button></header>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main>
 <script>
@@ -81,6 +85,17 @@ const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"
 const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const plano=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim(),junto=s=>norm(s).replace(/[^a-z0-9]+/g,"");
 const DEP={"5900":"Almoxarifado da manutenção (5900)","5300":"Almoxarifado logístico (5300)","5902":"Depósito 5902"};
+/* ícones: desenho de cada seção e a cor dele (as cinco do ZF Way) */
+const ICO={"":["#fff","M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"],
+ materiais:["#35bdf5","M19.1 4.9A10 10 0 1 0 22 12M16.2 7.8A6 6 0 1 0 18 12M12 12l7.1-7.1M12 12h.01"],
+ pedidos:["#ffd21f","M2.5 4h2.6l2.5 11.5h10.8L20.5 8H6M9.5 20h.01M17 20h.01"],
+ historico:["#bd8bff","M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"],
+ orcamentos:["#2fe04a","M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"],
+ nomes:["#ff6b70","M4 4h16v12h-9l-5 4v-4H4zM8 8.5h8M8 12h5"],
+ planboard:["#35bdf5","M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 17h3"],
+ vazamentos:["#35bdf5","M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"]};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k][1]}"/></svg>`,tile=k=>`<span class="tl" style="color:${ICO[k][0]}">${ic(k)}</span>`,h1=(k,t)=>`<h1 class="ti">${tile(k)}${t}</h1>`;
+document.querySelectorAll("#nav a").forEach(a=>{const h=a.getAttribute("href");a.insertAdjacentHTML("afterbegin",ic(h.startsWith("#")?h.slice(2):"planboard"))});
 const TIPO={C:"Compra",B:"Compra de baixo valor",R:"Reparo"};
 
 /* ---------- nomes populares: cada linha é um grupo; o primeiro nome vira o tipo no filtro ---------- */
@@ -173,7 +188,7 @@ function grupo(t){for(const g of GRUPOS)if(g.m.some(m=>tem(t,m)))return g.n;retu
 /* ---------- nomes que a equipe cadastra ---------- */
 const semBanco=()=>location.search==="?local"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function lerNomes(F){const s=await F.getDocs(F.collection(F.fdb,"nomes"));NOMES=s.docs.map(d=>({id:d.id,...d.data()}));montar()}
-function telaNomes(ini="",msg=""){$("pg").innerHTML=`<h1>Nomes populares</h1><p class="mut">Se a equipe chama a peça por um nome que a busca não conhece, cadastre aqui. Vale para todos, em português ou inglês.</p>
+function telaNomes(ini="",msg=""){$("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Se a equipe chama a peça por um nome que a busca não conhece, cadastre aqui. Vale para todos, em português ou inglês.</p>
   <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px"><label>Como a equipe chama<br><input id="nN" required maxlength="40" placeholder="lingueta" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)" value="${E(ini)}"></label>
   <label>Como está no cadastro (separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="atuador de porta, chave de segurança" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"></label>
   <div><button class="bt p">Salvar nome</button> <span id="nE" class="sm" role="status">${E(msg)}</span></div></form>
@@ -214,7 +229,7 @@ const CAR={"Elétrico":[["Tensão","tensao","24 VCC"],["Corrente","corrente","2 
 const ELET=/^(Inversor|Servo|Motor|Relé|Contator|Disjuntor|Fus[ií]|Fonte|CLP|IHM|Conector|Cabo|Botoeira|Encoder|Régua|Ventilador|Lâmpada|Bateria|Placa|Sensor|Cortina|Chave|Fim|Pressostato|Eletroválvula)/;
 
 function telaPedir(){const m=PRE;PRE=null;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
-  $("pg").innerHTML=`<h1>${m?"Pedir compra de item cadastrado":"Pedir item novo"}</h1><p class="mut">${m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache em Materiais e use “Pedir compra” nela."}</p>
+  $("pg").innerHTML=`${h1("pedidos",m?"Pedir compra de item cadastrado":"Pedir item novo")}<p class="mut">${m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache no PartRadar e use “Pedir compra” nela."}</p>
   <form id="fp" class="pn fg" novalidate>
   <label>Tipo de material<select id="pN" required>${op(["Elétrico","Mecânico"],m?ELET.test(m.g)?"Elétrico":m.g==="Outros"?"":"Mecânico":"","Escolha")}</select></label>
   ${t("pI","Item",m?m.d:"",'required maxlength="150" placeholder="Sensor indutivo M12"')}${t("pM","Modelo",m?(m.x.find(x=>/\d/.test(x)&&x!==m.f)||m.d).slice(0,120):"",'required maxlength="120" placeholder="BES 516-324-E3-C-S4"')}
@@ -260,7 +275,7 @@ function telaEnviar(p,av=""){const cp=corpo(p).replace(/(\r\n){3,}/g,"\r\n\r\n")
 
 let PABR=true;
 function telaPedidos(){const L=PEDS.filter(p=>!PABR||ST.indexOf(p.status)<2).sort((a,b)=>(PABR?["Alta","Média","Baixa"].indexOf(a.crit)-["Alta","Média","Baixa"].indexOf(b.crit):0)||b.em.localeCompare(a.em));
-  $("pg").innerHTML=`<h1>Pedidos de compra</h1><p class="mut">Peça já cadastrada: ache em <a href="#/materiais">Materiais</a> e use “Pedir compra”.</p>
+  $("pg").innerHTML=`${h1("pedidos","Pedidos de compra")}<p class="mut">Peça já cadastrada: ache no <a href="#/materiais">PartRadar</a> e use “Pedir compra”.</p>
   <div class="fil" style="margin-top:14px"><a class="bt p" href="#/pedir">Pedir item novo</a><label><input type="checkbox" id="pA"${PABR?" checked":""}> Só em aberto</label><span id="pM2" class="er" role="alert"></span></div>
   ${L.length?L.map(p=>`<div class="pn det" style="margin-bottom:10px;padding-top:14px"><div><b>${E(p.item)}</b> <span class="tag">Criticidade ${E(p.crit.toLowerCase())}</span><span class="tag">${p.tipo==="novo"?"Item novo":E(p.aa||"Cadastrado sem AA")}</span>
    <p class="sm">${E([p.mod,p.fab,"fornecedor "+p.forn,p.carac].filter(Boolean).join(" · "))}</p><p class="sm">Comprar <b>${p.qtd}</b>, mínimo ${p.min}${p.tipo==="existente"?`, saldo informado ${p.saldo}`:""}. ${E(p.maqs.map(maqTx).join("; "))}</p><p>${E(p.motivo)}</p>
@@ -319,24 +334,26 @@ const br=d=>d?d.split("-").reverse().join("/"):"sem data";
 const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},historico:{q:"",c:"",t:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
 const TELA={
- "":()=>{$("pg").innerHTML=`<h1>Portal da Manutenção</h1><p class="mut">Escolha para onde ir.</p><div class="cards">
-  <a class="pn" href="#/materiais"><h2>Busca de materiais</h2><p>Ache a peça pelo nome que você usa: código AA, local e saldo.</p></a>
-  <a class="pn" href="#/pedidos"><h2>Pedidos de compra</h2><p>Peça item novo ou reposição e avise o suprimentos.</p></a>
-  <a class="pn" href="#/historico"><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado, por quanto e com quem.</p></a>
-  <a class="pn" href="#/orcamentos"><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></a>
-  <a class="pn" href="#/nomes"><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></a>
-  <a class="pn" href="https://manutsrc2.github.io/planboard-src2/"><h2>PlanBoard</h2><p>Programação da manutenção.</p></a>
-  <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/"><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></a></div>
+ "":()=>{$("pg").innerHTML=`<div class="capa"><h1>Portal da Manutenção</h1><p>Peças, compras, orçamentos e programação da SRC2 em um só lugar.</p></div><div class="cards">
+  <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartRadar</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
+  <a class="pn" href="#/pedidos">${tile("pedidos")}<div><h2>Pedidos de compra</h2><p>Peça item novo ou reposição e avise o suprimentos.</p></div></a>
+  <a class="pn" href="#/historico">${tile("historico")}<div><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado, por quanto e com quem.</p></div></a>
+  <a class="pn" href="#/orcamentos">${tile("orcamentos")}<div><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></div></a>
+  <a class="pn" href="#/nomes">${tile("nomes")}<div><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></div></a>
+  <a class="pn" href="https://manutsrc2.github.io/planboard-src2/">${tile("planboard")}<div><h2>PlanBoard</h2><p>Programação da manutenção.</p></div></a>
+  <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/">${tile("vazamentos")}<div><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></div></a></div>
   <p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.</p>
   ${DONO?`<p class="sm" style="margin-top:12px"><button class="lnk" id="up">Atualizar dados</button><input type="file" id="arq" accept=".gz" hidden></p>`:""}`;
   if(DONO){$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}},
- materiais:()=>moldura("materiais","Busca de materiais","Ex.: pistão B080, rolamento 6205, AA03.207.253",s=>
+ materiais:()=>moldura("materiais","PartRadar","Ex.: pistão B080, rolamento 6205, AA03.207.253",s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="e" aria-label="Equipamento">${maqOp("materiais",s)}</select>
     <select data-k="t" aria-label="Tipo">${op([...GRUPOS.map(g=>g.n).sort((a,b)=>a.localeCompare(b,"pt")),"Outros"],s.t,"Todos os tipos")}</select>
     <select data-k="d" aria-label="Depósito">${op([...Object.entries(DEP),...(D.mat.some(m=>m.br)?[["barracao","Barracão"]]:[])],s.d,"Todos os depósitos")}</select>
     <label><input type="checkbox" data-k="s"${s.s?" checked":""}> Só com saldo</label>`),
  historico:()=>moldura("historico","Compras e reparos","Ex.: drive J010, bomba Smartflow, 4502872205",s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="e" aria-label="Equipamento">${maqOp("historico",s)}</select>
     <select data-k="t" aria-label="Tipo de registro">${op(Object.entries(TIPO),s.t,"Compras e reparos")}</select>
     <select data-k="a" aria-label="Ano">${op([...new Set(D.hist.map(h=>h.dt.slice(0,4)).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`),
  pedidos:telaPedidos,
@@ -344,12 +361,18 @@ const TELA={
  nomes:()=>{const q=NOVO;NOVO="";telaNomes(q)},
  orcamentos:()=>moldura("orcamentos","Orçamentos antigos","Ex.: Baralhas 2018, LF000478, laminadora",s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="e" aria-label="Equipamento">${maqOp("orcamentos",s)}</select>
     <select data-k="a" aria-label="Ano">${op([...new Set(D.orc.map(h=>h.a).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`)};
-function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`<h1>${tit}</h1>${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
+/* equipamentos que têm algum registro nesta busca, dentro da célula escolhida */
+const maqsDe=(k,o)=>k==="materiais"?[...o.m,...o.h.map(i=>D.hist[i].s)]:[o.s],naCel=(k,o,c)=>!c||(k==="materiais"?o.c.includes(c)||o.hc.includes(c):o.c===c);
+function maqOp(k,s){const u=new Set;for(const o of D[{materiais:"mat",historico:"hist",orcamentos:"orc"}[k]])if(naCel(k,o,s.c))for(const q of maqsDe(k,o))u.add(q);
+  const L=D.maq.filter(m=>u.has(m.s)&&(!s.c||m.c===s.c)).sort((a,b)=>(a.c||"~").localeCompare(b.c||"~")||a.n.localeCompare(b.n,"pt",{numeric:true}));if(!L.some(m=>m.s===s.e))s.e="";
+  return op(L.map(m=>[m.s,(s.c?[m.n,m.s]:[m.c,m.n,m.s]).filter(Boolean).join(" · ")]),s.e,L.length?"Todos os equipamentos":"Nenhum equipamento informado")}
+function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
   <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div><div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
-  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;res(k)});
-  $("lim").onclick=()=>{Object.assign(s,{q:"",c:"",t:"",a:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
+  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c")document.querySelector("[data-k=e]").innerHTML=maqOp(k,s);res(k)});
+  $("lim").onclick=()=>{Object.assign(s,{q:"",c:"",e:"",t:"",a:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
   res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
 
 /* sem resultado com todas as palavras: tira uma por vez (célula ou máquina primeiro) e avisa */
@@ -357,17 +380,18 @@ function achar(k){const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
   if(!L.length&&r.termos.length>1){const T=r.termos,nm=t=>t.maq?"a máquina "+t.maq.s:t.cel?"a célula "+t.cel.join(" ou "):t.cod?"o código "+t.cod.toUpperCase():`“${limpo(t.dir||t.pal)}”`;
     for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
   return{L,r}}
-function filtrar(k,s,termos){const r={termos};let L;
-  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.ok))
+function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).includes(s.e);let L;
+  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>eq(m)&&(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.ok))
       .map(m=>[m,nota(m,r.termos,(o,q)=>o.m.includes(q.s)?20:o.h.some(i=>D.hist[i].s===q.s)?12:o.c.includes(q.c)?6:0,cs)]).filter(x=>x[1]);
     L.sort((a,b)=>b[1]-a[1]||b[0].ok-a[0].ok||a[0].d.localeCompare(b[0].d,"pt"))}
-  else if(k==="historico"){L=D.hist.filter(h=>(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t)&&(!s.a||h.dt.startsWith(s.a))).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
-  else{L=D.orc.filter(h=>(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
+  else if(k==="historico"){L=D.hist.filter(h=>eq(h)&&(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t)&&(!s.a||h.dt.startsWith(s.a))).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
+  else{L=D.orc.filter(h=>eq(h)&&(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
   return L.map(x=>x[0])}
+const semEq=s=>{const c=MQ.get(s.e).c,n=c?D.mat.filter(m=>naCel("materiais",m,c)&&!maqsDe("materiais",m).some(q=>MQ.get(q)?.c===c)).length:0;return n?`<br>Outras ${n} peças da célula ${E(c)} não têm equipamento informado; para ver, escolha só a célula.`:""};
 function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],historico:["registro","registros"],orcamentos:["arquivo","arquivos"]}[k];
-  $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}`;
+  $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}${k==="materiais"&&s.e?semEq(s):""}`;
   $("rs").innerHTML=(L.length?{materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),historico:V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`,orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k](V):
-    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.t||s.a||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
+    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
   if($("mais"))$("mais").onclick=()=>{s.n+=80;res(k)}}
 const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.ok?"t":"z"}">${[m.ct&&m.ct.vale?`${m.ct.q} na contagem`:"",kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
