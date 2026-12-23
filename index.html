@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portal da Manutenção SRC2</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0c1016);--pn:light-dark(#fff,#151a22);--ink:light-dark(#1b2026,#e9ecef);--mut:light-dark(#56606b,#9aa5b0);--ln:light-dark(#dbe1ea,#28303c);--zf:light-dark(#0057b0,#6aadff);--top:#0b1e3a;--hl:light-dark(#fff1b8,#5a4708);--ok:light-dark(#11704b,#45d196);--bad:light-dark(#c12a22,#ff7a71);--soft:light-dark(#e8eff9,#1c2736)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--zf)}
+:focus-visible{outline:3px solid var(--zf);outline-offset:2px}
+header{background:var(--top);color:#fff;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+header b{padding:14px 0;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
+nav a{color:#cfdcf0;text-decoration:none;padding:14px 12px;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}nav a[aria-current=page]{color:#fff;border-color:#22b8f0}
+header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0}
+p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.cards a{display:block;padding:20px;text-decoration:none;color:inherit}
+.cards a:hover{border-color:var(--zf)}.cards h2{color:var(--zf);margin-bottom:6px}
+.busca{display:flex;gap:8px;margin:16px 0 10px}
+.busca input{flex:1;min-width:0;padding:13px 16px;border:2px solid var(--zf);border-radius:10px;background:var(--pn);font-size:18px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.fil select{padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);max-width:240px}
+.fil label{display:flex;gap:6px;align-items:center;padding:6px 4px}
+.bt{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:8px 14px;cursor:pointer}
+.bt.p{background:var(--zf);border-color:var(--zf);color:light-dark(#fff,#08182c);font-weight:600}
+.lnk{background:none;border:0;padding:0;color:var(--zf);text-decoration:underline;cursor:pointer}
+.info{margin:0 0 12px;color:var(--mut);font-size:14px}
+.it{margin-bottom:8px}
+.it>button{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;text-align:left;background:none;border:0;padding:12px 16px;cursor:pointer;border-radius:10px}
+.it>button:hover{background:var(--soft)}
+.it .nm{font-weight:600;overflow-wrap:anywhere}
+.it .qt{text-align:right;white-space:nowrap;font-weight:600}.z{color:var(--bad)}.t{color:var(--ok)}
+.it .ln{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.aa{font-family:Consolas,monospace;color:var(--ink)}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.det{padding:4px 16px 16px;border-top:1px solid var(--ln);display:grid;gap:14px}
+.det h3{font-size:14px;margin:12px 0 4px;color:var(--mut);font-weight:600}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600}th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+td.n{white-space:nowrap}
+.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 8px;margin:0 4px 4px 0;font-size:14px}
+#login{position:fixed;inset:0;background:var(--top);display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+#login form{background:var(--pn);border-radius:12px;padding:28px;width:min(380px,100%);display:grid;gap:14px}
+#login label{display:grid;gap:4px;font-size:14px}
+#login input{padding:11px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.er{color:var(--bad);font-size:14px}.er:empty{display:none}
+#st{margin:20px 0}#st:empty{display:none}
+@media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
+@media(max-width:560px){header{padding:0 12px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
+</style>
+</head>
+<body>
+<div id="login" hidden><form id="fm">
+  <div><h1>Portal da Manutenção</h1><p class="mut sm" id="lgTxt"></p></div>
+  <label>Código Z<input id="lgU" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="Z0000000"></label>
+  <label>Senha<input id="lgP" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+  <label id="lgP2W" hidden>Repita a senha<input id="lgP2" type="password" autocomplete="new-password" minlength="6"></label>
+  <button class="bt p" id="lgB">Entrar</button>
+  <div class="er" id="lgE" role="alert"></div>
+  <button type="button" class="lnk sm" id="lgM"></button>
+</form></div>
+<header><b>Manutenção SRC2</b>
+  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">Materiais</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
+  <button id="sair" hidden>Sair</button></header>
+<main><div id="st" class="mut" role="status"></div><div id="pg"></div></main>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const plano=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim(),junto=s=>norm(s).replace(/[^a-z0-9]+/g,"");
+const DEP={"5900":"Almoxarifado da manutenção (5900)","5300":"Almoxarifado logístico (5300)","5902":"Depósito 5902"};
+const TIPO={C:"Compra",B:"Compra de baixo valor",R:"Reparo"};
+
+/* ---------- nomes populares: cada linha é um grupo; o primeiro nome vira o tipo no filtro ---------- */
+const GRUPOS=`Chave de segurança / lingueta|lingueta,atuador de porta,chave de seguranca,chave mecanica,trava de seguranca,safety switch,interlock,door switch
+Cilindro / atuador|cilindro,atuador,pistao,=cilind,cil,=atuad,piston,cylinder,actuator
+Rolamento|rolamento,rolima,rolam,bearing
+Correia|correia,=corr,poly v,poliv,poli v,belt
+Eletroválvula|eletrovalvula,valvula solenoide,solenoide,valvula direcional,solenoid valve,solenoid
+Válvula|valvula,valv,eletrovalvula,registro,valve
+Cortina / barreira de luz|cortina de luz,barreira de luz,barreira,light curtain,light barrier
+Sensor indutivo|sensor indutivo,indutivo,sensor de proximidade,proximidade,sensor de presenca,proximity
+Sensor fotoelétrico|sensor fotoeletrico,fotoeletrico,fotocelula,sensor optico,sensor otico,photocell,photoelectric
+Sensor magnético|sensor magnetico,reed,sensor de cilindro,smt,sme,reed switch
+Pressostato|pressostato,sensor de pressao,chave de pressao,pressure switch
+Fim de curso|fim de curso,chave fim de curso,microswitch,micro switch,microchave,micro chave,chave limite,limit switch
+Sensor|sensor,=sens,detector
+Inversor / drive|inversor,drive,driver,inversor de frequencia,acionamento,simodrive,sinamics,conversor,inverter
+Servo motor|servo motor,servomotor,servo
+Motor|motor,motoredutor,motorredutor
+Relé|=rele,=reles,relay
+Contator|contator,contactor,contatora,chave magnetica
+Disjuntor|disjuntor,breaker,chave disjuntora
+Vedação|vedacao,retentor,gaxeta,o ring,oring,anel de vedacao,selo mecanico,raspador,=junta,seal,gasket
+Mangueira|mangueira,=mang,mangote,tubo flexivel,hose
+Conexão|conexao,conex,engate,niple,cotovelo,joelho,uniao,espigao,fitting
+Amortecedor|amortecedor,amort,batente,shock absorber
+Garra / castanha|garra,agarrador,castanha,mordente,mandibula,pinca,gripper,chuck,collet,placa de torno
+Grampo|grampo,clamp
+Fusível|fusivel,fusiv,fuse
+Fonte|fonte,fonte de alimentacao,power supply
+CLP|clp,plc,cpu,controlador
+IHM / painel|ihm,hmi,painel,=tela,display,monitor,touch
+Conector|conector,plug,tomada,conect,connector
+Cabo|=cabo,=cabos,chicote,cordao,cable
+Botoeira|botoeira,botao,cogumelo,chave seletora,comutador,push button,button
+Filtro|filtro,elemento filtrante,refil,filter
+Bomba|bomba,motobomba,pump
+Acoplamento|acoplamento,acopl,luva elastica,coupling
+Encoder|encoder,gerador de pulso,resolver
+Régua óptica|regua,regua optica,regua otica,transdutor linear,escala linear,linear scale
+Ventilador|ventilador,cooler,ventoinha,fan,exaustor
+Guia linear|guia linear,mini guia,patins,patim,trilho,linear guide
+Eixo árvore / spindle|eixo arvore,spindle,cabecote
+Fuso|=fuso,=fusos,parafuso de esfera,ball screw,ballscrew
+Ventosa|ventosa,suction cup,vacuum cup
+Engrenagem|engrenagem,pinhao,cremalheira,gear
+Polia|polia,pulley
+Corrente|corrente,emenda,chain
+Regulador de ar|lubrifil,unidade de conservacao,regulador de pressao,reguladora,regulador,preparacao de ar,regulator
+Lâmpada / sinaleiro|lampada,sinaleiro,giroflex,torre luminosa,led,lamp
+Bateria|bateria,pilha,battery
+Placa eletrônica|placa,cartao,modulo,board
+Mola|=mola,=molas,spring
+Parafuso|parafuso,paraf,prisioneiro,bolt,screw
+Indexador|indexador,pino indexador
+Graxa / óleo|graxa,lubrificante,=oleo,grease
+Manômetro|manometro,relogio de pressao,gauge
+Inserto / pastilha|inserto,pastilha,insert
+Broca|broca,drill`.split("\n").map(l=>{const[n,m]=l.split("|");return{n,m:m.split(",")}});
+const VAZIAS=new Set("de da do das dos para pra p com c e o a os as em no na um uma onde tem codigo aa preciso".split(" "));
+/* chave = nome sem "de/da/o"; "=" no começo do nome quer dizer palavra inteira (=corr não pode achar "corrente") */
+const limpo=s=>s.replace("=",""),chave=s=>{const w=limpo(s).split(" "),f=w.filter(x=>!VAZIAS.has(x));return f.join(" ")||w.join(" ")};
+let SIN=new Map,NOMES=[];
+function montar(){SIN=new Map;const poe=(k,L)=>SIN.set(k,{p:SIN.get(k)?.p||k,m:[...new Set([...(SIN.get(k)?.m||[]),...L])]});
+  GRUPOS.forEach(g=>g.m.forEach(m=>{poe(chave(m),g.m);SIN.get(chave(m)).p=m}));
+  NOMES.forEach(n=>{const k=plano(n.nome);if(!k)return;poe(chave(k),[k,...n.como.split(",").map(plano).filter(Boolean)]);SIN.get(chave(k)).p=k})}
+montar();
+/* palavra curta só vale inteira ("cil"); as demais valem como começo de palavra */
+const tem=(t,p)=>p[0]==="="?t.includes(" "+p.slice(1)+" "):p.length<4?t.includes(" "+p+" "):t.includes(" "+p);
+
+/* endereço do SAP por extenso: C3PCCX007 = Corredor 3, Prateleira C, Caixa 007. O que não segue o padrão fica como está */
+function ende(s){const t=s.toUpperCase().replace(/^\s+|\s+$/g,"");let m=/^C0?(\d)[-_ ]?(?:P([A-Z])[-_ ]?(?:CX[-_ ]?(\d+)|(?:GAN|GCH|GNCH)(\d+)|(\d+))?|GAV([A-Z])[-_ ]?(\d+)|(?:ARMA?|A)(\d)([A-Z]\d+)?|(?:GAN|GCH|GNCH)(\d+))( \(.*\))?$/.exec(t);
+  if(m)return["Corredor "+m[1],m[2]&&"Prateleira "+m[2]+(m[5]||""),m[3]&&"Caixa "+m[3],m[4]&&"Gancho "+m[4],m[6]&&"Gaveta "+m[6]+m[7],m[8]&&"Armário "+m[8],m[9]&&"Caixa "+m[9],m[10]&&"Gancho "+m[10]].filter(Boolean).join(", ")+(m[11]?m[11].toLowerCase():"");
+  m=/^A(\d+)P(\d+)(?:CX?([\d\/]+))?$/.exec(t);if(m)return`Armário ${m[1]}, Prateleira ${m[2]}`+(m[3]?`, Caixa ${m[3]}`:"");return s.trim()}
+const endeH=s=>{const e=ende(s);return E(e)+(e!==s.trim()?` <span class="mut">(${E(s.trim())})</span>`:"")};
+let D=null,VOC=[],CELS=new Set,MQ=new Map,LF=new Map,EU="",DONO=false;
+
+function preparar(d){D=d;MQ=new Map(d.maq.map(m=>[m.s,m]));LF=new Map(d.maq.filter(m=>m.l).map(m=>[+m.l.slice(2),m]));CELS=new Set(d.maq.map(m=>m.c).filter(Boolean));
+  const v=new Set,mk=(o,forte,resto)=>{o.F=" "+plano(forte)+" ";const r=plano(resto);o.T=o.F+r+" ";o.C=junto(forte)+"|"+junto(resto);o.T.split(" ").forEach(w=>{if(w.length>3&&!/\d/.test(w))v.add(w)})};
+  for(const m of d.mat){m.kq=m.k.reduce((s,k)=>s+(k[2]||0),0);m.sq=m.s.reduce((s,k)=>s+(k[3]||0),0);
+    m.hc=[...new Set(m.h.map(i=>d.hist[i][9]).filter(c=>CELS.has(c)&&!m.c.includes(c)))];
+    m.dp=new Set([...m.k.map(k=>k[3]),...m.s.map(s=>s[1])].filter(Boolean));
+    m.br=m.k.some(k=>/barrac/i.test(k[1]));if(m.br)m.dp.add("barracao");
+    mk(m,m.d,[m.a,m.t,m.f,m.n,...m.x,...m.k.flatMap(k=>[k[1],ende(k[1])]),...m.s.flatMap(s=>[s[2],ende(s[2])])].join(" "));m.g=grupo(m.F+plano(m.t)+" ")}
+  d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14]};mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j].join(" "));return o});
+  d.orc=d.orc.map(([p,f])=>{const x=d.pastas[p],m=MQ.get(x[1]);const o={p:x[0],f,s:x[1],c:m?m.c:"",mq:m?m.n:x[2],a:x[3]};o.F=" "+plano(f)+" ";o.T=o.F+plano(x[2]+" "+x[3]+" "+o.mq+" "+o.s+" "+o.c)+" ";o.C=junto(f);return o});
+  VOC=[...v]}
+function grupo(t){for(const g of GRUPOS)if(g.m.some(m=>tem(t,m)))return g.n;return "Outros"}
+
+/* ---------- nomes que a equipe cadastra ---------- */
+const semBanco=()=>location.search==="?local"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+async function lerNomes(F){const s=await F.getDocs(F.collection(F.fdb,"nomes"));NOMES=s.docs.map(d=>({id:d.id,...d.data()}));montar()}
+function telaNomes(ini="",msg=""){$("pg").innerHTML=`<h1>Nomes populares</h1><p class="mut">Se a equipe chama a peça por um nome que a busca não conhece, cadastre aqui. Vale para todos, em português ou inglês.</p>
+  <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px"><label>Como a equipe chama<br><input id="nN" required maxlength="40" placeholder="lingueta" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)" value="${E(ini)}"></label>
+  <label>Como está no cadastro (separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="atuador de porta, chave de segurança" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"></label>
+  <div><button class="bt p">Salvar nome</button> <span id="nE" class="sm" role="status">${E(msg)}</span></div></form>
+  <h2>Cadastrados pela equipe</h2><div class="pn tb" style="padding:4px 16px;margin:8px 0 24px">${NOMES.length?`<table><tr><th>Nome</th><th>Procura também</th><th>Quem</th><th></th></tr>${[...NOMES].sort((a,b)=>a.nome.localeCompare(b.nome,"pt")).map(n=>`<tr><td><b>${E(n.nome)}</b></td><td>${E(n.como)}</td><td>${E(n.por)}</td><td>${DONO||n.por===EU?`<button class="lnk" data-rm="${E(n.id)}">Remover</button>`:""}</td></tr>`).join("")}</table>`:'<p class="mut" style="padding:12px 0">Nenhum ainda.</p>'}</div>
+  <h2>Já vêm prontos</h2><div class="pn tb" style="padding:4px 16px;margin-top:8px"><table>${GRUPOS.map(g=>`<tr><td><b>${E(g.n)}</b></td><td>${E([...new Set(g.m.map(limpo))].join(", "))}</td></tr>`).join("")}</table></div>`;
+  const err=x=>$("nE").textContent=/permission/.test(x.code||"")?"Seu código Z não pode alterar os nomes.":"Não foi possível salvar: "+x.message;
+  $("fn").onsubmit=async e=>{e.preventDefault();const n={nome:$("nN").value.trim(),como:$("nC").value.trim(),por:EU};if(!plano(n.nome)||!plano(n.como)){$("nE").textContent="Preencha os dois campos.";return}
+    try{if(semBanco())NOMES.push({id:"x"+Date.now(),...n});else{const F=await conecta();await F.addDoc(F.collection(F.fdb,"nomes"),n);await lerNomes(F)}
+      montar();S.materiais={q:n.nome,c:"",t:"",d:"",s:false,n:40};telaNomes("",`“${n.nome}” salvo. A busca acha ${achar("materiais").L.length} materiais com esse nome.`)}catch(x){err(x)}};
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{try{if(semBanco())NOMES=NOMES.filter(n=>n.id!==b.dataset.rm);else{const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"nomes",b.dataset.rm));await lerNomes(F)}montar();telaNomes()}catch(x){err(x)}})}
+
+/* ---------- interpretar o que a pessoa digitou ---------- */
+function dist(a,b,mx){if(Math.abs(a.length-b.length)>mx)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];let mn=i;for(let j=1;j<=b.length;j++){q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));mn=Math.min(mn,q[j])}if(mn>mx)return 9;p=q}return p[b.length]}
+const celNova=t=>{const m=/^([a-j])(\d{2,3})$/.exec(t);if(!m)return[];const L=m[1].toUpperCase(),n=m[2];return[...new Set(n.length===3?[L+n]:n[0]==="0"?[L+n+"0"]:[L+"0"+n,L+n+"0"])].filter(c=>CELS.has(c))};
+const sing=t=>/oes$/.test(t)?t.slice(0,-3)+"ao":/[^s]s$/.test(t)&&t.length>4?t.slice(0,-1):t;
+function ler(q){const r={termos:[],notas:[]};
+  q=q.replace(/\b(?:aa)?\s?(\d\d)[.\s]?(\d{3})[.\s]?(\d{3})\b/ig,(s,a,b,c)=>{r.termos.push({cod:"aa"+a+b+c});return" "});
+  q=q.replace(/\blf\s?0*(\d{1,6})(?:-000)?\b/ig,(s,n)=>{const m=LF.get(+n);if(!m)return s;r.termos.push({maq:m});r.notas.push(`${s.toUpperCase()} é hoje a máquina ${m.s} (${m.c}, ${m.n})`);return" "});
+  let w=plano(q).split(" ").filter(x=>x&&!VAZIAS.has(x));
+  for(let i=0;i<w.length;){let ok=false;
+    for(let n=Math.min(4,w.length-i);n>0&&!ok;n--){const f=w.slice(i,i+n).join(" "),f1=w.slice(i,i+n).map(sing).join(" "),k=SIN.has(f)?f:SIN.has(f1)?f1:"";
+      if(k){const g=SIN.get(k),n1=limpo(g.p);r.termos.push({sin:g.m,dir:g.p});const ou=g.m.map(limpo).filter(x=>x!==n1&&x.length>4).slice(0,5);if(ou.length)r.notas.push(`“${n1}” também procura ${ou.join(", ")}`);i+=n;ok=true}}
+    if(ok)continue;
+    const t=w[i++],cs=celNova(t);
+    if(MQ.has(t)){const m=MQ.get(t);r.termos.push({maq:m});r.notas.push(`${t}: ${m.c}, ${m.n}`);continue}
+    if(cs.length){r.termos.push({cel:cs,pal:t});if(!cs.includes(t.toUpperCase()))r.notas.push(`${t.toUpperCase()} lido como célula ${cs.join(" ou ")}`);continue}
+    const s=sing(t);
+    if(/\d/.test(t)||t.length<4||VOC.some(v=>v.startsWith(s))){r.termos.push({pal:s});continue}
+    /* erro de digitação: primeiro os nomes populares, depois as palavras do cadastro */
+    const mx=t.length>7?2:1;let b=[9,""];for(const v of[...SIN.keys()].filter(x=>!x.includes(" ")&&x.length>3).concat(VOC)){const k=dist(s,v,mx);if(k<b[0])b=[k,v]}
+    if(b[0]<=mx){const v=b[1];r.termos.push(SIN.has(v)?{sin:SIN.get(v).m,dir:SIN.get(v).p}:{pal:v});r.notas.push(`Não achei “${t}”; procurei “${v}”`)}else r.termos.push({pal:s})}
+  return r}
+function nota(o,L,ms,cels){let p=0;for(const t of L){let k=0;
+    if(t.cod)k=o.C.includes(t.cod)||o.C.includes(t.cod.slice(2))?100:0;
+    else if(t.maq)k=ms(o,t.maq);
+    else if(t.sin){if(tem(o.F,t.dir))k=o.F.startsWith(" "+limpo(t.dir))?14:11;else if(t.sin.some(x=>tem(o.F,x)))k=8;else if(t.sin.some(x=>tem(o.T,x)))k=2}
+    else{if(t.cel&&t.cel.some(c=>cels(o).includes(c)))k=9;if(!k&&t.pal){const c=/\d/.test(t.pal)&&t.pal.length>2;if(o.F.includes(" "+t.pal))k=10;else if(c&&o.C.split("|")[0].includes(t.pal))k=8;else if(o.T.includes(" "+t.pal))k=5;else if(c&&o.C.includes(t.pal))k=3}}
+    if(!k)return 0;p+=k}return p||1}
+const marca=(s,L)=>{let h=E(s);const ps=[...new Set(L.flatMap(t=>t.sin||(t.pal?[t.pal]:[])).map(limpo))].filter(p=>p.length>2&&/^[a-z0-9 ]+$/.test(p)).sort((a,b)=>b.length-a.length);if(!ps.length)return h;
+  const a="aàáâã",e="eéê",i="ií",o="oóôõ",u="uúü",c="cç",mp={a,e,i,o,u,c};const re=new RegExp("(?<![\\p{L}\\p{N}&#])("+ps.map(p=>[...p].map(x=>x===" "?"[^\\p{L}\\p{N}]+":mp[x]?"["+mp[x]+"]":x).join("")+(p.length<4?"(?![\\p{L}\\p{N}])":"")).join("|")+")","giu");return h.replace(re,"<mark>$1</mark>")};
+
+/* ---------- telas ---------- */
+const op=(L,v,t)=>`<option value="">${t}</option>`+L.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?" selected":""}>${E(b)}</option>`}).join("");
+const br=d=>d?d.split("-").reverse().join("/"):"sem data";
+const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},historico:{q:"",c:"",t:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
+let NOVO="";
+const TELA={
+ "":()=>{$("pg").innerHTML=`<h1>Portal da Manutenção</h1><p class="mut">Escolha para onde ir.</p><div class="cards">
+  <a class="pn" href="#/materiais"><h2>Busca de materiais</h2><p>Ache a peça pelo nome que você usa: código AA, local e saldo.</p></a>
+  <a class="pn" href="#/historico"><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado, por quanto e com quem.</p></a>
+  <a class="pn" href="#/orcamentos"><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></a>
+  <a class="pn" href="#/nomes"><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></a>
+  <a class="pn" href="https://manutsrc2.github.io/planboard-src2/"><h2>PlanBoard</h2><p>Programação da manutenção.</p></a>
+  <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/"><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></a></div>
+  <p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.</p>
+  ${DONO?`<p class="sm" style="margin-top:12px"><button class="lnk" id="up">Atualizar dados</button><input type="file" id="arq" accept=".gz" hidden></p>`:""}`;
+  if(DONO){$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}},
+ materiais:()=>moldura("materiais","Busca de materiais","Ex.: pistão B080, rolamento 6205, AA03.207.253",s=>
+   `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="t" aria-label="Tipo">${op([...GRUPOS.map(g=>g.n).sort((a,b)=>a.localeCompare(b,"pt")),"Outros"],s.t,"Todos os tipos")}</select>
+    <select data-k="d" aria-label="Depósito">${op([...Object.entries(DEP),...(D.mat.some(m=>m.br)?[["barracao","Barracão"]]:[])],s.d,"Todos os depósitos")}</select>
+    <label><input type="checkbox" data-k="s"${s.s?" checked":""}> Só com saldo</label>`),
+ historico:()=>moldura("historico","Compras e reparos","Ex.: drive J010, bomba Smartflow, 4502872205",s=>
+   `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="t" aria-label="Tipo de registro">${op(Object.entries(TIPO),s.t,"Compras e reparos")}</select>
+    <select data-k="a" aria-label="Ano">${op([...new Set(D.hist.map(h=>h.dt.slice(0,4)).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`),
+ nomes:()=>{const q=NOVO;NOVO="";telaNomes(q)},
+ orcamentos:()=>moldura("orcamentos","Orçamentos antigos","Ex.: Baralhas 2018, LF000478, laminadora",s=>
+   `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-k="a" aria-label="Ano">${op([...new Set(D.orc.map(h=>h.a).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`)};
+function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`<h1>${tit}</h1>${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
+  <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div><div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
+  let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
+  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;res(k)});
+  $("lim").onclick=()=>{Object.assign(s,{q:"",c:"",t:"",a:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
+  res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
+
+/* sem resultado com todas as palavras: tira uma por vez (célula ou máquina primeiro) e avisa */
+function achar(k){const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
+  if(!L.length&&r.termos.length>1){const T=r.termos,nm=t=>t.maq?"a máquina "+t.maq.s:t.cel?"a célula "+t.cel.join(" ou "):t.cod?"o código "+t.cod.toUpperCase():`“${limpo(t.dir||t.pal)}”`;
+    for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
+  return{L,r}}
+function filtrar(k,s,termos){const r={termos};let L;
+  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.kq+m.sq>0))
+      .map(m=>[m,nota(m,r.termos,(o,q)=>o.m.includes(q.s)?20:o.h.some(i=>D.hist[i].s===q.s)?12:o.c.includes(q.c)?6:0,cs)]).filter(x=>x[1]);
+    L.sort((a,b)=>b[1]-a[1]||(b[0].kq+b[0].sq>0)-(a[0].kq+a[0].sq>0)||a[0].d.localeCompare(b[0].d,"pt"))}
+  else if(k==="historico"){L=D.hist.filter(h=>(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t)&&(!s.a||h.dt.startsWith(s.a))).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
+  else{L=D.orc.filter(h=>(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
+  return L.map(x=>x[0])}
+function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],historico:["registro","registros"],orcamentos:["arquivo","arquivos"]}[k];
+  $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}`;
+  $("rs").innerHTML=(L.length?{materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),historico:V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`,orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k](V):
+    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.t||s.a||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
+  if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
+  if($("mais"))$("mais").onclick=()=>{s.n+=80;res(k)}}
+const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.kq+m.sq>0?"t":"z"}">${[kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
+function matHtml(m,T){const loc=[...new Map([...m.k.map(k=>k[1]),...m.s.map(s=>s[2])].filter(Boolean).map(ende).map(x=>[plano(x).replace(/\b0+(?=\d)/g,""),x])).values()];
+  return`<div class="it pn"><button data-m="${D.mat.indexOf(m)}" aria-expanded="false"><span class="nm">${marca(m.d,T)}</span><span class="qt">${saldo(m)}</span>
+  <span class="ln"><span class="aa">${E(m.a||"Sem código AA")}</span>${m.f?`<span>${E(m.f)}</span>`:""}<span>${E(loc.slice(0,2).join(" | ")||"Sem local cadastrado")}</span>${m.c.length?`<span>Células: ${E(m.c.slice(0,5).join(", "))}</span>`:""}</span></button></div>`}
+const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Fornecedor</th><th>Qtd.</th><th>Valor total</th><th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tp]}</span></td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td>${E(h.q)}</td><td class="n">${E(h.v||"não informado")}</td><td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
+/* referência do fabricante dentro da descrição (ex.: DSBC-32-160) para achar compras sem código AA */
+function refs(m){return[...new Set([m.d,...m.x].flatMap(s=>s.split(/[\s,;:()]+/)).map(junto).filter(x=>x.length>=6&&/\d{2}/.test(x)&&!/^aa\d{8}$/.test(x)&&(/[a-z]/.test(x)||x.length>=7)&&!/^m\d+x\d+$/.test(x)))]}
+function detalhe(m){const hs=m.h.map(i=>D.hist[i]),R=refs(m),ps=R.length?D.hist.filter(h=>!m.h.includes(h.i)&&R.some(r=>h.C.includes(r))):[],o=(a,b)=>b.dt.localeCompare(a.dt);
+  const mq=m.m.map(s=>MQ.get(s)||{s,c:"",n:""});
+  return`<div class="det">${m.x.length?`<div><h3>Outras descrições</h3>${m.x.map(E).join("<br>")}</div>`:""}
+  ${m.k.length?`<div><h3>Kanban da manutenção (${br(D.datas.kanban)})</h3><div class="tb"><table><tr>${m.k.length>1?"<th>Nome no Kanban</th>":""}<th>Local</th><th>Quantidade</th><th>Depósito</th><th></th></tr>${m.k.map(k=>`<tr>${m.k.length>1?`<td>${E(k[7])}</td>`:""}<td>${k[1]?endeH(k[1]):"não informado"}</td><td>${k[2]??"não informada"}${k[5]!=null?` <span class="mut">(mínimo ${k[5]})</span>`:""}</td><td>${E(/barrac/i.test(k[1])?"Barracão":DEP[k[3]]||"não informado")}</td><td class="n"><a href="${E(D.kanban+k[0])}" target="_blank" rel="noopener">${k[4]?"Ver foto no SharePoint":"Abrir no SharePoint"}</a></td></tr>`).join("")}</table></div>${m.k.length>1?`<p class="mut sm">${m.k.length} itens do Kanban usam este mesmo código AA. Confira o nome antes de retirar.</p>`:""}</div>`:""}
+  ${m.s.length?`<div><h3>Estoque no SAP (${br(D.datas.sap)})</h3><div class="tb"><table><tr><th>Depósito</th><th>Posição</th><th>Saldo</th><th>Centro</th></tr>${m.s.map(s=>`<tr><td>${E(DEP[s[1]]||s[1])}</td><td>${s[2]?endeH(s[2]):"sem posição"}</td><td>${s[3]}</td><td>${s[0]==="5801"?"5801 (CC)":s[0]==="5802"?"5802 (TR)":E(s[0])}</td></tr>`).join("")}</table></div></div>`:""}
+  ${mq.length||m.c.length||m.hc.length?`<div><h3>Onde é usado</h3>${mq.map(q=>`<span class="tag">${E([q.c,q.s,q.n].filter(Boolean).join(" · "))}</span>`).join("")}${m.c.filter(c=>!mq.some(q=>q.c===c)).map(c=>`<span class="tag">${E(c)}</span>`).join("")}${m.hc.map(c=>`<span class="tag">${E(c)} (já comprado para)</span>`).join("")}</div>`:""}
+  ${hs.length?`<div><h3>Compras e reparos com este código AA</h3><div class="tb">${tabH(hs.sort(o).slice(0,15),[])}</div></div>`:""}
+  ${ps.length?`<div><h3>Compras e reparos com a mesma referência na descrição (confira se é a mesma peça)</h3><div class="tb">${tabH(ps.sort(o).slice(0,10),[])}</div></div>`:""}
+  ${!hs.length&&!ps.length?'<p class="mut sm">Nenhuma compra ou reparo encontrado para esta peça.</p>':""}</div>`}
+$("pg").addEventListener("click",async e=>{const b=e.target.closest("[data-m]"),c=e.target.closest("[data-cp]");
+  if(b){const x=b.nextElementSibling;if(x)x.remove();else b.insertAdjacentHTML("afterend",detalhe(D.mat[+b.dataset.m]));b.setAttribute("aria-expanded",String(!x))}
+  if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent="Copiado"}catch(_){prompt("Copie o caminho:",c.dataset.cp)}setTimeout(()=>c.textContent="Copiar caminho",1800)}});
+function rota(){const k=location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
+addEventListener("hashchange",rota);
+
+/* ---------- login e dados: mesmo projeto Firebase e mesma senha do PlanBoard ----------
+   O config não é segredo. Quem protege os dados são as regras do Firestore; as listas abaixo são só hash e servem de aviso. */
+const FIREBASE={apiKey:"AIzaSyAHZVsa18S6GliK4yUMmVnLovQJ9kmcSt0",authDomain:"planboard-src2.firebaseapp.com",projectId:"planboard-src2",storageBucket:"planboard-src2.firebasestorage.app",messagingSenderId:"392061205385",appId:"1:392061205385:web:19bb23a9281f93fb44ff58"};
+const DOM="@planboard-src2.app",LIB=new Set(/*LIB*/["de727cc2ca9fed53221d","d57d5fa41a3288590a7b","b67430f265abdc8738a8","a13195bff70d3e00425d","cbd52ff3f1a505564daa","fcdc285808fb98643b10","bc36d20b72cacf3b3830","d78a21a63e1295dc1bf3","ff4564784a7493faa87f","33634275cacdb80f9ee2","4e1bc511e0bd8ee33839","2a519cfbf93cad0946eb","aa05209f6e29c53910ae","46287834d8db2dd9a65e","36f3bc28453f19648372","5de76249b667a64bd832","cb976a9d54c1e6555760","585753cdb2abbac9feef","23675730502404f3aefc","521a0e6516ede0414832","e3d7d48629580e515a48","cacdc3f2fcc821481cb4","bf7d6587935b9a6a1218","af2d80ed2b26a35a97ff","32112e56b8f20679a940","592dadd58ee4e06e0152","bf7ad7d3727d8db967b8","0d86c92977f28821b23b","49207daac387b18a4490","1917df7c3d97e38ae06b","1fdfca71ce34db79de36","70a25d5270d37f10cecd","3f834fbaeee21785b695"]/*FIM*/),LIBD=new Set(["bc36d20b72cacf3b3830"]);
+const hz=async u=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("planboard-src2:"+u)))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,20);
+const abrir=async b=>JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+let FB=null,CRIAR=false,VEZ=0;
+const conecta=()=>FB||=Promise.all(["app","auth","firestore"].map(m=>import("https://www.gstatic.com/firebasejs/13.5.1/firebase-"+m+".js"))).then(([p,a,f])=>{const x=p.initializeApp(FIREBASE);return{...a,...f,auth:a.getAuth(x),fdb:f.getFirestore(x)}});
+function modo(){$("lgP2W").hidden=!CRIAR;$("lgP2").required=CRIAR;$("lgE").textContent="";$("lgB").textContent=CRIAR?"Criar senha e entrar":"Entrar";$("lgM").textContent=CRIAR?"Já tenho senha":"Primeiro acesso? Crie sua senha";$("lgP").autocomplete=CRIAR?"new-password":"current-password";$("lgTxt").textContent=CRIAR?"Digite seu código Z e escolha uma senha de pelo menos 6 caracteres. Ela vale também no PlanBoard.":"Use o mesmo código Z e a mesma senha do PlanBoard."}
+$("lgM").onclick=()=>{CRIAR=!CRIAR;modo()};modo();
+$("fm").onsubmit=async e=>{e.preventDefault();const u=norm($("lgU").value).trim(),p=$("lgP").value,er=t=>$("lgE").textContent=t;er("");
+  if(!/^z\d+$/.test(u))return er("Digite seu código Z: a letra Z e os números, sem espaços.");
+  $("lgB").disabled=true;try{const F=await conecta();
+    if(CRIAR){if(!LIB.has(await hz(u)))return er("Esse código Z não está liberado. Fale com o PCM.");if(p!==$("lgP2").value)return er("As senhas não são iguais.");await F.createUserWithEmailAndPassword(F.auth,u+DOM,p)}
+    else await F.signInWithEmailAndPassword(F.auth,u+DOM,p)}
+  catch(x){const c=x.code||"";er(/already-in-use/.test(c)?"Esse código Z já tem senha. Use “Já tenho senha”.":/weak/.test(c)?"Senha fraca: use pelo menos 6 caracteres.":/invalid-credential|wrong-password|user-not-found/.test(c)?"Código Z ou senha incorretos.":/too-many/.test(c)?"Muitas tentativas. Espere alguns minutos.":"Não foi possível entrar: "+x.message)}finally{$("lgB").disabled=false}};
+$("sair").onclick=async()=>{const F=await conecta();await F.signOut(F.auth)};
+async function baixar(F){const g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"materiais",i));return d.exists()?d.data():null};const m=await g("meta");if(!m)return null;
+  const ps=await Promise.all(Array.from({length:m.partes},(_,i)=>g("p"+m.slot+"-"+i)));if(ps.some(p=>!p||p.v!==m.v))throw new Error("os dados estão sendo atualizados agora. Recarregue em um minuto");
+  const bs=ps.map(p=>p.b.toUint8Array()),u=new Uint8Array(bs.reduce((s,b)=>s+b.length,0));let o=0;for(const b of bs){u.set(b,o);o+=b.length}return abrir(u)}
+/* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
+async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{const u=new Uint8Array(await f.arrayBuffer()),d=await abrir(u);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
+    const F=await conecta(),r=F.doc(F.fdb,"materiais","meta"),a=await F.getDoc(r),slot=a.exists()&&a.data().slot===0?1:0,v=Date.now(),T=700000,n=Math.ceil(u.length/T);
+    for(let i=0;i<n;i++){$("st").textContent=`Enviando parte ${i+1} de ${n}…`;await F.setDoc(F.doc(F.fdb,"materiais","p"+slot+"-"+i),{v,b:F.Bytes.fromUint8Array(u.slice(i*T,(i+1)*T))})}
+    await F.setDoc(r,{v,slot,partes:n,gerado:d.gerado,por:EU});preparar(d);rota();$("st").textContent="Dados atualizados para todos."}
+  catch(x){$("st").textContent="Não foi possível atualizar: "+x.message}}
+async function iniciar(){
+  /* teste no próprio computador: lê o arquivo ao lado, sem Firebase */
+  if(semBanco()){preparar(await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
+  const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
+    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("login").hidden=false;return}
+    const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
+    try{const d=await baixar(F);if(v!==VEZ)return;if(d){await lerNomes(F).catch(()=>{});preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
+    catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
+iniciar().catch(x=>$("st").textContent="Não foi possível abrir: "+x.message);
+</script>
+</body>
+</html>
