@@ -53,6 +53,8 @@ td.n{white-space:nowrap}
 #login form{background:var(--pn);border-radius:12px;padding:28px;width:min(380px,100%);display:grid;gap:14px}
 #login label{display:grid;gap:4px;font-size:14px}
 #login input{padding:11px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.fg.pn{padding:18px;margin-top:16px}.fg .s2{grid-column:1/-1}.fg label{display:block}.fg input:not([type=checkbox]),.fg select,.fg textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:inherit}
+.fg fieldset{border:1px solid var(--ln);border-radius:8px;margin:0;padding:8px 14px}.fg label.ck{padding:4px 0}#pJa:empty{display:none}.pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px}a.bt{text-decoration:none;color:inherit}a.bt.p{color:light-dark(#fff,#08182c)}
 .er{color:var(--bad);font-size:14px}.er:empty{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
@@ -70,7 +72,7 @@ td.n{white-space:nowrap}
   <button type="button" class="lnk sm" id="lgM"></button>
 </form></div>
 <header><b>Manutenção SRC2</b>
-  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">Materiais</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
+  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">Materiais</a><a href="#/pedidos">Pedidos de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
   <button id="sair" hidden>Sair</button></header>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main>
 <script>
@@ -162,7 +164,7 @@ function preparar(d){D=d;MQ=new Map(d.maq.map(m=>[m.s,m]));LF=new Map(d.maq.filt
     m.hc=[...new Set(m.h.map(i=>d.hist[i][9]).filter(c=>CELS.has(c)&&!m.c.includes(c)))];
     m.dp=new Set([...m.k.map(k=>k[3]),...m.s.map(s=>s[1])].filter(Boolean));
     m.br=m.k.some(k=>/barrac/i.test(k[1]));if(m.br)m.dp.add("barracao");
-    mk(m,m.d,[m.a,m.t,m.f,m.n,...m.x,...m.k.flatMap(k=>[k[1],ende(k[1])]),...m.s.flatMap(s=>[s[2],ende(s[2])])].join(" "));m.g=grupo(m.F+plano(m.t)+" ")}
+    mk(m,m.d,[m.a,m.t,m.f,m.n,...m.x,...m.k.flatMap(k=>[k[1],ende(k[1])]),...m.s.flatMap(s=>[s[2],ende(s[2])])].join(" "));m.g=grupo(m.F+plano(m.t)+" ");aplicar(m)}
   d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14]};mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j].join(" "));return o});
   d.orc=d.orc.map(([p,f])=>{const x=d.pastas[p],m=MQ.get(x[1]);const o={p:x[0],f,s:x[1],c:m?m.c:"",mq:m?m.n:x[2],a:x[3]};o.F=" "+plano(f)+" ";o.T=o.F+plano(x[2]+" "+x[3]+" "+o.mq+" "+o.s+" "+o.c)+" ";o.C=junto(f);return o});
   VOC=[...v]}
@@ -182,6 +184,104 @@ function telaNomes(ini="",msg=""){$("pg").innerHTML=`<h1>Nomes populares</h1><p 
     try{if(semBanco())NOMES.push({id:"x"+Date.now(),...n});else{const F=await conecta();await F.addDoc(F.collection(F.fdb,"nomes"),n);await lerNomes(F)}
       montar();S.materiais={q:n.nome,c:"",t:"",d:"",s:false,n:40};telaNomes("",`“${n.nome}” salvo. A busca acha ${achar("materiais").L.length} materiais com esse nome.`)}catch(x){err(x)}};
   document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{try{if(semBanco())NOMES=NOMES.filter(n=>n.id!==b.dataset.rm);else{const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"nomes",b.dataset.rm));await lerNomes(F)}montar();telaNomes()}catch(x){err(x)}})}
+
+/* ---------- pedidos de compra, contagem de saldo e células informadas pela equipe ---------- */
+let PEDS=[],PECAS=new Map,MAILS="",COPIA="",NOME="",PRE=null;
+const ST=["Novo","Em compra","Chegou","Recusado"],hoje=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const chavePeca=m=>m.a||"K"+(m.k[0]?m.k[0][0]:junto(m.d).slice(0,40)),dataBr=s=>br(String(s||"").slice(0,10));
+/* junta o que a equipe informou ao que veio do SAP e do Kanban; contagem mais velha que o Kanban deixa de valer */
+function aplicar(m){const p=PECAS.get(chavePeca(m))||{};m.c0||=m.c;m.m0||=m.m;m.c=[...new Set([...m.c0,...(p.cels||[])])];m.m=[...new Set([...m.m0,...(p.maqs||[])])];
+  m.ct=typeof p.qtd==="number"?{q:p.qtd,por:p.qPor,em:p.qEm,vale:p.qEm>=D.datas.kanban}:null;
+  m.ok=m.ct&&m.ct.vale?m.ct.q>0||m.s.some(s=>s[1]==="5300"&&s[3]>0):m.kq+m.sq>0}
+async function lerEquipe(F){const L=async c=>(await F.getDocs(F.collection(F.fdb,c))).docs.map(d=>({id:d.id,...d.data()})),g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"config",i));return d.exists()?d.data():{}};
+  const[a,b,c,n]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU)]);PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
+async function gravaPeca(m,x){const k=chavePeca(m),v={...x,por:EU};if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"pecas",k),v,{merge:true})}PECAS.set(k,{...(PECAS.get(k)||{}),...v});aplicar(m)}
+const falha=x=>/permission/.test(x.code||"")?"Seu código Z não pode gravar isso. Fale com o PCM.":"Não foi possível salvar: "+x.message;
+
+/* escolha de várias células e, em cada uma, os equipamentos */
+function seletor(el,cels,maqs){const C=[...cels],M=new Set(maqs);const des=()=>{
+    el.innerHTML=`<label>Célula onde é usado<select data-add>${op([...CELS].filter(c=>!C.includes(c)).sort(),"",C.length?"Adicionar outra célula":"Escolha a célula")}</select></label>${C.map(c=>{const L=D.maq.filter(m=>m.c===c);return`<fieldset><legend>${E(c)} <button type="button" class="lnk sm" data-tira="${E(c)}">Tirar</button></legend>${L.map(m=>`<label class="ck"><input type="checkbox" value="${E(m.s)}"${M.has(m.s)?" checked":""}> ${E(m.s+" · "+m.n)}</label>`).join("")}</fieldset>`}).join("")}`;
+    el.querySelector("[data-add]").onchange=e=>{if(e.target.value){C.push(e.target.value);des()}};
+    el.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{C.splice(C.indexOf(b.dataset.tira),1);D.maq.forEach(m=>{if(m.c===b.dataset.tira)M.delete(m.s)});des()});
+    el.querySelectorAll("input").forEach(i=>i.onchange=()=>i.checked?M.add(i.value):M.delete(i.value))};des();
+  return()=>{const falta=C.filter(c=>!D.maq.some(m=>m.c===c&&M.has(m.s)));return{cels:[...C],maqs:[...M],erro:!C.length?"Escolha pelo menos uma célula.":falta.length?"Marque o equipamento da célula "+falta.join(", ")+".":""}}}
+
+const CRITQ=[["par","Se a peça faltar, o que acontece com a máquina?",[["para","Para"],["limita","Roda com limitação"],["nada","Continua normal"]]],
+  ["alt","Tem alternativa (peça parecida, reserva ou outra máquina)?",[["n","Não"],["s","Sim"]]],["seg","É item de segurança ou de qualidade da peça produzida?",[["n","Não"],["s","Sim"]]]];
+const CRITT={Alta:"Alta: item de segurança ou qualidade, ou a máquina para e não há alternativa.",Média:"Média: a máquina para, mas há alternativa, ou ela roda com limitação.",Baixa:"Baixa: a máquina continua normal."};
+const critica=r=>r.par&&r.alt&&r.seg?r.seg==="s"||(r.par==="para"&&r.alt==="n")?"Alta":r.par==="nada"?"Baixa":"Média":"";
+const CAR={"Elétrico":[["Tensão","tensao","24 VCC"],["Corrente","corrente","2 A"],["Potência","potencia","1,5 kW"],["Sinal ou contato","sinal","PNP, NA"],["Outras características","outras",""]],"Mecânico":[["Medidas","medidas","25 x 52 x 15 mm"],["Material","material","Aço, NBR"],["Outras características","outras",""]]};
+const ELET=/^(Inversor|Servo|Motor|Relé|Contator|Disjuntor|Fus[ií]|Fonte|CLP|IHM|Conector|Cabo|Botoeira|Encoder|Régua|Ventilador|Lâmpada|Bateria|Placa|Sensor|Cortina|Chave|Fim|Pressostato|Eletroválvula)/;
+
+function telaPedir(){const m=PRE;PRE=null;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
+  $("pg").innerHTML=`<h1>${m?"Pedir compra de item cadastrado":"Pedir item novo"}</h1><p class="mut">${m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache em Materiais e use “Pedir compra” nela."}</p>
+  <form id="fp" class="pn fg" novalidate>
+  <label>Tipo de material<select id="pN" required>${op(["Elétrico","Mecânico"],m?ELET.test(m.g)?"Elétrico":m.g==="Outros"?"":"Mecânico":"","Escolha")}</select></label>
+  ${t("pI","Item",m?m.d:"",'required maxlength="150" placeholder="Sensor indutivo M12"')}${t("pM","Modelo",m?(m.x.find(x=>/\d/.test(x)&&x!==m.f)||m.d).slice(0,120):"",'required maxlength="120" placeholder="BES 516-324-E3-C-S4"')}
+  <div id="pJa" class="s2 sm"></div>
+  ${t("pF","Fabricante",m?m.f:"",'required maxlength="80" list="dlF"')}${t("pO","Fornecedor",m?m.n||(h?h.fo:""):"",'required maxlength="80" list="dlO" placeholder="Quem vende"')}
+  <datalist id="dlF">${[...new Set(D.mat.filter(x=>x.k.length).map(x=>x.f).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist><datalist id="dlO">${[...new Set(D.hist.map(x=>x.fo).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist>
+  <div id="pC" class="s2 fg"></div>
+  ${m?t("pS","Quanto tem hoje no estoque (0 se zerou)",m.ct&&m.ct.vale?m.ct.q:"",'required type="number" min="0" max="99999" step="1"'):""}${t("pQ","Quantidade a comprar","",'required type="number" min="1" max="99999" step="1"')}${t("pE","Estoque mínimo que deve ter",m&&m.k[0]&&m.k[0][5]!=null?m.k[0][5]:"",'required type="number" min="0" max="99999" step="1"')}
+  <div id="pU" class="s2 fg"></div>
+  <div class="s2 fg"><b class="s2">Criticidade</b>${CRITQ.map(([k,q,o])=>`<label>${q}<select data-cr="${k}">${op(o,"","Escolha")}</select></label>`).join("")}<div id="pR" class="s2 sm mut">Responda as três perguntas e o portal calcula o nível.</div></div>
+  <label class="s2">Por que precisa comprar<textarea id="pT" rows="4" maxlength="600" required></textarea><span class="mut sm" id="pTn">Mínimo de 20 caracteres.</span></label>
+  <div class="s2"><button class="bt p" id="pB">Salvar pedido</button> <span class="er" id="pX" role="alert"></span></div></form>`;
+  const uso=seletor($("pU"),m?m.c.filter(c=>CELS.has(c)):[],m?m.m.filter(s=>MQ.has(s)):[]),cr={};
+  const car=()=>{$("pC").innerHTML=(CAR[$("pN").value]||[]).map(([l,k,ph])=>`<label>${l}${k==="tensao"&&!m?"":" <span class='mut'>(opcional)</span>"}<input data-car="${l}" data-id="${k}" maxlength="120" placeholder="${ph}"></label>`).join("")};car();$("pN").onchange=car;
+  document.querySelectorAll("[data-cr]").forEach(s=>s.onchange=()=>{cr[s.dataset.cr]=s.value;const n=critica(cr);$("pR").innerHTML=n?`Nível: <b>${CRITT[n]}</b>`:"Responda as três perguntas e o portal calcula o nível."});
+  $("pT").oninput=()=>{const n=$("pT").value.trim().length;$("pTn").textContent=n<20?`Faltam ${20-n} caracteres.`:`${n} de 600 caracteres.`};
+  const abertos=()=>PEDS.filter(p=>ST.indexOf(p.status)<2);
+  const ja=()=>{const c=junto($("pM").value),L=!m&&c.length>=5?D.mat.filter(x=>x.C.includes(c)).slice(0,4):[],P=abertos().filter(p=>m?p.peca===chavePeca(m):c.length>=5&&junto(p.mod)===c);
+    $("pJa").innerHTML=(P.length?`<b>Já existe pedido em aberto desta peça</b> (${E(P.map(p=>(p.nome||p.por)+", "+dataBr(p.em)).join("; "))}).<br>`:"")+(L.length?`<b>Esse modelo já tem cadastro:</b><br>${L.map(x=>`<button type="button" class="lnk" data-usa="${D.mat.indexOf(x)}">${E((x.a?x.a+" · ":"")+x.d)}</button>`).join("<br>")}`:"");
+    $("pJa").querySelectorAll("[data-usa]").forEach(b=>b.onclick=()=>{PRE=D.mat[+b.dataset.usa];telaPedir();scrollTo(0,0)})};$("pM").onchange=ja;ja();
+  $("fp").onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$("pX").textContent=t;if(i)i.focus()};er("");
+    for(const i of $("fp").querySelectorAll("[required]"))if(!i.value.trim()||!i.checkValidity()){if(i.id!=="pT")return er(`Confira o campo “${i.closest("label").firstChild.textContent.trim()}”.`,i)}
+    const ts=$("pC").querySelector("[data-id=tensao]");if(!m&&ts&&!ts.value.trim())return er("Informe a tensão do item elétrico.",ts);
+    const u=uso();if(u.erro)return er(u.erro,$("pU").querySelector("select"));const n=critica(cr);if(!n)return er("Responda as três perguntas de criticidade.",document.querySelector("[data-cr]"));
+    const mt=$("pT").value.trim();if(mt.length<20)return er("Explique com pelo menos 20 caracteres por que precisa comprar.",$("pT"));
+    const v=i=>$(i).value.trim(),p={tipo:m?"existente":"novo",nat:v("pN"),item:v("pI"),aa:m?m.a:"",peca:m?chavePeca(m):"",mod:v("pM"),fab:v("pF"),forn:v("pO"),carac:[...$("pC").querySelectorAll("input")].filter(i=>i.value.trim()).map(i=>i.dataset.car+": "+i.value.trim()).join("; "),saldo:m?+v("pS"):0,qtd:+v("pQ"),min:+v("pE"),cels:u.cels,maqs:u.maqs,crit:n,motivo:mt,status:"Novo",por:EU,nome:NOME,em:new Date().toISOString()};
+    $("pB").disabled=true;try{let id="x"+Date.now();if(!semBanco()){const F=await conecta();id=(await F.addDoc(F.collection(F.fdb,"pedidos"),p)).id}p.id=id;PEDS.push(p);
+      let av="";if(m)try{await gravaPeca(m,{qtd:p.saldo,qPor:EU,qEm:hoje(),cels:[...new Set([...(PECAS.get(chavePeca(m))?.cels||[]),...u.cels])],maqs:[...new Set([...(PECAS.get(chavePeca(m))?.maqs||[]),...u.maqs])]})}catch(x){av="O pedido foi salvo, mas o saldo da peça não foi atualizado."}
+      telaEnviar(p,av)}catch(x){er(falha(x));$("pB").disabled=false}}}
+
+/* e-mail pronto: quem envia é a pessoa. O Outlook clássico lê o link mailto em Windows-1252, por isso os acentos vão assim */
+const lista=s=>s.split(/[;,\s]+/).filter(Boolean),ruim=L=>L.some(x=>!/^[^@\s?&]+@[^@\s?&]+\.[a-z]+$/i.test(x));
+const W1252={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"™":153};
+const encW=s=>[...String(s).normalize("NFC")].map(c=>{if(/[A-Za-z0-9_.~-]/.test(c))return c;const n=W1252[c]||c.codePointAt(0);return n<256?"%"+n.toString(16).toUpperCase().padStart(2,"0"):""}).join("");
+const maqTx=s=>{const q=MQ.get(s);return q?`${q.c} · ${q.s} · ${q.n}`:s};
+const assunto=p=>`Pedido de compra - ${p.item} - ${p.cels.join(", ")} - criticidade ${p.crit.toLowerCase()}`.slice(0,150);
+const corpo=p=>["Olá,","",p.tipo==="novo"?"Pedido de compra de item novo (sem cadastro):":"Pedido de compra de item cadastrado:","","Item: "+p.item,!!p.aa&&"Código AA: "+p.aa,"Modelo: "+p.mod,"Fabricante: "+p.fab,"Fornecedor: "+p.forn,"Tipo: "+p.nat,!!p.carac&&"Características: "+p.carac,p.tipo==="existente"&&"Saldo atual: "+(p.saldo||"zerado"),"Quantidade a comprar: "+p.qtd,"Estoque mínimo: "+p.min,"Criticidade: "+CRITT[p.crit],"Equipamentos: "+p.maqs.map(maqTx).join("; "),"","Motivo: "+p.motivo,"","Solicitante: "+[p.nome,p.por].filter(Boolean).join(" - ")].filter((x,i)=>typeof x==="string"&&(x||i!==6)).join("\r\n");
+function telaEnviar(p,av=""){const cp=corpo(p).replace(/(\r\n){3,}/g,"\r\n\r\n");$("pg").innerHTML=`<h1>Pedido salvo</h1><p class="mut">Agora avise o suprimentos por e-mail. O texto abre pronto; você confere e envia.</p>${av?`<p class="er">${E(av)}</p>`:""}
+  <div class="pn fg" style="margin:16px 0"><label class="s2">Para<input id="mP" value="${E(MAILS)}" placeholder="nome@zf.com; outro@zf.com"></label><label class="s2">Cópia<input id="mK" value="${E(COPIA)}" placeholder="Opcional"></label><p class="er s2" id="mX" role="alert"></p><div class="s2 pre">${E(cp)}</div>
+  <div class="s2 fil" style="margin:0"><a class="bt p" id="mA" href="#">Abrir e-mail</a><button class="bt" id="mC">Copiar texto</button><a href="#/pedidos">Ver pedidos</a></div></div>`;
+  $("mA").onclick=e=>{const L=lista($("mP").value),K=lista($("mK").value),j=L=>L.map(x=>encodeURIComponent(x).replace("%40","@")).join(";");$("mX").textContent="";if(!L.length||ruim(L)||ruim(K)){e.preventDefault();$("mX").textContent="Confira os endereços de e-mail.";(!L.length||ruim(L)?$("mP"):$("mK")).focus();return}$("mA").href="mailto:"+j(L)+"?"+(K.length?"cc="+j(K)+"&":"")+"subject="+encW(assunto(p))+"&body="+encW(cp)};
+  $("mC").onclick=async()=>{try{await navigator.clipboard.writeText(cp);$("mC").textContent="Copiado"}catch(_){$("mC").textContent="Não deu para copiar"}};scrollTo(0,0)}
+
+let PABR=true;
+function telaPedidos(){const L=PEDS.filter(p=>!PABR||ST.indexOf(p.status)<2).sort((a,b)=>(PABR?["Alta","Média","Baixa"].indexOf(a.crit)-["Alta","Média","Baixa"].indexOf(b.crit):0)||b.em.localeCompare(a.em));
+  $("pg").innerHTML=`<h1>Pedidos de compra</h1><p class="mut">Peça já cadastrada: ache em <a href="#/materiais">Materiais</a> e use “Pedir compra”.</p>
+  <div class="fil" style="margin-top:14px"><a class="bt p" href="#/pedir">Pedir item novo</a><label><input type="checkbox" id="pA"${PABR?" checked":""}> Só em aberto</label><span id="pM2" class="er" role="alert"></span></div>
+  ${L.length?L.map(p=>`<div class="pn det" style="margin-bottom:10px;padding-top:14px"><div><b>${E(p.item)}</b> <span class="tag">Criticidade ${E(p.crit.toLowerCase())}</span><span class="tag">${p.tipo==="novo"?"Item novo":E(p.aa||"Cadastrado sem AA")}</span>
+   <p class="sm">${E([p.mod,p.fab,"fornecedor "+p.forn,p.carac].filter(Boolean).join(" · "))}</p><p class="sm">Comprar <b>${p.qtd}</b>, mínimo ${p.min}${p.tipo==="existente"?`, saldo informado ${p.saldo}`:""}. ${E(p.maqs.map(maqTx).join("; "))}</p><p>${E(p.motivo)}</p>
+   <p class="mut sm">${E(p.nome||p.por)}, ${dataBr(p.em)}${p.stPor?`. ${E(p.status)} por ${E(p.stPor)} em ${dataBr(p.stEm)}`:""}</p></div>
+   <div class="fil" style="margin:0"><label>Situação <select data-st="${E(p.id)}">${ST.map(s=>`<option${s===p.status?" selected":""}>${s}</option>`).join("")}</select></label><button class="lnk" data-ml="${E(p.id)}">Enviar por e-mail</button>${DONO||p.por===EU?`<button class="lnk" data-ap="${E(p.id)}">Apagar</button>`:""}</div></div>`).join(""):`<div class="pn" style="padding:20px">Nenhum pedido${PABR?" em aberto":""}.</div>`}
+  ${DONO?`<form id="fe" class="pn fg" style="margin-top:20px"><label class="s2">E-mails que recebem os pedidos (separe por ponto e vírgula)<input id="eM" value="${E(MAILS)}" maxlength="400"></label><label class="s2">Em cópia<input id="eK" value="${E(COPIA)}" maxlength="400"></label><div class="s2"><button class="bt">Salvar e-mails</button> <span id="eX" class="sm" role="status"></span></div></form>`:""}`;
+  const er=x=>$("pM2").textContent=falha(x),ac=(a,f)=>document.querySelectorAll(`[data-${a}]`).forEach(b=>{const p=PEDS.find(x=>x.id===b.dataset[a]);b[a==="st"?"onchange":"onclick"]=()=>f(p,b)});
+  $("pA").onchange=e=>{PABR=e.target.checked;telaPedidos()};ac("ml",p=>telaEnviar(p));
+  ac("st",async(p,b)=>{const x={status:b.value,stPor:EU,stEm:new Date().toISOString()};try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"pedidos",p.id),x)}Object.assign(p,x);telaPedidos()}catch(y){er(y);b.value=p.status}});
+  ac("ap",async(p,b)=>{if(b.textContent==="Apagar"){b.textContent="Confirmar: apagar este pedido";return}try{if(!semBanco()){const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"pedidos",p.id))}PEDS=PEDS.filter(x=>x!==p);telaPedidos()}catch(y){er(y)}});
+  if(DONO)$("fe").onsubmit=async e=>{e.preventDefault();const v=$("eM").value.trim(),k=$("eK").value.trim();if(ruim(lista(v))||ruim(lista(k))){$("eX").textContent="Confira os endereços.";return}try{if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"config","portal"),{emails:v,copia:k})}MAILS=v;COPIA=k;$("eX").textContent="Salvo."}catch(x){$("eX").textContent=falha(x)}}}
+
+/* dentro da peça: pedir compra, contar saldo, informar células */
+const acoes=(m,i)=>`<div class="fil" style="margin:12px 0 0"><button class="bt p" data-pc="${i}">Pedir compra</button><button class="bt" data-qt="${i}">Atualizar saldo</button><button class="bt" data-uz="${i}">Informar células</button></div><div class="ed"></div>`;
+function abrePeca(a,i,b){const m=D.mat[i],ed=b.closest(".det").querySelector(".ed"),bt=b.closest(".it").querySelector("[data-m]");
+  const volta=t=>{const n=document.createElement("div");n.innerHTML=matHtml(m,[]);const it=b.closest(".it");it.querySelector("[data-m]").innerHTML=n.querySelector("[data-m]").innerHTML;it.querySelector(".det").outerHTML=detalhe(m);it.querySelector(".ed").innerHTML=`<p class="t">${t}</p>`};
+  if(a==="pc"){PRE=m;if(location.hash==="#/pedir")telaPedir();else location.hash="#/pedir";scrollTo(0,0);return}
+  if(a==="qt"){ed.innerHTML=`<form class="fil" style="margin:12px 0 0"><label>Quantas tem no local agora <input type="number" min="0" max="99999" step="1" required style="width:100px;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"></label><button class="bt p">Salvar saldo</button><span class="er" role="alert"></span></form><p class="mut sm">Vale aqui no portal. Não muda o SAP nem a lista do Kanban.</p>`;const f=ed.querySelector("form");f.querySelector("input").focus();
+    f.onsubmit=async e=>{e.preventDefault();try{await gravaPeca(m,{qtd:+f.querySelector("input").value,qPor:EU,qEm:hoje()});volta("Saldo atualizado.")}catch(x){f.querySelector(".er").textContent=falha(x)}}}
+  if(a==="uz"){ed.innerHTML=`<form class="fg" style="padding:12px 0 0"><div class="s2 fg" style="padding:0"></div><div class="s2"><button class="bt p">Salvar células</button> <span class="er" role="alert"></span></div></form>`;const f=ed.querySelector("form"),g=seletor(f.firstElementChild,PECAS.get(chavePeca(m))?.cels||[],PECAS.get(chavePeca(m))?.maqs||[]);
+    f.onsubmit=async e=>{e.preventDefault();const u=g(),tinha=(PECAS.get(chavePeca(m))?.cels||[]).length;if(u.erro&&(u.cels.length||!tinha)){f.querySelector(".er").textContent=u.erro;return}try{await gravaPeca(m,{cels:u.cels,maqs:u.maqs});volta("Células atualizadas.")}catch(x){f.querySelector(".er").textContent=falha(x)}}}}
 
 /* ---------- interpretar o que a pessoa digitou ---------- */
 function dist(a,b,mx){if(Math.abs(a.length-b.length)>mx)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];let mn=i;for(let j=1;j<=b.length;j++){q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));mn=Math.min(mn,q[j])}if(mn>mx)return 9;p=q}return p[b.length]}
@@ -221,6 +321,7 @@ let NOVO="";
 const TELA={
  "":()=>{$("pg").innerHTML=`<h1>Portal da Manutenção</h1><p class="mut">Escolha para onde ir.</p><div class="cards">
   <a class="pn" href="#/materiais"><h2>Busca de materiais</h2><p>Ache a peça pelo nome que você usa: código AA, local e saldo.</p></a>
+  <a class="pn" href="#/pedidos"><h2>Pedidos de compra</h2><p>Peça item novo ou reposição e avise o suprimentos.</p></a>
   <a class="pn" href="#/historico"><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado, por quanto e com quem.</p></a>
   <a class="pn" href="#/orcamentos"><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></a>
   <a class="pn" href="#/nomes"><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></a>
@@ -238,6 +339,8 @@ const TELA={
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
     <select data-k="t" aria-label="Tipo de registro">${op(Object.entries(TIPO),s.t,"Compras e reparos")}</select>
     <select data-k="a" aria-label="Ano">${op([...new Set(D.hist.map(h=>h.dt.slice(0,4)).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`),
+ pedidos:telaPedidos,
+ pedir:telaPedir,
  nomes:()=>{const q=NOVO;NOVO="";telaNomes(q)},
  orcamentos:()=>moldura("orcamentos","Orçamentos antigos","Ex.: Baralhas 2018, LF000478, laminadora",s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
@@ -255,9 +358,9 @@ function achar(k){const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
     for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
   return{L,r}}
 function filtrar(k,s,termos){const r={termos};let L;
-  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.kq+m.sq>0))
+  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.ok))
       .map(m=>[m,nota(m,r.termos,(o,q)=>o.m.includes(q.s)?20:o.h.some(i=>D.hist[i].s===q.s)?12:o.c.includes(q.c)?6:0,cs)]).filter(x=>x[1]);
-    L.sort((a,b)=>b[1]-a[1]||(b[0].kq+b[0].sq>0)-(a[0].kq+a[0].sq>0)||a[0].d.localeCompare(b[0].d,"pt"))}
+    L.sort((a,b)=>b[1]-a[1]||b[0].ok-a[0].ok||a[0].d.localeCompare(b[0].d,"pt"))}
   else if(k==="historico"){L=D.hist.filter(h=>(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t)&&(!s.a||h.dt.startsWith(s.a))).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
   else{L=D.orc.filter(h=>(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
   return L.map(x=>x[0])}
@@ -267,7 +370,7 @@ function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["mat
     `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.t||s.a||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
   if($("mais"))$("mais").onclick=()=>{s.n+=80;res(k)}}
-const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.kq+m.sq>0?"t":"z"}">${[kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
+const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.ok?"t":"z"}">${[m.ct&&m.ct.vale?`${m.ct.q} na contagem`:"",kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
 function matHtml(m,T){const loc=[...new Map([...m.k.map(k=>k[1]),...m.s.map(s=>s[2])].filter(Boolean).map(ende).map(x=>[plano(x).replace(/\b0+(?=\d)/g,""),x])).values()];
   return`<div class="it pn"><button data-m="${D.mat.indexOf(m)}" aria-expanded="false"><span class="nm">${marca(m.d,T)}</span><span class="qt">${saldo(m)}</span>
   <span class="ln"><span class="aa">${E(m.a||"Sem código AA")}</span>${m.f?`<span>${E(m.f)}</span>`:""}<span>${E(loc.slice(0,2).join(" | ")||"Sem local cadastrado")}</span>${m.c.length?`<span>Células: ${E(m.c.slice(0,5).join(", "))}</span>`:""}</span></button></div>`}
@@ -276,17 +379,18 @@ const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>For
 function refs(m){return[...new Set([m.d,...m.x].flatMap(s=>s.split(/[\s,;:()]+/)).map(junto).filter(x=>x.length>=6&&/\d{2}/.test(x)&&!/^aa\d{8}$/.test(x)&&(/[a-z]/.test(x)||x.length>=7)&&!/^m\d+x\d+$/.test(x)))]}
 function detalhe(m){const hs=m.h.map(i=>D.hist[i]),R=refs(m),ps=R.length?D.hist.filter(h=>!m.h.includes(h.i)&&R.some(r=>h.C.includes(r))):[],o=(a,b)=>b.dt.localeCompare(a.dt);
   const mq=m.m.map(s=>MQ.get(s)||{s,c:"",n:""});
-  return`<div class="det">${m.x.length?`<div><h3>Outras descrições</h3>${m.x.map(E).join("<br>")}</div>`:""}
+  return`<div class="det"><div>${acoes(m,D.mat.indexOf(m))}</div>${m.ct?`<p>Contagem da equipe: <b>${m.ct.q}</b> em ${br(m.ct.em)}, por ${E(m.ct.por)}${m.ct.vale?"":" (mais antiga que o Kanban, não conta no saldo)"}</p>`:""}${m.x.length?`<div><h3>Outras descrições</h3>${m.x.map(E).join("<br>")}</div>`:""}
   ${m.k.length?`<div><h3>Kanban da manutenção (${br(D.datas.kanban)})</h3><div class="tb"><table><tr>${m.k.length>1?"<th>Nome no Kanban</th>":""}<th>Local</th><th>Quantidade</th><th>Depósito</th><th></th></tr>${m.k.map(k=>`<tr>${m.k.length>1?`<td>${E(k[7])}</td>`:""}<td>${k[1]?endeH(k[1]):"não informado"}</td><td>${k[2]??"não informada"}${k[5]!=null?` <span class="mut">(mínimo ${k[5]})</span>`:""}</td><td>${E(/barrac/i.test(k[1])?"Barracão":DEP[k[3]]||"não informado")}</td><td class="n"><a href="${E(D.kanban+k[0])}" target="_blank" rel="noopener">${k[4]?"Ver foto no SharePoint":"Abrir no SharePoint"}</a></td></tr>`).join("")}</table></div>${m.k.length>1?`<p class="mut sm">${m.k.length} itens do Kanban usam este mesmo código AA. Confira o nome antes de retirar.</p>`:""}</div>`:""}
   ${m.s.length?`<div><h3>Estoque no SAP (${br(D.datas.sap)})</h3><div class="tb"><table><tr><th>Depósito</th><th>Posição</th><th>Saldo</th><th>Centro</th></tr>${m.s.map(s=>`<tr><td>${E(DEP[s[1]]||s[1])}</td><td>${s[2]?endeH(s[2]):"sem posição"}</td><td>${s[3]}</td><td>${s[0]==="5801"?"5801 (CC)":s[0]==="5802"?"5802 (TR)":E(s[0])}</td></tr>`).join("")}</table></div></div>`:""}
   ${mq.length||m.c.length||m.hc.length?`<div><h3>Onde é usado</h3>${mq.map(q=>`<span class="tag">${E([q.c,q.s,q.n].filter(Boolean).join(" · "))}</span>`).join("")}${m.c.filter(c=>!mq.some(q=>q.c===c)).map(c=>`<span class="tag">${E(c)}</span>`).join("")}${m.hc.map(c=>`<span class="tag">${E(c)} (já comprado para)</span>`).join("")}</div>`:""}
   ${hs.length?`<div><h3>Compras e reparos com este código AA</h3><div class="tb">${tabH(hs.sort(o).slice(0,15),[])}</div></div>`:""}
   ${ps.length?`<div><h3>Compras e reparos com a mesma referência na descrição (confira se é a mesma peça)</h3><div class="tb">${tabH(ps.sort(o).slice(0,10),[])}</div></div>`:""}
   ${!hs.length&&!ps.length?'<p class="mut sm">Nenhuma compra ou reparo encontrado para esta peça.</p>':""}</div>`}
-$("pg").addEventListener("click",async e=>{const b=e.target.closest("[data-m]"),c=e.target.closest("[data-cp]");
+$("pg").addEventListener("click",async e=>{const b=e.target.closest("[data-m]"),c=e.target.closest("[data-cp]"),g=e.target.closest("[data-pc],[data-qt],[data-uz]");
+  if(g){const a=Object.keys(g.dataset)[0];return abrePeca(a,+g.dataset[a],g)}
   if(b){const x=b.nextElementSibling;if(x)x.remove();else b.insertAdjacentHTML("afterend",detalhe(D.mat[+b.dataset.m]));b.setAttribute("aria-expanded",String(!x))}
   if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent="Copiado"}catch(_){prompt("Copie o caminho:",c.dataset.cp)}setTimeout(()=>c.textContent="Copiar caminho",1800)}});
-function rota(){const k=location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
+function rota(){const k=location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(k==="pedir"?"pedidos":TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
 addEventListener("hashchange",rota);
 
 /* ---------- login e dados: mesmo projeto Firebase e mesma senha do PlanBoard ----------
@@ -321,7 +425,7 @@ async function iniciar(){
   const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
     if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("login").hidden=false;return}
     const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
-    try{const d=await baixar(F);if(v!==VEZ)return;if(d){await lerNomes(F).catch(()=>{});preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
+    try{const d=await baixar(F);if(v!==VEZ)return;if(d){await Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{});if(v!==VEZ)return;preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
     catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
 iniciar().catch(x=>$("st").textContent="Não foi possível abrir: "+x.message);
 </script>
