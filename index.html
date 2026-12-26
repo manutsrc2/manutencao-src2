@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
 <meta name="tdm-reservation" content="1">
-<title>Portal da Manutenção SRC2</title>
+<title>Maintenance Portal SRC2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -89,7 +89,7 @@ body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
 </head>
 <body>
 <div id="login" hidden><form id="fm">
-  <div><h1>Portal da Manutenção</h1><p class="mut sm" id="lgTxt"></p></div>
+  <div><h1 lang="en">Maintenance Portal</h1><p class="mut sm" id="lgTxt"></p></div>
   <label>Código Z<input id="lgU" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="Z0000000"></label>
   <label>Senha<input id="lgP" name="password" type="password" autocomplete="current-password" required minlength="6"></label>
   <label id="lgP2W" hidden>Repita a senha<input id="lgP2" type="password" autocomplete="new-password" minlength="6"></label>
@@ -97,7 +97,7 @@ body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
   <div class="er" id="lgE" role="alert"></div>
   <button type="button" class="lnk sm" id="lgM"></button>
 </form></div>
-<header><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg>Manutenção SRC2</b>
+<header><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg><span lang="en">Maintenance Portal</span></b>
   <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartFinder</a><a href="#/pedidos">Solicitações de compra</a><a href="#/saldos">Alterações de saldo<span id="navS" class="ct" hidden></span></a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a></nav>
   <button id="sair" hidden>Sair</button></header>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main><div id="marca"></div><!-- marca d'água de autoria: o texto vem de config/credito {t}, no banco -->
@@ -457,7 +457,7 @@ const br=d=>d?d.split("-").reverse().join("/"):"sem data";
 const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},historico:{q:"",c:"",t:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
 const TELA={
- "":()=>{$("pg").innerHTML=`<div class="capa"><h1>Portal da Manutenção</h1><p>${ehPro()?"Programação da manutenção da SRC2.":"Peças, compras, orçamentos e programação da SRC2 em um só lugar."}</p></div><div class="cards">${ehPro()?"":`
+ "":()=>{$("pg").innerHTML=`<div class="capa" lang="en"><h1>Maintenance Portal SRC2</h1><p>${ehPro()?"Maintenance scheduling":"Spare parts, purchasing, quotations & maintenance scheduling"} · ZF Sorocaba</p></div><div class="cards">${ehPro()?"":`
   <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartFinder</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
   <a class="pn" href="#/pedidos">${tile("pedidos")}<div><h2>Solicitações de compra</h2><p>Solicite item novo ou reposição e avise o suprimentos.</p></div></a>
   <a class="pn" href="#/saldos">${tile("saldos")}<div><h2>Alterações de saldo</h2><p>O que mudou no PartFinder e falta acertar no Kanban, no SAP ou comprar.</p></div></a>
