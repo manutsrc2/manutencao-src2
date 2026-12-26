@@ -84,6 +84,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
 @media(max-width:560px){header{padding:0 12px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
+body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
 </style>
 </head>
 <body>
@@ -199,9 +200,17 @@ function ende(s){const t=s.toUpperCase().replace(/^\s+|\s+$/g,"");let m=/^C0?(\d
   if(m)return["Corredor "+m[1],m[2]&&"Prateleira "+m[2]+(m[5]||""),m[3]&&"Caixa "+m[3],m[4]&&"Gancho "+m[4],m[6]&&"Gaveta "+m[6]+m[7],m[8]&&"Armário "+m[8],m[9]&&"Caixa "+m[9],m[10]&&"Gancho "+m[10]].filter(Boolean).join(", ")+(m[11]?m[11].toLowerCase():"");
   m=/^A(\d+)P(\d+)(?:CX?([\d\/]+))?$/.exec(t);if(m)return`Armário ${m[1]}, Prateleira ${m[2]}`+(m[3]?`, Caixa ${m[3]}`:"");return s.trim()}
 const endeH=s=>{const e=ende(s);return E(e)+(e!==s.trim()?` <span class="mut">(${E(s.trim())})</span>`:"")};
-let D=null,VOC=[],CELS=new Set,MQ=new Map,LF=new Map,EU="",DONO=false,ADM=false;/* ADM = nível Administrador: vê a Gestão de usuários */
+let D=null,VOC=[],CELS=new Set,MQ=new Map,LF=new Map,EU="",DONO=false,ADM=false,NV="";
+/* NV = nível de quem entrou: adm (Administrador), mge (Manutenção Gestão), mop (Manutenção Operação), pro (Produção). Vem de acesso/{Z} e a trava de verdade são as regras do Firestore.
+   DONO = quem criou o portal: sempre pode gerir usuários e atualizar os dados. */
+const NIVEIS={adm:"Vê e altera tudo, exclui e gere os usuários.",mge:"Vê os valores. No PlanBoard cria e edita, com ordem SAP obrigatória na atividade nova, mas não exclui.",mop:"Não vê valores. No PlanBoard só consulta, adiciona anotações, manda sugestões e lança a própria ausência.",pro:"Não entra no PartFinder nem nas compras. No PlanBoard vê Sugestões, Backlog e Andamento."};
+const veValor=()=>NV==="adm"||NV==="mge",ehPro=()=>NV==="pro";
+/* contatos do fornecedor: D.forn[nome simplificado] = [[e-mail, telefone], ...] */
+const contatos=n=>(D.forn&&n&&n!=="Não sei"&&D.forn[plano(n)])||[];
+const contH=n=>contatos(n).map(([e,f])=>[e&&`<a href="mailto:${E(encodeURIComponent(e).replace("%40","@"))}">${E(e)}</a>`,f&&E(f)].filter(Boolean).join("<br>")).join("<br>")||'<span class="mut">não informado</span>',contT=n=>contatos(n).map(c=>c.filter(Boolean).join(" ")).join("; ")||"não informado";
 
-function preparar(d){D=d;MQ=new Map(d.maq.map(m=>[m.s,m]));LF=new Map(d.maq.filter(m=>m.l).map(m=>[+m.l.slice(2),m]));CELS=new Set(d.maq.map(m=>m.c).filter(Boolean));
+function preparar(d){const val=veValor()&&d.val;delete d.val;if(val)val.v.forEach((x,i)=>{const h=d.hist[i];h[12]=x;for(const c in val.x[i]||{})h[c]=val.x[i][c]});else d.hist.forEach(h=>h[12]="");
+  D=d;MQ=new Map(d.maq.map(m=>[m.s,m]));LF=new Map(d.maq.filter(m=>m.l).map(m=>[+m.l.slice(2),m]));CELS=new Set(d.maq.map(m=>m.c).filter(Boolean));
   const v=new Set,mk=(o,forte,resto)=>{o.F=" "+plano(forte)+" ";const r=plano(resto);o.T=o.F+r+" ";o.C=junto(forte)+"|"+junto(resto);o.T.split(" ").forEach(w=>{if(w.length>3&&!/\d/.test(w))v.add(w)})};
   for(const m of d.mat){m.kq=m.k.reduce((s,k)=>s+(k[2]||0),0);m.sq=m.s.reduce((s,k)=>s+(k[3]||0),0);
     m.hc=[...new Set(m.h.map(i=>d.hist[i][9]).filter(c=>CELS.has(c)&&!m.c.includes(c)))];
@@ -216,7 +225,7 @@ function grupo(t){for(const g of GRUPOS)if(g.m.some(m=>tem(t,m)))return g.n;retu
 /* ---------- nomes que a equipe cadastra ---------- */
 const semBanco=()=>location.search==="?local"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function lerNomes(F){const s=await F.getDocs(F.collection(F.fdb,"nomes"));NOMES=s.docs.map(d=>({id:d.id,...d.data()}));montar()}
-function telaNomes(ini="",msg="",ed=null){const cx='style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"',G=conjuntos(),meu=g=>DONO||g.docs.every(n=>n.por===EU);
+function telaNomes(ini="",msg="",ed=null){const cx='style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"',G=conjuntos(),meu=g=>ADM||g.docs.every(n=>n.por===EU);
   $("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Junte os nomes que querem dizer a mesma peça. Quem buscar por qualquer um deles acha todos. Vale para todos, em português ou inglês.</p>
   <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px">${ed?"<b>Alterando um conjunto de nomes</b>":""}<label>Como a equipe chama (um ou mais, separe por vírgula)<br><input id="nN" required maxlength="400" placeholder="lâmpada, refletor" ${cx} value="${E(ed?ed.nomes.join(", "):ini)}"></label>
   <label>Como está no cadastro (um ou mais, separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="luminária, LED" ${cx} value="${E(ed?ed.como.join(", "):"")}"></label>
@@ -232,7 +241,7 @@ function telaNomes(ini="",msg="",ed=null){const cx='style="width:100%;padding:10
     const g1=N.find(x=>x.length>40);if(g1)return av(`“${g1}” é comprido demais: cada nome vai até 40 letras. Faltou uma vírgula?`);
     if(como.length>200)return av("A lista do cadastro passou de 200 letras. Tire algum nome.");
     const k=C.map(plano).sort().join("|"),ja=ed&&ed.k===k?ed:null,igual=G.find(g=>g.k===k&&g!==ed),tem1=new Set([...(igual?igual.nomes:[]),...(ja?ja.docs.filter(n=>separa(n.nome).length===1).map(n=>n.nome):[])].map(plano)),quer=new Set(N.map(plano));
-    const poe=N.filter(x=>!tem1.has(plano(x))).map(nome=>({nome,como,por:EU})),tira=!ed?[]:ja?ed.docs.filter(n=>separa(n.nome).length!==1||!quer.has(plano(n.nome))):ed.docs;
+    const poe=N.filter(x=>!tem1.has(plano(x))).map(nome=>({nome,como,por:ed?ed.docs[0].por:EU})),tira=!ed?[]:ja?ed.docs.filter(n=>separa(n.nome).length!==1||!quer.has(plano(n.nome))):ed.docs;
     if(!poe.length&&!tira.length)return av("Esses nomes já estão cadastrados.");
     bt.disabled=true;try{await troca(poe,tira);S.materiais={q:N[0],c:"",t:"",d:"",s:false,n:40};telaNomes("",`Salvo. Buscar “${N[0]}” acha ${achar("materiais").L.length} materiais.`)}catch(x){bt.disabled=false;err(x)}};
   if($("nX"))$("nX").onclick=()=>telaNomes();
@@ -247,8 +256,9 @@ const chavePeca=m=>m.a||"K"+(m.k[0]?m.k[0][0]:junto(m.d).slice(0,40)),dataBr=s=>
 function aplicar(m){const p=PECAS.get(chavePeca(m))||{};m.c0||=m.c;m.m0||=m.m;m.c=[...new Set([...m.c0,...(p.cels||[])])];m.m=[...new Set([...m.m0,...(p.maqs||[])])];
   m.ct=typeof p.qtd==="number"?{q:p.qtd,por:p.qPor,em:p.qEm,vale:p.qEm>=D.datas.kanban}:null;
   m.ok=m.ct&&m.ct.vale?m.ct.q>0||m.s.some(s=>s[1]==="5300"&&s[3]>0):m.kq+m.sq>0}
+const lerMarca=async F=>{try{const d=await F.getDoc(F.doc(F.fdb,"config","credito"));$("marca").textContent=d.data()?.t||""}catch(_){}};
 async function lerEquipe(F){const L=async c=>(await F.getDocs(F.collection(F.fdb,c))).docs.map(d=>({id:d.id,...d.data()})),g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"config",i));return d.exists()?d.data():{}};
-  const[a,b,c,n,m]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU),g("credito")]);$("marca").textContent=m.t||"";PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
+  const[a,b,c,n]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU)]);PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
 async function gravaPeca(m,x){const k=chavePeca(m),v={...x,por:EU};if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"pecas",k),v,{merge:true})}PECAS.set(k,{...(PECAS.get(k)||{}),...v});aplicar(m);mapaVivo()}
 const falha=x=>/permission/.test(x.code||"")?"Seu código Z não pode gravar isso. Fale com o PCM.":"Não foi possível salvar: "+x.message;
 
@@ -271,36 +281,43 @@ const ELET=/^(Inversor|Servo|Motor|Relé|Contator|Disjuntor|Fus[ií]|Fonte|CLP|I
 const UNS=[["unidade","unidades"],["metro","metros",1],["litro","litros",1],["quilo","quilos",1],["par","pares"],["jogo","jogos"],["caixa","caixas"],["pacote","pacotes"],["rolo","rolos"],["barra","barras"],["lata","latas"],["galão","galões"]];
 const nBr=n=>Number(n).toLocaleString("pt-BR",{useGrouping:false,maximumFractionDigits:3}),comUn=(n,u)=>u?nBr(n)+" "+u[n>0&&n<2?0:1]:nBr(n);
 const unDe=p=>UNS.find(u=>u.includes(String(p.qtd).split(" ")[1])),qMin=p=>comUn(p.min,unDe(p)),qSal=p=>comUn(p.saldo,unDe(p));
-function telaPedir(){const m=PRE;PRE=null;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
-  $("pg").innerHTML=`${h1("pedidos",m?"Solicitar compra de item cadastrado":"Solicitar item novo")}<p class="mut">${m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache no PartFinder e use “Solicitar compra” nela."}</p>
+/* EDP = solicitação que está sendo editada */
+let EDP=null;
+function telaPedir(){const pe=EDP;EDP=null;const m=pe?pe.tipo==="existente"&&D.mat.find(x=>chavePeca(x)===pe.peca)||null:PRE;PRE=null;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
+  $("pg").innerHTML=`${h1("pedidos",pe?"Editar solicitação":m?"Solicitar compra de item cadastrado":"Solicitar item novo")}<p class="mut">${pe&&!m?"":m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache no PartFinder e use “Solicitar compra” nela."}</p>
   <form id="fp" class="pn fg" novalidate>
   <label>Tipo de material<select id="pN" required>${op(["Elétrico","Mecânico"],m?ELET.test(m.g)?"Elétrico":m.g==="Outros"?"":"Mecânico":"","Escolha")}</select></label>
   ${t("pI","Item",m?m.d:"",'required maxlength="150" placeholder="Sensor indutivo M12"')}${t("pM","Modelo",m?(m.x.find(x=>/\d/.test(x)&&x!==m.f)||m.d).slice(0,120):"",'required maxlength="120" placeholder="BES 516-324-E3-C-S4"')}
   <div id="pJa" class="s2 sm"></div>
-  ${t("pF","Fabricante",m?m.f:"",'required maxlength="80" list="dlF"')}<div>${t("pO","Fornecedor",m?m.n||(h?h.fo:""):"",'required maxlength="80" list="dlO" placeholder="Quem vende"')}<label class="ck"><input type="checkbox" id="pOn"> Não sei o fornecedor</label></div>
+  ${t("pF","Fabricante",m?m.f:"",'required maxlength="80" list="dlF"')}<div>${t("pO","Fornecedor",m?m.n||(h?h.fo:""):"",'required maxlength="80" list="dlO" placeholder="Quem vende"')}<label class="ck"><input type="checkbox" id="pOn"> Não sei o fornecedor</label><div class="sm" id="pOc" aria-live="polite"></div></div>
   <datalist id="dlF">${[...new Set(D.mat.filter(x=>x.k.length).map(x=>x.f).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist><datalist id="dlO">${[...new Set(D.hist.map(x=>x.fo).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist>
   <div id="pC" class="s2 fg"></div>
   ${m?t("pS","Quanto tem hoje no estoque (0 se zerou)",m.ct&&m.ct.vale?m.ct.q:"",'required type="number" min="0" max="99999" step="1"'):""}${t("pQ","Quantidade a comprar","",'required type="number" min="1" max="99999" step="1"')}<label>Unidade de medida<select id="pUn">${UNS.map((u,i)=>`<option value="${i}">${u[0][0].toUpperCase()+u[0].slice(1)}</option>`).join("")}</select></label>${t("pE","Estoque mínimo que deve ter",m&&m.k[0]&&m.k[0][5]!=null?m.k[0][5]:"",'required type="number" min="0" max="99999" step="1"')}
   <div id="pU" class="s2 fg"></div>
   <div class="s2 fg"><b class="s2">Criticidade</b>${CRITQ.map(([k,q,o])=>`<label>${q}<select data-cr="${k}">${op(o,"","Escolha")}</select></label>`).join("")}<div id="pR" class="s2 sm mut">Responda as três perguntas e o portal calcula o nível.</div></div>
   <label class="s2">Por que precisa comprar<textarea id="pT" rows="4" maxlength="600" required></textarea><span class="mut sm" id="pTn">Mínimo de 20 caracteres.</span></label>
-  <div class="s2"><button class="bt p" id="pB">Salvar solicitação</button> <span class="er" id="pX" role="alert"></span></div></form>`;
-  const uso=seletor($("pU"),m?m.c.filter(c=>CELS.has(c)):[],m?m.m.filter(s=>MQ.has(s)):[]),cr={};
+  <div class="s2"><button class="bt p" id="pB">${pe?"Salvar alteração":"Salvar solicitação"}</button> <span class="er" id="pX" role="alert"></span></div></form>`;
+  const ped0=pe&&pe.saldo,uso=seletor($("pU"),pe?pe.cels:m?m.c.filter(c=>CELS.has(c)):[],pe?pe.maqs:m?m.m.filter(s=>MQ.has(s)):[]),cr={};
   const car=()=>{$("pC").innerHTML=(CAR[$("pN").value]||[]).map(([l,k,ph])=>`<label>${l} <span class='mut'>(opcional)</span><input data-car="${l}" data-id="${k}" maxlength="120" placeholder="${ph}"></label>`).join("")};car();$("pN").onchange=car;
   $("pUn").onchange=()=>{const f=UNS[$("pUn").value][2];for(const i of ["pS","pQ","pE"])if($(i))$(i).step=f?"any":"1";$("pQ").min=f?"0.001":"1"};
-  let fo="";$("pOn").onchange=()=>{const o=$("pO"),n=$("pOn").checked;if(n){fo=o.value;o.value=""}else o.value=fo;o.disabled=n;o.required=!n;o.placeholder=n?"Não sei":"Quem vende";if(!n)o.focus()};
+  const oc=()=>{const n=$("pO").value.trim();$("pOc").innerHTML=n?"Contato: "+contH(n):""};$("pO").oninput=oc;oc();
+  let fo="";$("pOn").onchange=()=>{const o=$("pO"),n=$("pOn").checked;if(n){fo=o.value;o.value=""}else o.value=fo;o.disabled=n;o.required=!n;o.placeholder=n?"Não sei":"Quem vende";if(!n)o.focus();oc()};
   document.querySelectorAll("[data-cr]").forEach(s=>s.onchange=()=>{cr[s.dataset.cr]=s.value;const n=critica(cr);$("pR").innerHTML=n?`Nível: <b>${CRITT[n]}</b>`:"Responda as três perguntas e o portal calcula o nível."});
   $("pT").oninput=()=>{const n=$("pT").value.trim().length;$("pTn").textContent=n<20?`Faltam ${20-n} caracteres.`:`${n} de 600 caracteres.`};
-  const abertos=()=>PEDS.filter(p=>ST.indexOf(p.status)<2);
+  const abertos=()=>PEDS.filter(p=>p!==pe&&ST.indexOf(p.status)<2);
   const ja=()=>{const c=junto($("pM").value),L=!m&&c.length>=5?D.mat.filter(x=>x.C.includes(c)).slice(0,4):[],P=abertos().filter(p=>m?p.peca===chavePeca(m):c.length>=5&&junto(p.mod)===c);
     $("pJa").innerHTML=(P.length?`<b>Já existe solicitação em aberto desta peça</b> (${E(P.map(p=>(p.nome||p.por)+", "+dataBr(p.em)).join("; "))}).<br>`:"")+(L.length?`<b>Esse modelo já tem cadastro:</b><br>${L.map(x=>`<button type="button" class="lnk" data-usa="${D.mat.indexOf(x)}">${E((x.a?x.a+" · ":"")+x.d)}</button>`).join("<br>")}`:"");
     $("pJa").querySelectorAll("[data-usa]").forEach(b=>b.onclick=()=>{PRE=D.mat[+b.dataset.usa];telaPedir();scrollTo(0,0)})};$("pM").onchange=ja;ja();
+  if(pe){const v=(i,x)=>{if($(i))$(i).value=x};v("pN",pe.nat);car();v("pI",pe.item);v("pM",pe.mod);v("pF",pe.fab);if(pe.forn==="Não sei"){$("pOn").checked=true;$("pOn").onchange()}else v("pO",pe.forn);oc();
+    const K=(CAR[pe.nat]||[]).map(x=>x[0]);pe.carac.split(new RegExp("; (?=(?:"+K.join("|")+"): )")).forEach(x=>{const j=x.indexOf(": "),i=document.querySelector(`[data-car="${CSS.escape(x.slice(0,j))}"]`);if(i)i.value=x.slice(j+2)});
+    const u=unDe(pe);v("pUn",Math.max(0,UNS.indexOf(u)));$("pUn").onchange();v("pQ",parseFloat(String(pe.qtd).replace(",",".")));v("pS",pe.saldo);v("pE",pe.min);v("pT",pe.motivo);$("pT").oninput();$("pR").innerHTML=`Nível atual: <b>${E(CRITT[pe.crit])}</b> Responda as três perguntas só se quiser mudar.`;ja()}
   $("fp").onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$("pX").textContent=t;if(i)i.focus()};er("");
     for(const i of $("fp").querySelectorAll("[required]"))if(!i.value.trim()||!i.checkValidity()){if(i.id!=="pT")return er(`Confira o campo “${i.closest("label").firstChild.textContent.trim()}”.`,i)}
-    const u=uso();if(u.erro)return er(u.erro,$("pU").querySelector("select"));const n=critica(cr);if(!n)return er("Responda as três perguntas de criticidade.",document.querySelector("[data-cr]"));
+    const u=uso();if(u.erro)return er(u.erro,$("pU").querySelector("select"));const n=critica(cr)||(pe&&!Object.values(cr).some(Boolean)?pe.crit:"");if(!n)return er("Responda as três perguntas de criticidade.",document.querySelector("[data-cr]"));
     const mt=$("pT").value.trim();if(mt.length<20)return er("Explique com pelo menos 20 caracteres por que precisa comprar.",$("pT"));
-    const v=i=>$(i).value.trim(),p={tipo:m?"existente":"novo",nat:v("pN"),item:v("pI"),aa:m?m.a:"",peca:m?chavePeca(m):"",mod:v("pM"),fab:v("pF"),forn:$("pOn").checked?"Não sei":v("pO"),carac:[...$("pC").querySelectorAll("input")].filter(i=>i.value.trim()).map(i=>i.dataset.car+": "+i.value.trim()).join("; "),saldo:m?+v("pS"):0,qtd:comUn(+v("pQ"),UNS[v("pUn")]),min:+v("pE"),cels:u.cels,maqs:u.maqs,crit:n,motivo:mt,status:"Novo",por:EU,nome:NOME,em:new Date().toISOString()};
-    $("pB").disabled=true;try{let id="x"+Date.now();if(!semBanco()){const F=await conecta();id=(await F.addDoc(F.collection(F.fdb,"pedidos"),p)).id}p.id=id;PEDS.push(p);
+    const v=i=>$(i).value.trim(),p={tipo:pe?pe.tipo:m?"existente":"novo",nat:v("pN"),item:v("pI"),aa:pe?pe.aa:m?m.a:"",peca:pe?pe.peca:m?chavePeca(m):"",mod:v("pM"),fab:v("pF"),forn:$("pOn").checked?"Não sei":v("pO"),carac:[...$("pC").querySelectorAll("input")].filter(i=>i.value.trim()).map(i=>i.dataset.car+": "+i.value.trim()).join("; "),saldo:m?+v("pS"):pe?pe.saldo:0,qtd:comUn(+v("pQ"),UNS[v("pUn")]),min:+v("pE"),cels:u.cels,maqs:u.maqs,crit:n,motivo:mt,...(pe?{}:{status:"Novo",por:EU,nome:NOME,em:new Date().toISOString()})};
+    $("pB").disabled=true;if(pe){try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"pedidos",pe.id),p)}Object.assign(pe,p);let av="";if(m&&p.saldo!==ped0)try{await gravaPeca(m,{qtd:p.saldo,qPor:EU,qEm:hoje()})}catch(x){av="A solicitação foi salva, mas o saldo da peça não foi atualizado."}return telaEnviar(pe,av)}catch(x){er(falha(x));$("pB").disabled=false;return}}
+    try{let id="x"+Date.now();if(!semBanco()){const F=await conecta();id=(await F.addDoc(F.collection(F.fdb,"pedidos"),p)).id}p.id=id;PEDS.push(p);
       let av="";if(m)try{await gravaPeca(m,{qtd:p.saldo,qPor:EU,qEm:hoje(),cels:[...new Set([...(PECAS.get(chavePeca(m))?.cels||[]),...u.cels])],maqs:[...new Set([...(PECAS.get(chavePeca(m))?.maqs||[]),...u.maqs])]})}catch(x){av="A solicitação foi salva, mas o saldo da peça não foi atualizado."}
       telaEnviar(p,av)}catch(x){er(falha(x));$("pB").disabled=false}}}
 
@@ -310,27 +327,27 @@ const W1252={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":1
 const encW=s=>[...String(s).normalize("NFC")].map(c=>{if(/[A-Za-z0-9_.~-]/.test(c))return c;const n=W1252[c]||c.codePointAt(0);return n<256?"%"+n.toString(16).toUpperCase().padStart(2,"0"):""}).join("");
 const maqTx=s=>{const q=MQ.get(s);return q?`${q.c} · ${q.s} · ${q.n}`:s};
 const assunto=p=>`Solicitação de compra - ${p.item} - ${p.cels.join(", ")} - criticidade ${p.crit.toLowerCase()}`.slice(0,150);
-const corpo=p=>["Olá,","",p.tipo==="novo"?"Solicitação de compra de item novo (sem cadastro):":"Solicitação de compra de item cadastrado:","","Item: "+p.item,!!p.aa&&"Código AA: "+p.aa,"Modelo: "+p.mod,"Fabricante: "+p.fab,"Fornecedor: "+(p.forn==="Não sei"?"não informado (o solicitante não sabe)":p.forn),"Tipo: "+p.nat,!!p.carac&&"Características: "+p.carac,p.tipo==="existente"&&"Saldo atual: "+(p.saldo?qSal(p):"zerado"),"Quantidade a comprar: "+p.qtd,"Estoque mínimo: "+qMin(p),"Criticidade: "+CRITT[p.crit],"Equipamentos: "+p.maqs.map(maqTx).join("; "),"","Motivo: "+p.motivo,"","Solicitante: "+[p.nome,p.por].filter(Boolean).join(" - ")].filter((x,i)=>typeof x==="string"&&(x||i!==6)).join("\r\n");
+const corpo=p=>["Olá,","",p.tipo==="novo"?"Solicitação de compra de item novo (sem cadastro):":"Solicitação de compra de item cadastrado:","","Item: "+p.item,!!p.aa&&"Código AA: "+p.aa,"Modelo: "+p.mod,"Fabricante: "+p.fab,"Fornecedor: "+(p.forn==="Não sei"?"não informado (o solicitante não sabe)":p.forn),p.forn!=="Não sei"&&"Contato do fornecedor: "+contT(p.forn),"Tipo: "+p.nat,!!p.carac&&"Características: "+p.carac,p.tipo==="existente"&&"Saldo atual: "+(p.saldo?qSal(p):"zerado"),"Quantidade a comprar: "+p.qtd,"Estoque mínimo: "+qMin(p),"Criticidade: "+CRITT[p.crit],"Equipamentos: "+p.maqs.map(maqTx).join("; "),"","Motivo: "+p.motivo,"","Solicitante: "+[p.nome,p.por].filter(Boolean).join(" - ")].filter(x=>typeof x==="string").join("\r\n");
 function telaEnviar(p,av=""){const cp=corpo(p).replace(/(\r\n){3,}/g,"\r\n\r\n");$("pg").innerHTML=`<h1>Solicitação salva</h1><p class="mut">Agora avise o suprimentos por e-mail. O texto abre pronto; você confere e envia.</p>${av?`<p class="er">${E(av)}</p>`:""}
-  <div class="pn fg" style="margin:16px 0"><label class="s2">Para<input id="mP" value="${E(MAILS)}" placeholder="nome@zf.com; outro@zf.com"></label><label class="s2">Cópia<input id="mK" value="${E(COPIA)}" placeholder="Opcional"></label><p class="er s2" id="mX" role="alert"></p><div class="s2 pre">${E(cp)}</div>
+  <div class="pn fg" style="margin:16px 0"><label class="s2">Para<input id="mP" ${ADM?"":"readonly "}value="${E(MAILS)}" placeholder="nome@zf.com; outro@zf.com"></label><label class="s2">Cópia<input id="mK" ${ADM?"":"readonly "}value="${E(COPIA)}" placeholder="Opcional"></label><p class="er s2" id="mX" role="alert"></p><div class="s2 pre">${E(cp)}</div>
   <div class="s2 fil" style="margin:0"><a class="bt p" id="mA" href="#">Abrir e-mail</a><button class="bt" id="mC">Copiar texto</button><a href="#/pedidos">Ver solicitações</a></div></div>`;
   $("mA").onclick=e=>{const L=lista($("mP").value),K=lista($("mK").value),j=L=>L.map(x=>encodeURIComponent(x).replace("%40","@")).join(";");$("mX").textContent="";if(!L.length||ruim(L)||ruim(K)){e.preventDefault();$("mX").textContent="Confira os endereços de e-mail.";(!L.length||ruim(L)?$("mP"):$("mK")).focus();return}$("mA").href="mailto:"+j(L)+"?"+(K.length?"cc="+j(K)+"&":"")+"subject="+encW(assunto(p))+"&body="+encW(cp)};
   $("mC").onclick=async()=>{try{await navigator.clipboard.writeText(cp);$("mC").textContent="Copiado"}catch(_){$("mC").textContent="Não deu para copiar"}};scrollTo(0,0)}
 
-let PABR=true;
+let PABR=true;const meuP=p=>ADM||p.por===EU;/* quem criou mexe na sua; o Administrador, em todas */
 function telaPedidos(){const L=PEDS.filter(p=>!PABR||ST.indexOf(p.status)<2).sort((a,b)=>(PABR?["Alta","Média","Baixa"].indexOf(a.crit)-["Alta","Média","Baixa"].indexOf(b.crit):0)||b.em.localeCompare(a.em));
   $("pg").innerHTML=`${h1("pedidos","Solicitações de compra")}<p class="mut">Peça já cadastrada: ache no <a href="#/materiais">PartFinder</a> e use “Solicitar compra”.</p>
   <div class="fil" style="margin-top:14px"><a class="bt p" href="#/pedir">Solicitar item novo</a><label><input type="checkbox" id="pA"${PABR?" checked":""}> Só em aberto</label><span id="pM2" class="er" role="alert"></span></div>
   ${L.length?L.map(p=>`<div class="pn det" style="margin-bottom:10px;padding-top:14px"><div><b>${E(p.item)}</b> <span class="tag">Criticidade ${E(p.crit.toLowerCase())}</span><span class="tag">${p.tipo==="novo"?"Item novo":E(p.aa||"Cadastrado sem AA")}</span>
-   <p class="sm">${E([p.mod,p.fab,p.forn==="Não sei"?"fornecedor não informado":"fornecedor "+p.forn,p.carac].filter(Boolean).join(" · "))}</p><p class="sm">Comprar <b>${E(p.qtd)}</b>, mínimo ${qMin(p)}${p.tipo==="existente"?`, saldo informado ${qSal(p)}`:""}. ${E(p.maqs.map(maqTx).join("; "))}</p><p>${E(p.motivo)}</p>
+   <p class="sm">${E([p.mod,p.fab,p.forn==="Não sei"?"fornecedor não informado":"fornecedor "+p.forn,p.carac].filter(Boolean).join(" · "))}</p>${p.forn==="Não sei"?"":`<p class="sm">Contato do fornecedor: ${contH(p.forn).replaceAll("<br>"," · ")}</p>`}<p class="sm">Comprar <b>${E(p.qtd)}</b>, mínimo ${qMin(p)}${p.tipo==="existente"?`, saldo informado ${qSal(p)}`:""}. ${E(p.maqs.map(maqTx).join("; "))}</p><p>${E(p.motivo)}</p>
    <p class="mut sm">${E(p.nome||p.por)}, ${dataBr(p.em)}${p.stPor?`. ${E(p.status)} por ${E(p.stPor)} em ${dataBr(p.stEm)}`:""}</p></div>
-   <div class="fil" style="margin:0"><label>Situação <select data-st="${E(p.id)}">${ST.map(s=>`<option${s===p.status?" selected":""}>${s}</option>`).join("")}</select></label><button class="lnk" data-ml="${E(p.id)}">Enviar por e-mail</button>${DONO||p.por===EU?`<button class="lnk" data-ap="${E(p.id)}">Apagar</button>`:""}</div></div>`).join(""):`<div class="pn" style="padding:20px">Nenhuma solicitação${PABR?" em aberto":""}.</div>`}
-  ${DONO?`<form id="fe" class="pn fg" style="margin-top:20px"><label class="s2">E-mails que recebem as solicitações (separe por ponto e vírgula)<input id="eM" value="${E(MAILS)}" maxlength="400"></label><label class="s2">Em cópia<input id="eK" value="${E(COPIA)}" maxlength="400"></label><div class="s2"><button class="bt">Salvar e-mails</button> <span id="eX" class="sm" role="status"></span></div></form>`:""}`;
+   <div class="fil" style="margin:0">${meuP(p)?`<label>Situação <select data-st="${E(p.id)}">${ST.map(s=>`<option${s===p.status?" selected":""}>${s}</option>`).join("")}</select></label>`:`<span>Situação: <b>${E(p.status)}</b></span>`}<button class="lnk" data-ml="${E(p.id)}">Enviar por e-mail</button>${meuP(p)?`<button class="lnk" data-ep="${E(p.id)}">Editar</button><button class="lnk" data-ap="${E(p.id)}">Apagar</button>`:""}</div></div>`).join(""):`<div class="pn" style="padding:20px">Nenhuma solicitação${PABR?" em aberto":""}.</div>`}
+  ${ADM?`<form id="fe" class="pn fg" style="margin-top:20px"><label class="s2">E-mails que recebem as solicitações (separe por ponto e vírgula)<input id="eM" value="${E(MAILS)}" maxlength="400"></label><label class="s2">Em cópia<input id="eK" value="${E(COPIA)}" maxlength="400"></label><div class="s2"><button class="bt">Salvar e-mails</button> <span id="eX" class="sm" role="status"></span></div></form>`:""}`;
   const er=x=>$("pM2").textContent=falha(x),ac=(a,f)=>document.querySelectorAll(`[data-${a}]`).forEach(b=>{const p=PEDS.find(x=>x.id===b.dataset[a]);b[a==="st"?"onchange":"onclick"]=()=>f(p,b)});
-  $("pA").onchange=e=>{PABR=e.target.checked;telaPedidos()};ac("ml",p=>telaEnviar(p));
+  $("pA").onchange=e=>{PABR=e.target.checked;telaPedidos()};ac("ml",p=>telaEnviar(p));ac("ep",p=>{EDP=p;telaPedir();scrollTo(0,0)});
   ac("st",async(p,b)=>{const x={status:b.value,stPor:EU,stEm:new Date().toISOString()};try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"pedidos",p.id),x)}Object.assign(p,x);telaPedidos()}catch(y){er(y);b.value=p.status}});
   ac("ap",async(p,b)=>{if(b.textContent==="Apagar"){b.textContent="Confirmar: apagar esta solicitação";return}try{if(!semBanco()){const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"pedidos",p.id))}PEDS=PEDS.filter(x=>x!==p);telaPedidos()}catch(y){er(y)}});
-  if(DONO)$("fe").onsubmit=async e=>{e.preventDefault();const v=$("eM").value.trim(),k=$("eK").value.trim();if(ruim(lista(v))||ruim(lista(k))){$("eX").textContent="Confira os endereços.";return}try{if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"config","portal"),{emails:v,copia:k})}MAILS=v;COPIA=k;$("eX").textContent="Salvo."}catch(x){$("eX").textContent=falha(x)}}}
+  if(ADM)$("fe").onsubmit=async e=>{e.preventDefault();const v=$("eM").value.trim(),k=$("eK").value.trim();if(ruim(lista(v))||ruim(lista(k))){$("eX").textContent="Confira os endereços.";return}try{if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"config","portal"),{emails:v,copia:k})}MAILS=v;COPIA=k;$("eX").textContent="Salvo."}catch(x){$("eX").textContent=falha(x)}}}
 
 /* dentro da peça: pedir compra, contar saldo, informar células */
 const acoes=(m,i)=>`<div class="fil" style="margin:12px 0 0"><button class="bt p" data-pc="${i}">Solicitar compra</button><button class="bt" data-qt="${i}">Atualizar saldo</button><button class="bt" data-uz="${i}">Informar células</button></div><div class="ed"></div>`;
@@ -374,38 +391,40 @@ const marca=(s,L)=>{let h=E(s);const ps=[...new Set(L.flatMap(t=>t.sin||(t.pal?[
 
 /* ---------- gestão de usuários (só administradores) ----------
    config/usuarios = {niveis:[{id,n}], pessoas:{Z0000000:{n:nome,ct:centro de trabalho (opcional),nv:id do nível,por:quem incluiu pela tela}}}. Quem está em pessoas entra nos dois sites. Os nomes ficam no banco, nunca neste arquivo.
-   O nível "adm" (id fixo) dá acesso a esta tela, e as regras do Firestore só deixam o dono e os "adm" ler e gravar este documento. Os outros níveis ainda são só anotação. */
+   O nível manda nos dois sites (NIVEIS). As regras do Firestore leem daqui; acesso/{Z} = {nv,ct} é a cópia que cada pessoa pode ler, para o site saber o que mostrar, por isso os dois são gravados juntos. */
 let US=null,UQ="",UN="";
-const ehAdm=async F=>{if(DONO)return true;try{const d=await F.getDoc(usRef(F));return d.exists()&&d.data().pessoas?.[EU]?.nv==="adm"}catch(_){return false}};
 const usRef=F=>F.doc(F.fdb,"config","usuarios");
 async function gravaUs(x){if(semBanco())return;const F=await conecta();await F.updateDoc(usRef(F),x)}
-async function tiraUs(z){if(semBanco())return;const F=await conecta();await F.updateDoc(usRef(F),{["pessoas."+z]:F.deleteField()})}
+const acRef=(F,z)=>F.doc(F.fdb,"acesso",z);
+async function nivelUs(z,nv){if(semBanco())return;const F=await conecta(),b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z+".nv"]:nv});b.set(acRef(F,z),{nv,ct:US.pessoas[z].ct||""});await b.commit()}
+async function tiraUs(z){if(semBanco())return;const F=await conecta(),b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z]:F.deleteField()});b.delete(acRef(F,z));await b.commit()}
 /* inclui a pessoa e o nome que aparece em "Criado por" nos dois sites. Lê de novo antes, para não passar por cima de outro administrador */
-async function poeUs(z,p){if(semBanco())return;const F=await conecta(),d=await F.getDoc(usRef(F));if(d.data()?.pessoas?.[z]){US=d.data();throw{ja:1}}const b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z]:p});b.set(F.doc(F.fdb,"config","nome-"+z),{nome:p.n});await b.commit()}
+async function poeUs(z,p){if(semBanco())return;const F=await conecta(),d=await F.getDoc(usRef(F));if(d.data()?.pessoas?.[z]){US=d.data();throw{ja:1}}const b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z]:p});b.set(F.doc(F.fdb,"config","nome-"+z),{nome:p.n});b.set(acRef(F,z),{nv:p.nv,ct:p.ct||""});await b.commit()}
 async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuários");
   if(!US){$("pg").innerHTML=topo+'<p class="mut">Carregando…</p>';try{if(semBanco())US={niveis:[],pessoas:{}};else{const F=await conecta(),d=await F.getDoc(usRef(F));US={niveis:[],pessoas:{},...(d.exists()?d.data():{})}}}catch(x){$("pg").innerHTML=topo+`<p class="er">Não foi possível carregar: ${E(x.message)}</p>`;return}if(location.hash!=="#/usuarios"||!ADM)return}
   const P=Object.entries(US.pessoas).map(([z,p])=>({z,...p})).sort((a,b)=>a.n.localeCompare(b.n,"pt-BR")),nv=()=>US.niveis.map(x=>[x.id,x.n]),tot=id=>P.filter(p=>US.pessoas[p.z].nv===id).length;
-  $("pg").innerHTML=`${topo}<p class="mut">${P.length} pessoas com código Z liberado, com ou sem senha criada. Quem é Administrador vê esta tela e pode mudar os níveis. Os outros níveis ainda são só uma anotação.</p>
+  $("pg").innerHTML=`${topo}<p class="mut">${P.length} pessoas com código Z liberado, com ou sem senha criada. O nível vale no portal e no PlanBoard. Quem mudar de nível precisa recarregar a página.</p>
   <form id="uA" class="pn fg"><b class="s2">Adicionar pessoa</b><label>Nome<input id="aN" maxlength="80" required placeholder="Nome e sobrenome"></label><label>Código Z<input id="aZ" maxlength="10" required placeholder="Z0000000" autocapitalize="characters" spellcheck="false"></label><label>Centro de trabalho <span class="mut">(opcional)</span><input id="aC" maxlength="20" placeholder="TEC-004Z"></label><label>Nível<select id="aV"></select></label><div class="s2"><button class="bt p" id="aB">Adicionar pessoa</button> <span id="aX" class="sm" role="status"></span></div></form>
   <div class="fil" style="margin-top:20px"><input id="uQ" type="search" value="${E(UQ)}" placeholder="Nome, código Z ou centro de trabalho" aria-label="Buscar pessoa" style="flex:1 1 240px;min-width:0;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)"><select id="uN" aria-label="Filtrar por nível"></select></div>
   <p class="mut sm" id="uT" role="status"></p><p class="er" id="uX" role="alert"></p><div class="pn" id="uL" style="padding:6px 0"></div>
-  <h2 style="margin:28px 0 4px">Níveis de acesso</h2><p class="mut sm">Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível.</p><div class="pn" id="uV" style="padding:6px 0;margin-top:10px"></div>`;
+  <h2 style="margin:28px 0 4px">Níveis de acesso</h2><p class="mut sm">Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível. Um nível novo não abre nada até as permissões dele serem definidas.</p><div class="pn" id="uV" style="padding:6px 0;margin-top:10px"></div>`;
   const er=x=>$("uX").textContent=x?falha(x):"";
   const lista=()=>{if(UN&&UN!=="-"&&!US.niveis.some(x=>x.id===UN))UN="";$("uN").innerHTML=op([...nv().map(([i,n])=>[i,`${n} (${tot(i)})`]),["-",`A definir (${P.length-US.niveis.reduce((s,x)=>s+tot(x.id),0)})`]],UN,"Todos os níveis");
     const tem=z=>US.niveis.some(x=>x.id===US.pessoas[z].nv),q=plano(UQ).split(" ").filter(Boolean),L=P.filter(p=>{const t=plano(p.n+" "+p.z+" "+(p.ct||""));return q.every(w=>t.includes(w))&&(!UN||(UN==="-"?!tem(p.z):US.pessoas[p.z].nv===UN))});
     $("uT").textContent=L.length===P.length?"":`${L.length} de ${P.length} pessoas`;
     $("uL").innerHTML=L.map(p=>`<div class="us"><div><b>${E(p.n)}</b><br><span class="mut sm">${E([p.z,p.ct].filter(Boolean).join(" · "))}</span>${p.por?` <button type="button" class="lnk sm" data-tp="${E(p.z)}">Retirar</button>`:""}</div><select data-nv="${E(p.z)}" aria-label="Nível de ${E(p.n)}">${op(nv(),US.pessoas[p.z].nv,"A definir")}</select></div>`).join("")||'<div class="us">Ninguém encontrado.</div>';
     $("uL").querySelectorAll("[data-tp]").forEach(b=>b.onclick=async()=>{if(b.textContent==="Retirar"){b.textContent="Confirmar: tirar o acesso";return}const z=b.dataset.tp;er();b.disabled=true;try{await tiraUs(z);delete US.pessoas[z];telaUsuarios()}catch(x){b.disabled=false;er(x)}});
-    $("uL").querySelectorAll("[data-nv]").forEach(s=>s.onchange=async()=>{const z=s.dataset.nv,a=US.pessoas[z].nv||"";er();s.disabled=true;try{await gravaUs({["pessoas."+z+".nv"]:s.value});US.pessoas[z].nv=s.value;const f=document.activeElement;lista();niveis();if(f===document.body||f===s)document.querySelector(`[data-nv="${z}"]`)?.focus()}catch(x){s.value=a;s.disabled=false;er(x)}})};
-  const niveis=()=>{$("uV").innerHTML=US.niveis.map(x=>{const t=tot(x.id);return`<div class="us"><div><input data-rn="${E(x.id)}" value="${E(x.n)}" maxlength="40" aria-label="Nome do nível"> <span class="mut sm" style="display:inline-block;white-space:nowrap">${t} ${t===1?"pessoa":"pessoas"}</span></div>${t||x.id==="adm"?`<span class="mut sm">${t?"Em uso":"Fixo"}</span>`:`<button class="lnk" data-rv="${E(x.id)}">Remover</button>`}</div>`}).join("")+`<form class="us" id="uF"><div><input id="uNv" maxlength="40" placeholder="Nome do nível novo" aria-label="Nome do nível novo"> <button class="bt p">Adicionar</button></div></form><p class="er" id="uY" role="alert" style="padding:0 18px"></p>`;
+    $("uL").querySelectorAll("[data-nv]").forEach(s=>s.onchange=async()=>{const z=s.dataset.nv,a=US.pessoas[z].nv||"";er();s.disabled=true;try{await nivelUs(z,s.value);US.pessoas[z].nv=s.value;const f=document.activeElement;lista();niveis();if(f===document.body||f===s)document.querySelector(`[data-nv="${z}"]`)?.focus()}catch(x){s.value=a;s.disabled=false;er(x)}})};
+  const niveis=()=>{$("uV").innerHTML=US.niveis.map(x=>{const t=tot(x.id);return`<div class="us"><div><input data-rn="${E(x.id)}" value="${E(x.n)}" maxlength="40" aria-label="Nome do nível"> <span class="mut sm" style="display:inline-block;white-space:nowrap">${t} ${t===1?"pessoa":"pessoas"}</span><br><span class="mut sm">${E(NIVEIS[x.id]||"Ainda sem permissões definidas.")}</span></div>${t||NIVEIS[x.id]?`<span class="mut sm">${t?"Em uso":"Fixo"}</span>`:`<button class="lnk" data-rv="${E(x.id)}">Remover</button>`}</div>`}).join("")+`<form class="us" id="uF"><div><input id="uNv" maxlength="40" placeholder="Nome do nível novo" aria-label="Nome do nível novo"> <button class="bt p">Adicionar</button></div></form><p class="er" id="uY" role="alert" style="padding:0 18px"></p>`;
     const troca=async(L,ok)=>{try{await gravaUs({niveis:L});US.niveis=L;lista();niveis();if(ok)ok()}catch(x){niveis();$("uY").textContent=falha(x)}},rep=(n,id)=>US.niveis.some(x=>x.id!==id&&plano(x.n)===plano(n));
     $("uV").querySelectorAll("[data-rn]").forEach(i=>i.onchange=()=>{const n=i.value.trim(),x=US.niveis.find(x=>x.id===i.dataset.rn);if(!n||rep(n,x.id)){$("uY").textContent=n?"Já existe um nível com esse nome.":"O nível precisa de um nome.";i.value=x.n;return}troca(US.niveis.map(y=>y===x?{...y,n}:y))});
     $("uV").querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>troca(US.niveis.filter(x=>x.id!==b.dataset.rv)));
     $("uF").onsubmit=e=>{e.preventDefault();const n=$("uNv").value.trim();if(!n||rep(n)){$("uY").textContent=n?"Já existe um nível com esse nome.":"Digite o nome do nível.";return}troca([...US.niveis,{id:"n"+Date.now().toString(36),n}],()=>$("uNv").focus())}};
   $("uQ").oninput=e=>{UQ=e.target.value;lista()};$("uN").onchange=e=>{UN=e.target.value;lista()};lista();niveis();
-  $("aV").innerHTML=op(nv(),US.niveis.some(x=>x.id==="man")?"man":"","A definir");$("aX").textContent=msg;
+  $("aV").innerHTML=op(nv(),"","Escolha");$("aX").textContent=msg;
   $("uA").onsubmit=async e=>{e.preventDefault();const n=$("aN").value.trim().replace(/\s+/g," "),z=$("aZ").value.trim().toUpperCase(),av=t=>$("aX").innerHTML=`<span class="er">${E(t)}</span>`;$("aX").textContent="";
     if(n.length<3){$("aN").focus();return av("Digite o nome da pessoa.")}if(!/^Z\d{5,8}$/.test(z)){$("aZ").focus();return av("O código Z é a letra Z e os números, sem espaços.")}
+    if(!$("aV").value){$("aV").focus();return av("Escolha o nível de acesso.")}
     const ja=()=>av(`O código ${z} já está na lista, com o nome ${US.pessoas[z].n}.`);if(US.pessoas[z])return ja();
     const p={n,ct:$("aC").value.trim().toUpperCase(),nv:$("aV").value,por:EU,em:hoje()};$("aB").disabled=true;
     try{await poeUs(z,p);US.pessoas[z]=p;UQ=UN="";telaUsuarios(`${n} já pode criar a senha em “Primeiro acesso”, no portal ou no PlanBoard.`)}catch(x){$("aB").disabled=false;x.ja?ja():av(falha(x))}}}
@@ -416,16 +435,16 @@ const br=d=>d?d.split("-").reverse().join("/"):"sem data";
 const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},historico:{q:"",c:"",t:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
 const TELA={
- "":()=>{$("pg").innerHTML=`<div class="capa"><h1>Portal da Manutenção</h1><p>Peças, compras, orçamentos e programação da SRC2 em um só lugar.</p></div><div class="cards">
+ "":()=>{$("pg").innerHTML=`<div class="capa"><h1>Portal da Manutenção</h1><p>${ehPro()?"Programação da manutenção da SRC2.":"Peças, compras, orçamentos e programação da SRC2 em um só lugar."}</p></div><div class="cards">${ehPro()?"":`
   <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartFinder</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
   <a class="pn" href="#/pedidos">${tile("pedidos")}<div><h2>Solicitações de compra</h2><p>Solicite item novo ou reposição e avise o suprimentos.</p></div></a>
-  <a class="pn" href="#/historico">${tile("historico")}<div><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado, por quanto e com quem.</p></div></a>
+  <a class="pn" href="#/historico">${tile("historico")}<div><h2>Compras e reparos</h2><p>O que já foi comprado ou consertado${veValor()?", por quanto":""} e com quem.</p></div></a>
   <a class="pn" href="#/orcamentos">${tile("orcamentos")}<div><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></div></a>
-  <a class="pn" href="#/nomes">${tile("nomes")}<div><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></div></a>
+  <a class="pn" href="#/nomes">${tile("nomes")}<div><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></div></a>`}
   <a class="pn" href="https://manutsrc2.github.io/planboard-src2/">${tile("planboard")}<div><h2>PlanBoard</h2><p>Programação da manutenção.</p></div></a>
   <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/">${tile("vazamentos")}<div><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></div></a>
   ${ADM?`<a class="pn" href="#/usuarios">${tile("usuarios")}<div><h2>Gestão de usuários</h2><p>Quem tem código Z liberado e o nível de cada pessoa. Só administradores veem.</p></div></a>`:""}</div>
-  <p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.</p>
+  ${ehPro()?"":`<p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.</p>`}
   ${DONO?`<p class="sm" style="margin-top:12px"><button class="lnk" id="up">Atualizar dados</button><input type="file" id="arq" accept=".gz" hidden></p>`:""}`;
   if(DONO){$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}},
  usuarios:()=>ADM?telaUsuarios():TELA[""](),
@@ -484,7 +503,7 @@ const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq
 function matHtml(m,T){const loc=[...new Map([...m.k.map(k=>k[1]),...m.s.map(s=>s[2])].filter(Boolean).map(ende).map(x=>[plano(x).replace(/\b0+(?=\d)/g,""),x])).values()];
   return`<div class="it pn"><button data-m="${D.mat.indexOf(m)}" aria-expanded="false"><span class="nm">${marca(m.d,T)}</span><span class="qt">${saldo(m)}</span>
   <span class="ln"><span class="aa">${E(m.a||"Sem código AA")}</span>${m.f?`<span>${E(m.f)}</span>`:""}<span>${E(loc.slice(0,2).join(" | ")||"Sem local cadastrado")}</span>${m.c.length?`<span>Células: ${E(m.c.slice(0,5).join(", "))}</span>`:""}</span></button></div>`}
-const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Fornecedor</th><th>Qtd.</th><th>Valor total</th><th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tp]}</span></td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td>${E(h.q)}</td><td class="n">${E(h.v||"não informado")}</td><td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
+const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Fornecedor</th><th>Contato do fornecedor</th><th>Qtd.</th>${veValor()?"<th>Valor total</th>":""}<th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tp]}</span></td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td class="sm">${contH(h.fo)}</td><td>${E(h.q)}</td>${veValor()?`<td class="n">${E(h.v||"não informado")}</td>`:""}<td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
 /* ---------- PartFinder na planta (mapa de calor por célula) ----------
    O desenho é o mesmo do PlanBoard: vem de config/planta {j:JSON}, atrás do login, nunca neste arquivo. */
 let PLT=null,PLON=false;try{PLON=localStorage.getItem("pfPlanta")==="1"}catch(_){}
@@ -532,6 +551,7 @@ function refs(m){return[...new Set([m.d,...m.x].flatMap(s=>s.split(/[\s,;:()]+/)
 function detalhe(m){const hs=m.h.map(i=>D.hist[i]),R=refs(m),ps=R.length?D.hist.filter(h=>!m.h.includes(h.i)&&R.some(r=>h.C.includes(r))):[],o=(a,b)=>b.dt.localeCompare(a.dt);
   const mq=m.m.map(s=>MQ.get(s)||{s,c:"",n:""});
   return`<div class="det"><div>${acoes(m,D.mat.indexOf(m))}</div>${m.ct?`<p>Contagem da equipe: <b>${nBr(m.ct.q)}</b> em ${br(m.ct.em)}, por ${E(m.ct.por)}${m.ct.vale?"":" (mais antiga que o Kanban, não conta no saldo)"}</p>`:""}${m.x.length?`<div><h3>Outras descrições</h3>${m.x.map(E).join("<br>")}</div>`:""}
+  ${m.n?`<div><h3>Fornecedor no cadastro</h3>${E(m.n)}<br><span class="sm">${contH(m.n)}</span></div>`:""}
   ${m.k.length?`<div><h3>Kanban da manutenção (${br(D.datas.kanban)})</h3><div class="tb"><table><tr>${m.k.length>1?"<th>Nome no Kanban</th>":""}<th>Local</th><th>Quantidade</th><th>Depósito</th><th></th></tr>${m.k.map(k=>`<tr>${m.k.length>1?`<td>${E(k[7])}</td>`:""}<td>${k[1]?endeH(k[1]):"não informado"}</td><td>${k[2]??"não informada"}${k[5]!=null?` <span class="mut">(mínimo ${k[5]})</span>`:""}</td><td>${E(/barrac/i.test(k[1])?"Barracão":DEP[k[3]]||"não informado")}</td><td class="n"><a href="${E(D.kanban+k[0])}" target="_blank" rel="noopener">${k[4]?"Ver foto no SharePoint":"Abrir no SharePoint"}</a></td></tr>`).join("")}</table></div>${m.k.length>1?`<p class="mut sm">${m.k.length} itens do Kanban usam este mesmo código AA. Confira o nome antes de retirar.</p>`:""}</div>`:""}
   ${m.s.length?`<div><h3>Estoque no SAP (${br(D.datas.sap)})</h3><div class="tb"><table><tr><th>Depósito</th><th>Posição</th><th>Saldo</th><th>Centro</th></tr>${m.s.map(s=>`<tr><td>${E(DEP[s[1]]||s[1])}</td><td>${s[2]?endeH(s[2]):"sem posição"}</td><td>${s[3]}</td><td>${s[0]==="5801"?"5801 (CC)":s[0]==="5802"?"5802 (TR)":E(s[0])}</td></tr>`).join("")}</table></div></div>`:""}
   ${mq.length||m.c.length||m.hc.length?`<div><h3>Onde é usado</h3>${mq.map(q=>`<span class="tag">${E([q.c,q.s,q.n].filter(Boolean).join(" · "))}</span>`).join("")}${m.c.filter(c=>!mq.some(q=>q.c===c)).map(c=>`<span class="tag">${E(c)}</span>`).join("")}${m.hc.map(c=>`<span class="tag">${E(c)} (já comprado para)</span>`).join("")}</div>`:""}
@@ -542,7 +562,7 @@ $("pg").addEventListener("click",async e=>{const b=e.target.closest("[data-m]"),
   if(g){const a=Object.keys(g.dataset)[0];return abrePeca(a,+g.dataset[a],g)}
   if(b){const x=b.nextElementSibling;if(x)x.remove();else b.insertAdjacentHTML("afterend",detalhe(D.mat[+b.dataset.m]));b.setAttribute("aria-expanded",String(!x))}
   if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent="Copiado"}catch(_){prompt("Copie o caminho:",c.dataset.cp)}setTimeout(()=>c.textContent="Copiar caminho",1800)}});
-function rota(){const k=location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(k==="pedir"?"pedidos":TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
+function rota(){const k=ehPro()?"":location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(k==="pedir"?"pedidos":TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
 addEventListener("hashchange",rota);
 
 /* ---------- login e dados: mesmo projeto Firebase e mesma senha do PlanBoard ----------
@@ -560,26 +580,36 @@ $("fm").onsubmit=async e=>{e.preventDefault();const u=norm($("lgU").value).trim(
   $("lgB").disabled=true;try{const F=await conecta();
     if(CRIAR){if(p!==$("lgP2").value)return er("As senhas não são iguais.");const cr=await F.createUserWithEmailAndPassword(F.auth,u+DOM,p);
       /* fora da lista fixa: só vale se foi incluído na Gestão de usuários. Quem responde são as regras; sem permissão, a conta é desfeita */
-      if(!LIB.has(await hz(u)))try{await F.getDoc(F.doc(F.fdb,"config","portal"))}catch(x){if(!/permission/.test(x.code||""))throw x;await F.deleteUser(cr.user);er("Esse código Z não está liberado. Fale com o PCM.")}}
+      if(!LIB.has(await hz(u)))try{await F.getDoc(acRef(F,u.toUpperCase()))}catch(x){if(!/permission/.test(x.code||""))throw x;await F.deleteUser(cr.user);er("Esse código Z não está liberado. Fale com o PCM.")}}
     else await F.signInWithEmailAndPassword(F.auth,u+DOM,p)}
   catch(x){const c=x.code||"";er(/already-in-use/.test(c)?"Esse código Z já tem senha. Use “Já tenho senha”.":/weak/.test(c)?"Senha fraca: use pelo menos 6 caracteres.":/invalid-credential|wrong-password|user-not-found/.test(c)?"Código Z ou senha incorretos.":/too-many/.test(c)?"Muitas tentativas. Espere alguns minutos.":"Não foi possível entrar: "+x.message)}finally{$("lgB").disabled=false}};
 $("sair").onclick=async()=>{const F=await conecta();await F.signOut(F.auth)};
+/* os valores ficam em valores/s{slot}, que as regras só deixam Administrador e Gestão lerem */
+async function baixarVal(F,m){const d=await F.getDoc(F.doc(F.fdb,"valores","s"+m.slot));if(!d.exists()||d.data().v!==m.v)return null;return abrir(d.data().b.toUint8Array())}
+const fechar=async o=>new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
 async function baixar(F){const g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"materiais",i));return d.exists()?d.data():null};const m=await g("meta");if(!m)return null;
   const ps=await Promise.all(Array.from({length:m.partes},(_,i)=>g("p"+m.slot+"-"+i)));if(ps.some(p=>!p||p.v!==m.v))throw new Error("os dados estão sendo atualizados agora. Recarregue em um minuto");
-  const bs=ps.map(p=>p.b.toUint8Array()),u=new Uint8Array(bs.reduce((s,b)=>s+b.length,0));let o=0;for(const b of bs){u.set(b,o);o+=b.length}return abrir(u)}
+  const bs=ps.map(p=>p.b.toUint8Array()),u=new Uint8Array(bs.reduce((s,b)=>s+b.length,0));let o=0;for(const b of bs){u.set(b,o);o+=b.length}const[d,val]=await Promise.all([abrir(u),veValor()?baixarVal(F,m):null]);d.val=val;return d}
 /* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
-async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{const u=new Uint8Array(await f.arrayBuffer()),d=await abrir(u);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
+async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{const d=await abrir(await f.arrayBuffer());if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
+    const val=d.val;delete d.val;if(!val||val.v.length!==d.hist.length||d.hist.some(h=>h[12]))throw new Error("este arquivo é antigo e traz os valores misturados. Gere de novo com o gerar_dados.py atual");
+    const u=await fechar(d),vb=await fechar(val);
     const F=await conecta(),r=F.doc(F.fdb,"materiais","meta"),a=await F.getDoc(r),slot=a.exists()&&a.data().slot===0?1:0,v=Date.now(),T=700000,n=Math.ceil(u.length/T);
+    await F.setDoc(F.doc(F.fdb,"valores","s"+slot),{v,b:F.Bytes.fromUint8Array(vb)});
     for(let i=0;i<n;i++){$("st").textContent=`Enviando parte ${i+1} de ${n}…`;await F.setDoc(F.doc(F.fdb,"materiais","p"+slot+"-"+i),{v,b:F.Bytes.fromUint8Array(u.slice(i*T,(i+1)*T))})}
-    await F.setDoc(r,{v,slot,partes:n,gerado:d.gerado,por:EU});preparar(d);PKEY=null;rota();$("st").textContent="Dados atualizados para todos."}
+    await F.setDoc(r,{v,slot,partes:n,gerado:d.gerado,por:EU});d.val=val;preparar(d);PKEY=null;rota();$("st").textContent="Dados atualizados para todos."}
   catch(x){$("st").textContent="Não foi possível atualizar: "+x.message}}
+const VAZIO=()=>({maq:[],mat:[],hist:[],orc:[],pastas:[]}),nivelNaTela=()=>{document.body.classList.toggle("pro",ehPro());$("navU").hidden=!ADM};
 async function iniciar(){
   /* teste no próprio computador: lê o arquivo ao lado, sem Firebase */
-  if(semBanco()){preparar(await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
+  if(semBanco()){try{NV=sessionStorage.nv||"adm"}catch(_){NV="adm"}ADM=DONO=NV==="adm";EU="Z0000001";nivelNaTela();preparar(ehPro()?VAZIO():await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
   const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
-    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;$("marca").textContent="";US=null;ADM=false;pararPecas();$("login").hidden=false;return}
-    const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));ADM=DONO;$("navU").hidden=!ADM;$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
-    try{const d=await baixar(F);if(v!==VEZ)return;if(d){const[ad]=await Promise.all([ehAdm(F),Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{})]);if(v!==VEZ)return;ADM=ad;$("navU").hidden=!ADM;preparar(d);$("st").textContent="";ouvePecas(F);rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
+    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;$("marca").textContent="";US=null;ADM=false;NV="";pararPecas();$("login").hidden=false;return}
+    const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));NV="";ADM=false;$("navU").hidden=true;$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
+    try{const ac=await F.getDoc(acRef(F,EU));if(v!==VEZ)return;NV=DONO?"adm":ac.data()?.nv||"";ADM=NV==="adm";nivelNaTela();lerMarca(F);
+      if(!NIVEIS[NV]){$("pg").innerHTML="";$("st").textContent="Seu nível de acesso ainda não foi definido. Fale com o PCM.";return}
+      if(ehPro()){preparar(VAZIO());$("st").textContent="";rota();return}
+      const d=await baixar(F);if(v!==VEZ)return;if(d){await Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{});if(v!==VEZ)return;preparar(d);$("st").textContent="";ouvePecas(F);rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
     catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
 iniciar().catch(x=>$("st").textContent="Não foi possível abrir: "+x.message);
 </script>
