@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
+<meta name="tdm-reservation" content="1">
 <title>Portal da Manutenção SRC2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -65,6 +66,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .capa{background:linear-gradient(#00102e 88px,#00102e00 145px),#00102e url(onda.webp) center bottom/max(100%,640px) auto no-repeat;color:#fff;border-radius:14px;padding:24px 28px clamp(140px,17vw,190px)}.capa h1{font-size:30px}.capa p{color:#d6e2f5}
 .er{color:var(--bad);font-size:14px}.er:empty{display:none}
 .us{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--ln)}.us:first-child{border-top:0}.us>div{flex:1 1 220px;min-width:0}.us select,.us input{padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:inherit;width:210px;max-width:100%}nav a[hidden]{display:none}
+#marca{position:fixed;right:12px;bottom:8px;z-index:5;pointer-events:none;user-select:none;font-size:12px;font-weight:600;color:light-dark(#0b1e3a,#fff);opacity:.42;text-shadow:0 0 3px light-dark(#fff,#000)}@media(max-width:900px){#marca{position:static;text-align:center;padding:10px 12px 18px;opacity:.6}}#marca:empty{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
 @media(max-width:560px){header{padding:0 12px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
@@ -83,7 +85,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 <header><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg>Manutenção SRC2</b>
   <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartFinder</a><a href="#/pedidos">Solicitações de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a></nav>
   <button id="sair" hidden>Sair</button></header>
-<main><div id="st" class="mut" role="status"></div><div id="pg"></div></main>
+<main><div id="st" class="mut" role="status"></div><div id="pg"></div></main><div id="marca"></div><!-- marca d'água de autoria: o texto vem de config/credito {t}, no banco -->
 <script>
 "use strict";
 const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -232,7 +234,7 @@ function aplicar(m){const p=PECAS.get(chavePeca(m))||{};m.c0||=m.c;m.m0||=m.m;m.
   m.ct=typeof p.qtd==="number"?{q:p.qtd,por:p.qPor,em:p.qEm,vale:p.qEm>=D.datas.kanban}:null;
   m.ok=m.ct&&m.ct.vale?m.ct.q>0||m.s.some(s=>s[1]==="5300"&&s[3]>0):m.kq+m.sq>0}
 async function lerEquipe(F){const L=async c=>(await F.getDocs(F.collection(F.fdb,c))).docs.map(d=>({id:d.id,...d.data()})),g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"config",i));return d.exists()?d.data():{}};
-  const[a,b,c,n]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU)]);PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
+  const[a,b,c,n,m]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU),g("credito")]);$("marca").textContent=m.t||"";PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
 async function gravaPeca(m,x){const k=chavePeca(m),v={...x,por:EU};if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"pecas",k),v,{merge:true})}PECAS.set(k,{...(PECAS.get(k)||{}),...v});aplicar(m)}
 const falha=x=>/permission/.test(x.code||"")?"Seu código Z não pode gravar isso. Fale com o PCM.":"Não foi possível salvar: "+x.message;
 
@@ -517,7 +519,7 @@ async function iniciar(){
   /* teste no próprio computador: lê o arquivo ao lado, sem Firebase */
   if(semBanco()){preparar(await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
   const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
-    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;US=null;ADM=false;$("login").hidden=false;return}
+    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;$("marca").textContent="";US=null;ADM=false;$("login").hidden=false;return}
     const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));ADM=DONO;$("navU").hidden=!ADM;$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
     try{const d=await baixar(F);if(v!==VEZ)return;if(d){const[ad]=await Promise.all([ehAdm(F),Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{})]);if(v!==VEZ)return;ADM=ad;$("navU").hidden=!ADM;preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
     catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
