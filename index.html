@@ -457,7 +457,7 @@ const br=d=>d?d.split("-").reverse().join("/"):"sem data";
 const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},historico:{q:"",c:"",t:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
 const TELA={
- "":()=>{$("pg").innerHTML=`<div class="capa" lang="en"><h1>Maintenance Portal SRC2</h1><p>${ehPro()?"Maintenance scheduling":"Spare parts, purchasing, quotations & maintenance scheduling"} · ZF Sorocaba</p></div><div class="cards">${ehPro()?"":`
+ "":()=>{$("pg").innerHTML=`<div class="capa" lang="en"><h1>Maintenance Portal SRC2</h1><p>${ehPro()?"Maintenance scheduling":"Spare parts, purchasing, quotations & maintenance scheduling"} · ZF Sorocaba 2</p></div><div class="cards">${ehPro()?"":`
   <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartFinder</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
   <a class="pn" href="#/pedidos">${tile("pedidos")}<div><h2>Solicitações de compra</h2><p>Solicite item novo ou reposição e avise o suprimentos.</p></div></a>
   <a class="pn" href="#/saldos">${tile("saldos")}<div><h2>Alterações de saldo</h2><p>O que mudou no PartFinder e falta acertar no Kanban, no SAP ou comprar.</p></div></a>
