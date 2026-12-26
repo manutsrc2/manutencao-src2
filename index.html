@@ -64,6 +64,7 @@ td.n{white-space:nowrap}
 h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .capa{background:linear-gradient(#00102e 88px,#00102e00 145px),#00102e url(onda.webp) center bottom/max(100%,640px) auto no-repeat;color:#fff;border-radius:14px;padding:24px 28px clamp(140px,17vw,190px)}.capa h1{font-size:30px}.capa p{color:#d6e2f5}
 .er{color:var(--bad);font-size:14px}.er:empty{display:none}
+.us{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--ln)}.us:first-child{border-top:0}.us>div{flex:1 1 220px;min-width:0}.us select,.us input{padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:inherit;width:210px;max-width:100%}nav a[hidden]{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
 @media(max-width:560px){header{padding:0 12px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
@@ -80,7 +81,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
   <button type="button" class="lnk sm" id="lgM"></button>
 </form></div>
 <header><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg>Manutenção SRC2</b>
-  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartFinder</a><a href="#/pedidos">Solicitações de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a></nav>
+  <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartFinder</a><a href="#/pedidos">Solicitações de compra</a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a></nav>
   <button id="sair" hidden>Sair</button></header>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main>
 <script>
@@ -96,6 +97,7 @@ const ICO={"":["#fff","M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"],
  historico:["#bd8bff","M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"],
  orcamentos:["#2fe04a","M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"],
  nomes:["#ff6b70","M4 4h16v12h-9l-5 4v-4H4zM8 8.5h8M8 12h5"],
+ usuarios:["#ffd21f","M9 11.5a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 20.5a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 7.2M18.5 14.5a7 7 0 0 1 3.5 6"],
  planboard:["#35bdf5","M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 17h3"],
  vazamentos:["#35bdf5","M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"]};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k][1]}"/></svg>`,tile=k=>`<span class="tl" style="color:${ICO[k][0]}">${ic(k)}</span>`,h1=(k,t)=>`<h1 class="ti">${tile(k)}${t}</h1>`;
@@ -354,6 +356,32 @@ function nota(o,L,ms,cels){let p=0;for(const t of L){let k=0;
 const marca=(s,L)=>{let h=E(s);const ps=[...new Set(L.flatMap(t=>t.sin||(t.pal?[t.pal]:[])).map(limpo))].filter(p=>p.length>2&&/^[a-z0-9 ]+$/.test(p)).sort((a,b)=>b.length-a.length);if(!ps.length)return h;
   const a="aàáâã",e="eéê",i="ií",o="oóôõ",u="uúü",c="cç",mp={a,e,i,o,u,c};const re=new RegExp("(?<![\\p{L}\\p{N}&#])("+ps.map(p=>[...p].map(x=>x===" "?"[^\\p{L}\\p{N}]+":mp[x]?"["+mp[x]+"]":x).join("")+(p.length<4?"(?![\\p{L}\\p{N}])":"")).join("|")+")","giu");return h.replace(re,"<mark>$1</mark>")};
 
+/* ---------- gestão de usuários (só o dono) ----------
+   config/usuarios = {niveis:[{id,n}], pessoas:{Z0000000:{n:nome,ct:centro de trabalho,nv:id do nível}}}. Os nomes ficam no banco, nunca neste arquivo.
+   O nível ainda é só anotação: quem libera ou limita o acesso são as regras do Firestore e as listas LIB. */
+let US=null,UQ="",UN="";
+const usRef=F=>F.doc(F.fdb,"config","usuarios");
+async function gravaUs(x){if(semBanco())return;const F=await conecta();await F.updateDoc(usRef(F),x)}
+async function telaUsuarios(){const topo=h1("usuarios","Gestão de usuários");
+  if(!US){$("pg").innerHTML=topo+'<p class="mut">Carregando…</p>';try{if(semBanco())US={niveis:[],pessoas:{}};else{const F=await conecta(),d=await F.getDoc(usRef(F));US={niveis:[],pessoas:{},...(d.exists()?d.data():{})}}}catch(x){$("pg").innerHTML=topo+`<p class="er">Não foi possível carregar: ${E(x.message)}</p>`;return}if(location.hash!=="#/usuarios"||!DONO)return}
+  const P=Object.entries(US.pessoas).map(([z,p])=>({z,...p})).sort((a,b)=>a.n.localeCompare(b.n,"pt-BR")),nv=()=>US.niveis.map(x=>[x.id,x.n]),tot=id=>P.filter(p=>US.pessoas[p.z].nv===id).length;
+  $("pg").innerHTML=`${topo}<p class="mut">${P.length} pessoas com código Z liberado, com ou sem senha criada. O nível ainda é só uma anotação: por enquanto não muda o que cada pessoa vê ou faz.</p>
+  <div class="fil" style="margin-top:14px"><input id="uQ" type="search" value="${E(UQ)}" placeholder="Nome, código Z ou centro de trabalho" aria-label="Buscar pessoa" style="flex:1 1 240px;min-width:0;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)"><select id="uN" aria-label="Filtrar por nível"></select></div>
+  <p class="mut sm" id="uT" role="status"></p><p class="er" id="uX" role="alert"></p><div class="pn" id="uL" style="padding:6px 0"></div>
+  <h2 style="margin:28px 0 4px">Níveis de acesso</h2><p class="mut sm">Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível.</p><div class="pn" id="uV" style="padding:6px 0;margin-top:10px"></div>`;
+  const er=x=>$("uX").textContent=x?falha(x):"";
+  const lista=()=>{if(UN&&UN!=="-"&&!US.niveis.some(x=>x.id===UN))UN="";$("uN").innerHTML=op([...nv().map(([i,n])=>[i,`${n} (${tot(i)})`]),["-",`A definir (${P.length-US.niveis.reduce((s,x)=>s+tot(x.id),0)})`]],UN,"Todos os níveis");
+    const tem=z=>US.niveis.some(x=>x.id===US.pessoas[z].nv),q=plano(UQ).split(" ").filter(Boolean),L=P.filter(p=>{const t=plano(p.n+" "+p.z+" "+(p.ct||""));return q.every(w=>t.includes(w))&&(!UN||(UN==="-"?!tem(p.z):US.pessoas[p.z].nv===UN))});
+    $("uT").textContent=L.length===P.length?"":`${L.length} de ${P.length} pessoas`;
+    $("uL").innerHTML=L.map(p=>`<div class="us"><div><b>${E(p.n)}</b><br><span class="mut sm">${E([p.z,p.ct].filter(Boolean).join(" · "))}</span></div><select data-nv="${E(p.z)}" aria-label="Nível de ${E(p.n)}">${op(nv(),US.pessoas[p.z].nv,"A definir")}</select></div>`).join("")||'<div class="us">Ninguém encontrado.</div>';
+    $("uL").querySelectorAll("[data-nv]").forEach(s=>s.onchange=async()=>{const z=s.dataset.nv,a=US.pessoas[z].nv||"";er();s.disabled=true;try{await gravaUs({["pessoas."+z+".nv"]:s.value});US.pessoas[z].nv=s.value;const f=document.activeElement;lista();niveis();if(f===document.body||f===s)document.querySelector(`[data-nv="${z}"]`)?.focus()}catch(x){s.value=a;s.disabled=false;er(x)}})};
+  const niveis=()=>{$("uV").innerHTML=US.niveis.map(x=>{const t=tot(x.id);return`<div class="us"><div><input data-rn="${E(x.id)}" value="${E(x.n)}" maxlength="40" aria-label="Nome do nível"> <span class="mut sm" style="display:inline-block;white-space:nowrap">${t} ${t===1?"pessoa":"pessoas"}</span></div>${t?'<span class="mut sm">Em uso</span>':`<button class="lnk" data-rv="${E(x.id)}">Remover</button>`}</div>`}).join("")+`<form class="us" id="uF"><div><input id="uNv" maxlength="40" placeholder="Nome do nível novo" aria-label="Nome do nível novo"> <button class="bt p">Adicionar</button></div></form><p class="er" id="uY" role="alert" style="padding:0 18px"></p>`;
+    const troca=async(L,ok)=>{try{await gravaUs({niveis:L});US.niveis=L;lista();niveis();if(ok)ok()}catch(x){niveis();$("uY").textContent=falha(x)}},rep=(n,id)=>US.niveis.some(x=>x.id!==id&&plano(x.n)===plano(n));
+    $("uV").querySelectorAll("[data-rn]").forEach(i=>i.onchange=()=>{const n=i.value.trim(),x=US.niveis.find(x=>x.id===i.dataset.rn);if(!n||rep(n,x.id)){$("uY").textContent=n?"Já existe um nível com esse nome.":"O nível precisa de um nome.";i.value=x.n;return}troca(US.niveis.map(y=>y===x?{...y,n}:y))});
+    $("uV").querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>troca(US.niveis.filter(x=>x.id!==b.dataset.rv)));
+    $("uF").onsubmit=e=>{e.preventDefault();const n=$("uNv").value.trim();if(!n||rep(n)){$("uY").textContent=n?"Já existe um nível com esse nome.":"Digite o nome do nível.";return}troca([...US.niveis,{id:"n"+Date.now().toString(36),n}],()=>$("uNv").focus())}};
+  $("uQ").oninput=e=>{UQ=e.target.value;lista()};$("uN").onchange=e=>{UN=e.target.value;lista()};lista();niveis()}
+
 /* ---------- telas ---------- */
 const op=(L,v,t)=>`<option value="">${t}</option>`+L.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?" selected":""}>${E(b)}</option>`}).join("");
 const br=d=>d?d.split("-").reverse().join("/"):"sem data";
@@ -367,10 +395,12 @@ const TELA={
   <a class="pn" href="#/orcamentos">${tile("orcamentos")}<div><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></div></a>
   <a class="pn" href="#/nomes">${tile("nomes")}<div><h2>Nomes populares</h2><p>Ensine à busca como a equipe chama cada peça.</p></div></a>
   <a class="pn" href="https://manutsrc2.github.io/planboard-src2/">${tile("planboard")}<div><h2>PlanBoard</h2><p>Programação da manutenção.</p></div></a>
-  <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/">${tile("vazamentos")}<div><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></div></a></div>
+  <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/">${tile("vazamentos")}<div><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></div></a>
+  ${DONO?`<a class="pn" href="#/usuarios">${tile("usuarios")}<div><h2>Gestão de usuários</h2><p>Quem tem código Z liberado e o nível de cada pessoa. Só você vê.</p></div></a>`:""}</div>
   <p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.</p>
   ${DONO?`<p class="sm" style="margin-top:12px"><button class="lnk" id="up">Atualizar dados</button><input type="file" id="arq" accept=".gz" hidden></p>`:""}`;
   if(DONO){$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}},
+ usuarios:()=>DONO?telaUsuarios():TELA[""](),
  materiais:()=>moldura("materiais","PartFinder","Ex.: pistão B080, rolamento 6205, AA03.207.253",s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
     <select data-k="e" aria-label="Equipamento">${maqOp("materiais",s)}</select>
@@ -473,8 +503,8 @@ async function iniciar(){
   /* teste no próprio computador: lê o arquivo ao lado, sem Firebase */
   if(semBanco()){preparar(await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
   const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
-    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("login").hidden=false;return}
-    const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
+    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;US=null;$("login").hidden=false;return}
+    const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));$("navU").hidden=!DONO;$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
     try{const d=await baixar(F);if(v!==VEZ)return;if(d){await Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{});if(v!==VEZ)return;preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
     catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
 iniciar().catch(x=>$("st").textContent="Não foi possível abrir: "+x.message);
