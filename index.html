@@ -163,9 +163,15 @@ const VAZIAS=new Set("de da do das dos para pra p com c e o a os as em no na um 
 /* chave = nome sem "de/da/o"; "=" no começo do nome quer dizer palavra inteira (=corr não pode achar "corrente") */
 const limpo=s=>s.replace("=",""),chave=s=>{const w=limpo(s).split(" "),f=w.filter(x=>!VAZIAS.has(x));return f.join(" ")||w.join(" ")};
 let SIN=new Map,NOMES=[];
-function montar(){SIN=new Map;const poe=(k,L)=>SIN.set(k,{p:SIN.get(k)?.p||k,m:[...new Set([...(SIN.get(k)?.m||[]),...L])]});
+function montar(){SIN=new Map;const poe=(k,L)=>SIN.set(k,{p:SIN.get(k)?.p||L[0],m:[...new Set([...(SIN.get(k)?.m||[]),...L])]});
   GRUPOS.forEach(g=>g.m.forEach(m=>{poe(chave(m),g.m);SIN.get(chave(m)).p=m}));
-  NOMES.forEach(n=>{const k=plano(n.nome);if(!k)return;poe(chave(k),[k,...n.como.split(",").map(plano).filter(Boolean)]);SIN.get(chave(k)).p=k})}
+  /* nomes da equipe: qualquer nome do conjunto (da equipe ou do cadastro) procura todos os outros */
+  const forma=k=>{const p=SIN.get(chave(k))?.p;return p&&limpo(p)===k?p:k};
+  conjuntos().map(g=>[...new Set([...g.nomes,...g.como].map(plano).filter(Boolean).map(forma))]).forEach(L=>L.forEach(k=>poe(chave(k),[k,...L])))}
+/* no banco há um registro por nome da equipe; os que têm a mesma lista do cadastro formam um conjunto */
+const separa=s=>{const v=new Set;return String(s??"").split(/[,;\n]/).map(x=>x.trim()).filter(x=>{const k=plano(x);return k&&!v.has(k)&&v.add(k)})};
+function conjuntos(){const G=new Map;for(const n of NOMES){const como=separa(n.como),k=como.map(plano).sort().join("|");if(!G.has(k))G.set(k,{k,como,nomes:[],docs:[]});const g=G.get(k);g.docs.push(n);g.nomes=separa([...g.nomes,...separa(n.nome)].join(","))}
+  return[...G.values()].map(g=>({...g,nomes:g.nomes.sort((a,b)=>a.localeCompare(b,"pt"))})).sort((a,b)=>(a.nomes[0]||"").localeCompare(b.nomes[0]||"","pt"))}
 montar();
 /* palavra curta só vale inteira ("cil"); as demais valem como começo de palavra */
 const tem=(t,p)=>p[0]==="="?t.includes(" "+p.slice(1)+" "):p.length<4?t.includes(" "+p+" "):t.includes(" "+p);
@@ -192,17 +198,28 @@ function grupo(t){for(const g of GRUPOS)if(g.m.some(m=>tem(t,m)))return g.n;retu
 /* ---------- nomes que a equipe cadastra ---------- */
 const semBanco=()=>location.search==="?local"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function lerNomes(F){const s=await F.getDocs(F.collection(F.fdb,"nomes"));NOMES=s.docs.map(d=>({id:d.id,...d.data()}));montar()}
-function telaNomes(ini="",msg=""){$("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Se a equipe chama a peça por um nome que a busca não conhece, cadastre aqui. Vale para todos, em português ou inglês.</p>
-  <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px"><label>Como a equipe chama<br><input id="nN" required maxlength="40" placeholder="lingueta" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)" value="${E(ini)}"></label>
-  <label>Como está no cadastro (separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="atuador de porta, chave de segurança" style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"></label>
-  <div><button class="bt p">Salvar nome</button> <span id="nE" class="sm" role="status">${E(msg)}</span></div></form>
-  <h2>Cadastrados pela equipe</h2><div class="pn tb" style="padding:4px 16px;margin:8px 0 24px">${NOMES.length?`<table><tr><th>Nome</th><th>Procura também</th><th>Quem</th><th></th></tr>${[...NOMES].sort((a,b)=>a.nome.localeCompare(b.nome,"pt")).map(n=>`<tr><td><b>${E(n.nome)}</b></td><td>${E(n.como)}</td><td>${E(n.por)}</td><td>${DONO||n.por===EU?`<button class="lnk" data-rm="${E(n.id)}">Remover</button>`:""}</td></tr>`).join("")}</table>`:'<p class="mut" style="padding:12px 0">Nenhum ainda.</p>'}</div>
+function telaNomes(ini="",msg="",ed=null){const cx='style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"',G=conjuntos(),meu=g=>DONO||g.docs.every(n=>n.por===EU);
+  $("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Junte os nomes que querem dizer a mesma peça. Quem buscar por qualquer um deles acha todos. Vale para todos, em português ou inglês.</p>
+  <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px">${ed?"<b>Alterando um conjunto de nomes</b>":""}<label>Como a equipe chama (um ou mais, separe por vírgula)<br><input id="nN" required maxlength="400" placeholder="lâmpada, refletor" ${cx} value="${E(ed?ed.nomes.join(", "):ini)}"></label>
+  <label>Como está no cadastro (um ou mais, separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="luminária, LED" ${cx} value="${E(ed?ed.como.join(", "):"")}"></label>
+  <div><button class="bt p">${ed?"Salvar alteração":"Salvar nomes"}</button> ${ed?'<button type="button" class="lnk" id="nX">Cancelar</button> ':""}<span id="nE" class="sm" role="status">${E(msg)}</span></div></form>
+  <h2>Cadastrados pela equipe</h2><div class="pn tb" style="padding:4px 16px;margin:8px 0 24px">${G.length?`<table><tr><th>Como a equipe chama</th><th>Como está no cadastro</th><th>Quem</th><th></th></tr>${G.map((g,i)=>`<tr><td><b>${E(g.nomes.join(", "))}</b></td><td>${E(g.como.join(", "))}</td><td>${E([...new Set(g.docs.map(n=>n.por))].join(", "))}</td><td>${meu(g)?`<button class="lnk" data-ed="${i}">Alterar</button> <button class="lnk" data-rm="${i}">Remover</button>`:""}</td></tr>`).join("")}</table>`:'<p class="mut" style="padding:12px 0">Nenhum ainda.</p>'}</div>
   <h2>Já vêm prontos</h2><div class="pn tb" style="padding:4px 16px;margin-top:8px"><table>${GRUPOS.map(g=>`<tr><td><b>${E(g.n)}</b></td><td>${E([...new Set(g.m.map(limpo))].join(", "))}</td></tr>`).join("")}</table></div>`;
   const err=x=>$("nE").textContent=/permission/.test(x.code||"")?"Seu código Z não pode alterar os nomes.":"Não foi possível salvar: "+x.message;
-  $("fn").onsubmit=async e=>{e.preventDefault();const n={nome:$("nN").value.trim(),como:$("nC").value.trim(),por:EU};if(!plano(n.nome)||!plano(n.como)){$("nE").textContent="Preencha os dois campos.";return}
-    try{if(semBanco())NOMES.push({id:"x"+Date.now(),...n});else{const F=await conecta();await F.addDoc(F.collection(F.fdb,"nomes"),n);await lerNomes(F)}
-      montar();S.materiais={q:n.nome,c:"",t:"",d:"",s:false,n:40};telaNomes("",`“${n.nome}” salvo. A busca acha ${achar("materiais").L.length} materiais com esse nome.`)}catch(x){err(x)}};
-  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{try{if(semBanco())NOMES=NOMES.filter(n=>n.id!==b.dataset.rm);else{const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"nomes",b.dataset.rm));await lerNomes(F)}montar();telaNomes()}catch(x){err(x)}})}
+  /* grava e apaga de uma vez só: ou vale tudo, ou nada */
+  const troca=async(poe,tira)=>{if(semBanco()){NOMES=NOMES.filter(n=>!tira.includes(n)).concat(poe.map((n,i)=>({id:"x"+Date.now()+i,...n})));montar();return}
+    const F=await conecta(),b=F.writeBatch(F.fdb),c=F.collection(F.fdb,"nomes");poe.forEach(n=>b.set(F.doc(c),n));tira.forEach(n=>b.delete(F.doc(F.fdb,"nomes",n.id)));await b.commit();await lerNomes(F)};
+  $("fn").onsubmit=async e=>{e.preventDefault();const N=separa($("nN").value),C=separa($("nC").value),como=C.join(", "),bt=e.target.querySelector(".bt"),av=t=>$("nE").textContent=t;
+    if(!N.length||!C.length)return av("Preencha os dois campos.");
+    const g1=N.find(x=>x.length>40);if(g1)return av(`“${g1}” é comprido demais: cada nome vai até 40 letras. Faltou uma vírgula?`);
+    if(como.length>200)return av("A lista do cadastro passou de 200 letras. Tire algum nome.");
+    const k=C.map(plano).sort().join("|"),ja=ed&&ed.k===k?ed:null,igual=G.find(g=>g.k===k&&g!==ed),tem1=new Set([...(igual?igual.nomes:[]),...(ja?ja.docs.filter(n=>separa(n.nome).length===1).map(n=>n.nome):[])].map(plano)),quer=new Set(N.map(plano));
+    const poe=N.filter(x=>!tem1.has(plano(x))).map(nome=>({nome,como,por:EU})),tira=!ed?[]:ja?ed.docs.filter(n=>separa(n.nome).length!==1||!quer.has(plano(n.nome))):ed.docs;
+    if(!poe.length&&!tira.length)return av("Esses nomes já estão cadastrados.");
+    bt.disabled=true;try{await troca(poe,tira);S.materiais={q:N[0],c:"",t:"",d:"",s:false,n:40};telaNomes("",`Salvo. Buscar “${N[0]}” acha ${achar("materiais").L.length} materiais.`)}catch(x){bt.disabled=false;err(x)}};
+  if($("nX"))$("nX").onclick=()=>telaNomes();
+  document.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{telaNomes("","",G[b.dataset.ed]);$("nN").focus();$("fn").scrollIntoView({block:"center"})});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await troca([],G[b.dataset.rm].docs);telaNomes("","Conjunto removido.")}catch(x){b.disabled=false;err(x)}})}
 
 /* ---------- pedidos de compra, contagem de saldo e células informadas pela equipe ---------- */
 let PEDS=[],PECAS=new Map,MAILS="",COPIA="",NOME="",PRE=null;
