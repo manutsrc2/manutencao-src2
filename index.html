@@ -66,6 +66,20 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .capa{background:linear-gradient(#00102e 88px,#00102e00 145px),#00102e url(onda.webp) center bottom/max(100%,640px) auto no-repeat;color:#fff;border-radius:14px;padding:24px 28px clamp(140px,17vw,190px)}.capa h1{font-size:30px}.capa p{color:#d6e2f5}
 .er{color:var(--bad);font-size:14px}.er:empty{display:none}
 .us{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--ln)}.us:first-child{border-top:0}.us>div{flex:1 1 220px;min-width:0}.us select,.us input{padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);font:inherit;color:inherit;width:210px;max-width:100%}nav a[hidden]{display:none}
+.plsw{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 0 10px;font-size:14px;font-weight:600;color:var(--mut)}.plsw .on{color:var(--ink)}
+#plSw{position:relative;width:64px;height:32px;padding:0;border:1px solid light-dark(#8f9bad,#5a6678);border-radius:9px;background:light-dark(#cfd6e0,#0d1118);box-shadow:inset 0 2px 5px #0004;transition:background .16s}
+#plSw i{position:absolute;top:2px;left:2px;width:30px;height:26px;border-radius:7px;border:1px solid light-dark(#a9b3c2,#6d7a8e);background:repeating-linear-gradient(90deg,transparent 0 3px,#0003 3px 4px) center/12px 12px no-repeat,linear-gradient(light-dark(#fff,#5b687c),light-dark(#e2e7ee,#3b4657));box-shadow:0 1px 3px #0006;transition:transform .16s}
+#plSw[aria-checked=true]{background:var(--zf)}#plSw[aria-checked=true] i{transform:translateX(28px)}
+.pl{padding:14px}.pl .mu{color:var(--mut)}.plt{display:flex;gap:12px 20px;align-items:end;flex-wrap:wrap}.plt p{margin:0;font-size:15px;flex:1;min-width:240px}.plt label{display:grid;font-size:12px;color:var(--mut)}.plt select{min-height:40px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:0 8px;font-size:15px}
+.plg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0;font-size:13px}.plg span{display:inline-flex;align-items:center;gap:6px}.plg i{width:20px;height:14px;border-radius:3px;background:var(--hf);border:1px solid var(--hb)}
+.pl svg{display:block;width:100%;min-width:1000px;height:auto;font-family:Manrope,sans-serif}.pl svg text{text-anchor:middle;dominant-baseline:central;font-weight:600;pointer-events:none}
+.pb{fill:light-dark(#eef1f5,#1c232e)}.par{fill:none;stroke:light-dark(#b9c2cf,#3f4b5d);stroke-width:.7;stroke-dasharray:3 2}.pl svg .pa{fill:var(--mut);font-weight:500}.pl svg .pll{fill:var(--mut);font-weight:700}
+.h0{--hf:var(--pn);--ht:var(--mut);--hb:light-dark(#b9c2cf,#465266)}
+.h1{--hf:light-dark(#fde3d3,#4a2a1a);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#e3a582,#7a4a30)}.h2{--hf:light-dark(#fbbd98,#7a3c1a);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#dd8f60,#9c5530)}.h3{--hf:light-dark(#f08c55,#ab521c);--ht:light-dark(#0f1b2d,#fff);--hb:light-dark(#cf6a32,#c96a30)}.h4{--hf:light-dark(#bf4a10,#e67e3c);--ht:light-dark(#fff,#0f1b2d);--hb:light-dark(#9a3a0b,#f39a60)}.h5{--hf:light-dark(#862c04,#ffb886);--ht:light-dark(#fff,#0f1b2d);--hb:light-dark(#6a2203,#ffd0ae)}
+.pc rect{fill:var(--hf);stroke:var(--hb);stroke-width:.7}.pl svg .pc text{fill:var(--ht)}.pl svg .pc .pn{font-weight:800}.pc[data-cl]{cursor:pointer}.pc[data-cl]:hover rect,.pc.on rect,.pc:focus-visible rect{stroke:var(--ink);stroke-width:2}.pc:focus{outline:none}
+.plf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}.plf button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--hb);background:var(--hf);color:var(--ht);font-weight:600}.plf button.on{box-shadow:0 0 0 2px var(--ink)}
+.pld{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--ln)}.pld h3{margin:0;font-size:18px;flex:1}.pld small{font:500 14px Manrope,sans-serif;color:var(--mut)}
+.pl.pn{margin-bottom:12px}.pl .scroll{overflow-x:auto}#plSw,.plf button{cursor:pointer}
 #marca{position:fixed;right:12px;bottom:8px;z-index:5;pointer-events:none;user-select:none;font-size:12px;font-weight:600;color:light-dark(#0b1e3a,#fff);opacity:.42;text-shadow:0 0 3px light-dark(#fff,#000)}@media(max-width:900px){#marca{position:static;text-align:center;padding:10px 12px 18px;opacity:.6}}#marca:empty{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 @media(max-width:900px){header{justify-content:space-between}header b{padding:10px 0 4px}nav{order:3;flex:0 0 100%}nav a{white-space:nowrap;padding:8px 10px 10px}}
@@ -235,7 +249,7 @@ function aplicar(m){const p=PECAS.get(chavePeca(m))||{};m.c0||=m.c;m.m0||=m.m;m.
   m.ok=m.ct&&m.ct.vale?m.ct.q>0||m.s.some(s=>s[1]==="5300"&&s[3]>0):m.kq+m.sq>0}
 async function lerEquipe(F){const L=async c=>(await F.getDocs(F.collection(F.fdb,c))).docs.map(d=>({id:d.id,...d.data()})),g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"config",i));return d.exists()?d.data():{}};
   const[a,b,c,n,m]=await Promise.all([L("pedidos"),L("pecas"),g("portal"),g("nome-"+EU),g("credito")]);$("marca").textContent=m.t||"";PEDS=a;PECAS=new Map(b.map(x=>[x.id,x]));MAILS=c.emails||"";COPIA=c.copia||"";NOME=n.nome||""}
-async function gravaPeca(m,x){const k=chavePeca(m),v={...x,por:EU};if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"pecas",k),v,{merge:true})}PECAS.set(k,{...(PECAS.get(k)||{}),...v});aplicar(m)}
+async function gravaPeca(m,x){const k=chavePeca(m),v={...x,por:EU};if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"pecas",k),v,{merge:true})}PECAS.set(k,{...(PECAS.get(k)||{}),...v});aplicar(m);mapaVivo()}
 const falha=x=>/permission/.test(x.code||"")?"Seu código Z não pode gravar isso. Fale com o PCM.":"Não foi possível salvar: "+x.message;
 
 /* escolha de várias células e, em cada uma, os equipamentos */
@@ -439,10 +453,11 @@ function maqOp(k,s){const u=new Set;for(const o of D[{materiais:"mat",historico:
   const L=D.maq.filter(m=>u.has(m.s)&&(!s.c||m.c===s.c)).sort((a,b)=>(a.c||"~").localeCompare(b.c||"~")||a.n.localeCompare(b.n,"pt",{numeric:true}));if(!L.some(m=>m.s===s.e))s.e="";
   return op(L.map(m=>[m.s,(s.c?[m.n,m.s]:[m.c,m.n,m.s]).filter(Boolean).join(" · ")]),s.e,L.length?"Todos os equipamentos":"Nenhum equipamento informado")}
 function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
-  <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div><div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
+  <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div>${k==="materiais"?plSw():""}<div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
   document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c")document.querySelector("[data-k=e]").innerHTML=maqOp(k,s);res(k)});
-  $("lim").onclick=()=>{Object.assign(s,{q:"",c:"",e:"",t:"",a:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
+  $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
+  if($("plSw"))$("plSw").onclick=()=>{PLON=!PLON;s.n=40;try{localStorage.setItem("pfPlanta",PLON?"1":"")}catch(_){}$("plSw").setAttribute("aria-checked",PLON);$("plSw").previousElementSibling.className=PLON?"":"on";$("plSw").nextElementSibling.className=PLON?"on":"";res(k)};
   res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
 
 /* sem resultado com todas as palavras: tira uma por vez (célula ou máquina primeiro) e avisa */
@@ -460,6 +475,7 @@ function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).includes(s
 const semEq=s=>{const c=MQ.get(s.e).c,n=c?D.mat.filter(m=>naCel("materiais",m,c)&&!maqsDe("materiais",m).some(q=>MQ.get(q)?.c===c)).length:0;return n?`<br>Outras ${n} peças da célula ${E(c)} não têm equipamento informado; para ver, escolha só a célula.`:""};
 function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],historico:["registro","registros"],orcamentos:["arquivo","arquivos"]}[k];
   $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}${k==="materiais"&&s.e?semEq(s):""}`;
+  if(k==="materiais"&&PLON&&L.length)return resPlanta(L,r);
   $("rs").innerHTML=(L.length?{materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),historico:V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`,orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k](V):
     `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
@@ -469,6 +485,48 @@ function matHtml(m,T){const loc=[...new Map([...m.k.map(k=>k[1]),...m.s.map(s=>s
   return`<div class="it pn"><button data-m="${D.mat.indexOf(m)}" aria-expanded="false"><span class="nm">${marca(m.d,T)}</span><span class="qt">${saldo(m)}</span>
   <span class="ln"><span class="aa">${E(m.a||"Sem código AA")}</span>${m.f?`<span>${E(m.f)}</span>`:""}<span>${E(loc.slice(0,2).join(" | ")||"Sem local cadastrado")}</span>${m.c.length?`<span>Células: ${E(m.c.slice(0,5).join(", "))}</span>`:""}</span></button></div>`}
 const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Fornecedor</th><th>Qtd.</th><th>Valor total</th><th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tp]}</span></td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td>${E(h.q)}</td><td class="n">${E(h.v||"não informado")}</td><td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
+/* ---------- PartFinder na planta (mapa de calor por célula) ----------
+   O desenho é o mesmo do PlanBoard: vem de config/planta {j:JSON}, atrás do login, nunca neste arquivo. */
+let PLT=null,PLON=false;try{PLON=localStorage.getItem("pfPlanta")==="1"}catch(_){}
+const SEMC="Sem célula",plSw=()=>`<div class="plsw"><span class="${PLON?"":"on"}">Lista</span><button type="button" role="switch" id="plSw" aria-checked="${PLON}" aria-label="Ver na planta"><i></i></button><span class="${PLON?"on":""}">Planta</span></div>`;
+async function lerPlanta(){if(semBanco())return(await fetch("planta.json")).json();const F=await conecta(),d=await F.getDoc(F.doc(F.fdb,"config","planta"));if(!d.exists())throw new Error("o desenho da planta não foi encontrado");return JSON.parse(d.data().j)}
+/* quebra o texto em linhas que cabem na largura (medida aproximada) */
+function plTx(s,w,x,y,f,cl){const c=Math.max(4,Math.floor(w/(f*.55))),l=[];for(const p of s.split(" ")){const u=l[l.length-1];if(u!==undefined&&(u+" "+p).length<=c)l[l.length-1]=u+" "+p;else l.push(p)}
+  return l.map((q,i)=>`<text class="${cl}" x="${x}" y="${(y+(i-(l.length-1)/2)*f*1.12).toFixed(1)}" font-size="${f}">${E(q)}</text>`).join("")}
+/* ao vivo: quando alguém informa célula ou saldo de uma peça, atualiza a peça e só o mapa (a lista aberta embaixo não fecha) */
+let PSUB=null,PKEY=null;
+function ouvePecas(F){pararPecas();let ini=true;PSUB=F.onSnapshot(F.collection(F.fdb,"pecas"),s=>{const mud=s.docChanges().filter(c=>c.type!=="removed");
+    for(const c of mud){const v={id:c.doc.id,...c.doc.data()};if(ini&&JSON.stringify(PECAS.get(v.id)||{})===JSON.stringify(v))continue;PECAS.set(v.id,v);for(const m of pecasDe(v.id))aplicar(m)}ini=false;if(mud.length)mapaVivo()},()=>{})}
+function pararPecas(){if(PSUB)PSUB();PSUB=PKEY=null}
+function pecasDe(k){if(!PKEY){PKEY=new Map;for(const m of D.mat){const c=chavePeca(m);PKEY.has(c)?PKEY.get(c).push(m):PKEY.set(c,[m])}}return PKEY.get(k)||[]}
+function mapaVivo(){if(D&&PLON&&PLT&&location.hash==="#/materiais"&&$("rs")?.querySelector(".pl")){const{L,r}=achar("materiais");if(L.length)resPlanta(L,r,true)}}
+function resPlanta(L,r,so){const s=S.materiais,box=$("rs");
+  if(!PLT){box.innerHTML='<p class="mut">Carregando a planta…</p>';lerPlanta().then(p=>{PLT=p;if($("plSw"))res("materiais")},x=>{if($("plSw")&&PLON)$("rs").innerHTML=`<p class="er">Não foi possível abrir a planta: ${E(x.message)}</p>`});return}
+  /* conta cada material em todas as células dele, como o filtro de célula faz (informada + já comprado para) */
+  const o={};for(const m of L){const C=[...new Set(m.c.concat(m.hc))].filter(c=>!s.c||c===s.c);for(const c of C.length?C:[SEMC])(o[c]||=[]).push(m)}
+  const cs=Object.keys(o).filter(c=>c!==SEMC),sem=(o[SEMC]||[]).length,com=L.length-sem,N=n=>n.toLocaleString("pt-BR"),plN=n=>N(n)+(n===1?" material":" materiais");
+  const mx=Math.max(0,...cs.map(c=>o[c].length)),q=Math.min(mx,5),fx=n=>mx>5?Math.ceil(n/mx*5):n,cor=n=>n?(q<5?[0,[4],[2,4],[1,3,5],[1,2,4,5]][q][fx(n)-1]:fx(n)):0;
+  const no=new Set(PLT.celulas.map(c=>c.k)),fora=cs.filter(c=>!no.has(c)).sort(),top=[...cs].sort((a,b)=>o[b].length-o[a].length||a.localeCompare(b)).slice(0,3);
+  const tip=(k,nm)=>{const l=o[k]||[];return k+(nm?" · "+nm:"")+"\n"+(l.length?plN(l.length)+"\n"+l.slice(0,6).map(m=>"• "+m.d.slice(0,60)).join("\n")+(l.length>6?`\n… e mais ${N(l.length-6)}`:""):"nenhum material")};
+  const[X,Y,W,H]=PLT.caixa;let g=PLT.blocos.map(([x,y,w,h])=>`<rect class="pb" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`).join("");
+  g+=PLT.areas.map(({n,r:[x,y,w,h]})=>{const v=h>w*1.6,cx=x+w/2,cy=y+h/2,t=plTx(n,v?h:w,cx,cy,6.5,"pa");return(/^(Expedi|Estoque)/.test(n)?"":`<rect class="par" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`)+(v?`<g transform="rotate(-90 ${cx} ${cy})">${t}</g>`:t)}).join("");
+  g+=PLT.letras.map(l=>`<text class="pll" x="${l.p[0]}" y="${l.p[1]}" font-size="9">${E(l.n)}</text>`).join("");
+  g+=PLT.celulas.map(c=>{const[x,y,w,h]=c.r,n=(o[c.k]||[]).length,m=Math.min(h,w*1.1),fc=m<21?7:8.5,fn=n?Math.min(20,Math.max(9.5,m*.42)):0,cy=y+h/2,alt=fn?(fc+fn)*.98:0,yc=fn?cy-alt/2+fc*.5:cy,yn=cy+alt/2-fn*.45;
+    return`<g class="pc h${cor(n)}${s.cl===c.k?" on":""}"${n?` role="button" tabindex="0" data-cl="${E(c.k)}" aria-label="${E(c.k+", "+plN(n))}"`:""}><title>${E(tip(c.k,c.n))}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5"/><text x="${x+w/2}" y="${yc.toFixed(1)}" font-size="${fc}">${E(c.k)}</text>${n?`<text class="pn" x="${x+w/2}" y="${yn.toFixed(1)}" font-size="${fn.toFixed(1)}">${n}</text>`:""}</g>`}).join("");
+  const lg=Array.from({length:q},(_,i)=>{const a=mx>5?Math.floor(i*mx/5)+1:i+1,b=mx>5?Math.floor((i+1)*mx/5):i+1;return`<span><i class="h${cor(b)}"></i>${a===b?a:a+" a "+b}</span>`}).join("");
+  const bt=(k,c)=>`<button type="button" class="h${c}${s.cl===k?" on":""}" data-cl="${E(k)}">${E(k)} <b>${N(o[k].length)}</b></button>`;
+  const l=o[s.cl]||[],nm=(PLT.celulas.find(c=>c.k===s.cl)||{}).n,sx=box.querySelector(".scroll")?.scrollLeft||0;
+  const html=`<div class="pl pn"><div class="plt"><p>${com?`<b>${plN(com)}</b> em <b>${cs.length} ${cs.length===1?"célula":"células"}</b>. Mais itens: ${top.map(k=>`<b>${E(k)}</b> (${N(o[k].length)})`).join(", ")}.`:"Nenhum destes materiais tem célula informada."}${sem?` Outros <b>${N(sem)}</b> não têm célula informada.`:""}${cs.reduce((t,c)=>t+o[c].length,0)>com?" Um material usado em mais de uma célula conta em cada uma.":""}</p></div>
+  <div class="plg">${lg?`<span class="mu">Materiais por célula:</span>${lg}`:""}<span><i class="h0"></i>nenhum</span><span class="mu">Clique numa célula colorida para ver a lista.</span></div>
+  <div class="scroll"><svg viewBox="${X} ${Y} ${W} ${H}" role="group" aria-label="Planta da SRC2 com a quantidade de materiais em cada célula">${g}</svg></div>
+  ${fora.length||sem?`<div class="plf"><span class="mu">Fora do desenho:</span>${fora.map(k=>bt(k,cor(o[k].length))).join("")}${sem?bt(SEMC,0):""}</div>`:""}</div>
+  ${s.cl?`<div class="pld" id="plD" style="border:0;padding:4px 0 12px"><h3>${E(s.cl)}${nm?` <small>${E(nm)}</small>`:""} · ${l.length?plN(l.length):"nenhum material"}</h3><button type="button" class="bt" id="plX">Fechar</button></div>${l.slice(0,s.n).map(m=>matHtml(m,r.termos)).join("")}${l.length>s.n?'<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>':""}`:""}`;
+  if(so){const t=document.createElement("div");t.innerHTML=html;box.querySelector(".pl").replaceWith(t.querySelector(".pl"));if($("plD"))$("plD").querySelector("h3").innerHTML=t.querySelector("#plD h3").innerHTML}else box.innerHTML=html;
+  box.querySelector(".scroll").scrollLeft=sx;
+  const vai=k=>{s.cl=s.cl===k?"":k;s.n=40;resPlanta(L,r);box.querySelector(`[data-cl="${CSS.escape(k)}"]`)?.focus({preventScroll:true});if(s.cl)$("plD").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+  box.querySelectorAll("[data-cl]").forEach(b=>{b.onclick=()=>vai(b.dataset.cl);if(b.tagName!=="BUTTON")b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();vai(b.dataset.cl)}}});
+  if($("plX"))$("plX").onclick=()=>{s.cl="";resPlanta(L,r)};if($("mais"))$("mais").onclick=()=>{s.n+=80;resPlanta(L,r)}}
+
 /* referência do fabricante dentro da descrição (ex.: DSBC-32-160) para achar compras sem código AA */
 function refs(m){return[...new Set([m.d,...m.x].flatMap(s=>s.split(/[\s,;:()]+/)).map(junto).filter(x=>x.length>=6&&/\d{2}/.test(x)&&!/^aa\d{8}$/.test(x)&&(/[a-z]/.test(x)||x.length>=7)&&!/^m\d+x\d+$/.test(x)))]}
 function detalhe(m){const hs=m.h.map(i=>D.hist[i]),R=refs(m),ps=R.length?D.hist.filter(h=>!m.h.includes(h.i)&&R.some(r=>h.C.includes(r))):[],o=(a,b)=>b.dt.localeCompare(a.dt);
@@ -513,15 +571,15 @@ async function baixar(F){const g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"m
 async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{const u=new Uint8Array(await f.arrayBuffer()),d=await abrir(u);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
     const F=await conecta(),r=F.doc(F.fdb,"materiais","meta"),a=await F.getDoc(r),slot=a.exists()&&a.data().slot===0?1:0,v=Date.now(),T=700000,n=Math.ceil(u.length/T);
     for(let i=0;i<n;i++){$("st").textContent=`Enviando parte ${i+1} de ${n}…`;await F.setDoc(F.doc(F.fdb,"materiais","p"+slot+"-"+i),{v,b:F.Bytes.fromUint8Array(u.slice(i*T,(i+1)*T))})}
-    await F.setDoc(r,{v,slot,partes:n,gerado:d.gerado,por:EU});preparar(d);rota();$("st").textContent="Dados atualizados para todos."}
+    await F.setDoc(r,{v,slot,partes:n,gerado:d.gerado,por:EU});preparar(d);PKEY=null;rota();$("st").textContent="Dados atualizados para todos."}
   catch(x){$("st").textContent="Não foi possível atualizar: "+x.message}}
 async function iniciar(){
   /* teste no próprio computador: lê o arquivo ao lado, sem Firebase */
   if(semBanco()){preparar(await abrir(await(await fetch("dados.json.gz")).arrayBuffer()));rota();return}
   const F=await conecta();F.onAuthStateChanged(F.auth,async u=>{const v=++VEZ;
-    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;$("marca").textContent="";US=null;ADM=false;$("login").hidden=false;return}
+    if(!u||!/^z\d+@/.test(u.email||"")){D=null;EU="";DONO=false;$("pg").innerHTML="";$("st").textContent="";$("sair").hidden=true;$("lgP").value=$("lgP2").value="";$("navU").hidden=true;$("marca").textContent="";US=null;ADM=false;pararPecas();$("login").hidden=false;return}
     const z=u.email.split("@")[0];EU=z.toUpperCase();DONO=LIBD.has(await hz(z));ADM=DONO;$("navU").hidden=!ADM;$("login").hidden=true;$("sair").hidden=false;$("sair").textContent=`Sair (${EU})`;$("st").textContent="Carregando os dados…";
-    try{const d=await baixar(F);if(v!==VEZ)return;if(d){const[ad]=await Promise.all([ehAdm(F),Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{})]);if(v!==VEZ)return;ADM=ad;$("navU").hidden=!ADM;preparar(d);$("st").textContent="";rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
+    try{const d=await baixar(F);if(v!==VEZ)return;if(d){const[ad]=await Promise.all([ehAdm(F),Promise.all([lerNomes(F),lerEquipe(F)]).catch(()=>{})]);if(v!==VEZ)return;ADM=ad;$("navU").hidden=!ADM;preparar(d);$("st").textContent="";ouvePecas(F);rota()}else{$("st").textContent="Os dados ainda não foram carregados.";if(DONO){$("pg").innerHTML='<button class="bt p" id="up">Carregar dados</button><input type="file" id="arq" accept=".gz" hidden>';$("up").onclick=()=>$("arq").click();$("arq").onchange=e=>enviar(e.target.files[0])}}}
     catch(x){if(v===VEZ)$("st").textContent=/permission/.test(x.code||"")?"Seu código Z não tem acesso aos materiais. Fale com o PCM.":"Não foi possível carregar: "+x.message}})}
 iniciar().catch(x=>$("st").textContent="Não foi possível abrir: "+x.message);
 </script>
