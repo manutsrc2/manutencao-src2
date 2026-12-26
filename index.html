@@ -86,6 +86,575 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 @media(max-width:560px){header{padding:0 12px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
 body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
 </style>
+<style>.idi{display:inline-flex;gap:6px;align-items:center}
+.idi button{padding:0!important;margin:0!important;border:2px solid transparent!important;background:none!important;border-radius:5px!important;line-height:0;cursor:pointer;opacity:.55;min-height:0!important;min-width:0!important;width:auto!important;box-shadow:none!important}
+.idi button svg{width:28px;height:20px;border-radius:2px;display:block}
+.idi button[aria-pressed=true]{border-color:#22b8f0!important;opacity:1}
+.dir{display:inline-flex;gap:14px;align-items:center}
+.idi button:hover,.idi button:focus-visible{opacity:1}
+.idi.lg{justify-content:center;justify-self:center}
+@media print{.idi{display:none}}
+</style>
+<script>
+const DIC=`Código Z¦Z code
+código Z¦Z code
+Senha¦Password
+Repita a senha¦Repeat the password
+Entrar¦Sign in
+Início¦Home
+Solicitações de compra¦Purchase requests
+Alterações de saldo¦Stock changes
+Compras e reparos¦Purchases & repairs
+Orçamentos antigos¦Past quotations
+Nomes populares¦Common names
+Gestão de usuários¦User management
+Sair¦Sign out
+Sair ({})¦Sign out ({})
+Almoxarifado da manutenção (5900)¦Maintenance storeroom (5900)
+Almoxarifado logístico (5300)¦Logistics warehouse (5300)
+Depósito 5902¦Storage location 5902
+Compra¦Purchase
+Compra de baixo valor¦Low-value purchase
+Reparo¦Repair
+Caixa¦Box
+Vê e altera tudo, exclui e gere os usuários.¦Views and changes everything, deletes and manages users.
+Vê os valores. No PlanBoard cria e edita, com ordem SAP obrigatória na atividade nova, mas não exclui.¦Sees prices. In PlanBoard, creates and edits (SAP order required for new activities) but cannot delete.
+Não vê valores. No PlanBoard só consulta, adiciona anotações, manda sugestões e lança a própria ausência.¦Does not see prices. In PlanBoard, view only, plus adding notes, sending suggestions and entering their own absences.
+Não entra no PartFinder nem nas compras. No PlanBoard vê Sugestões, Backlog e Andamento.¦No access to PartFinder or purchasing. In PlanBoard, sees Suggestions, Backlog and Progress.
+Administrador¦Administrator
+Gestão¦Management
+Operação¦Operations
+Produção¦Production
+Não sei¦I don't know
+não informado¦not provided
+não informada¦not provided
+Outros¦Other
+Alterando um conjunto de nomes¦Editing a set of names
+Salvar alteração¦Save change
+Salvar nomes¦Save names
+Cancelar¦Cancel
+Alterar¦Edit
+Remover¦Remove
+Como a equipe chama¦What the team calls it
+Como está no cadastro¦Name in the master data
+Quem¦Who
+Nenhum ainda.¦None yet.
+Como a equipe chama (um ou mais, separe por vírgula)¦What the team calls it (one or more, separated by commas)
+Como está no cadastro (um ou mais, separe por vírgula)¦Name in the master data (one or more, separated by commas)
+Cadastrados pela equipe¦Added by the team
+Já vêm prontos¦Built in
+Seu código Z não pode alterar os nomes.¦Your Z code cannot change the names.
+Não foi possível salvar: {}¦Could not save: {}
+Preencha os dois campos.¦Fill in both fields.
+“{}” é comprido demais: cada nome vai até 40 letras. Faltou uma vírgula?¦“{}” is too long: each name can have up to 40 characters. Is a comma missing?
+A lista do cadastro passou de 200 letras. Tire algum nome.¦The master data list is over 200 characters. Remove a name.
+Esses nomes já estão cadastrados.¦These names are already registered.
+Salvo. Buscar “{}” acha {} materiais.¦Saved. Searching “{}” finds {} materials.
+Conjunto removido.¦Set removed.
+Novo¦New
+Em compra¦Being purchased
+Chegou¦Received
+Recusado¦Rejected
+Contagem¦Count
+contagem¦count
+última contagem¦last count
+1 alteração por tratar¦1 change to handle
+# alterações por tratar¦# changes to handle
+às¦at
+em¦on
+{} às #¦{} at #
+{} no Kanban de {}¦{} in Kanban as of {}
+{} no SAP de {}¦{} in SAP as of {}
+Sem código AA¦No AA code
+sem código AA¦no AA code
+Células: {}¦Cells: {}
+solicitação¦request
+sem saldo anterior¦no previous balance
+Tratado¦Handled
+Tratado por {}¦Handled by {}
+Tudo tratado. Desmarque o filtro para ver as alterações antigas.¦All handled. Clear the filter to see older changes.
+Nenhuma alteração de saldo ainda.¦No stock changes yet.
+Mostrando as # alterações mais recentes.¦Showing the # most recent changes.
+Cada vez que alguém muda um saldo no PartFinder, aparece aqui. O portal não altera o Kanban nem o SAP: acerte lá, ou compre, e marque como tratado.¦Every stock change made in PartFinder appears here. The portal does not change Kanban or SAP: correct it there, or purchase the part, then mark it as handled.
+Só o que falta tratar (#)¦Only what still needs handling (#)
+Seu código Z não pode gravar isso. Fale com o PCM.¦Your Z code cannot save this. Contact the maintenance planning team (PCM).
+Adicionar outra célula¦Add another cell
+Escolha a célula¦Choose the cell
+Tirar¦Remove
+Célula onde é usado¦Cell where it is used
+Escolha pelo menos uma célula.¦Choose at least one cell.
+Marque o equipamento da célula¦Select the equipment in the cell
+Marque o equipamento da célula {}¦Select the equipment in cell {}
+Se a peça faltar, o que acontece com a máquina?¦If the part is missing, what happens to the machine?
+Para¦It stops
+Roda com limitação¦Runs with limitations
+Continua normal¦Runs normally
+Tem alternativa (peça parecida, reserva ou outra máquina)?¦Is there an alternative (similar part, spare or another machine)?
+Não¦No
+Sim¦Yes
+É item de segurança ou de qualidade da peça produzida?¦Is it a safety item or does it affect product quality?
+Alta: item de segurança ou qualidade, ou a máquina para e não há alternativa.¦High: safety or quality item, or the machine stops and there is no alternative.
+Média: a máquina para, mas há alternativa, ou ela roda com limitação.¦Medium: the machine stops but there is an alternative, or it runs with limitations.
+Baixa: a máquina continua normal.¦Low: the machine runs normally.
+Alta¦High
+Baixa¦Low
+Média¦Medium
+alta¦high
+média¦medium
+baixa¦low
+Elétrico¦Electrical
+Mecânico¦Mechanical
+Tensão¦Voltage
+Potência¦Power
+Sinal ou contato¦Signal or contact
+Outras características¦Other characteristics
+Medidas¦Dimensions
+Material¦Material
+unidade¦unit
+unidades¦units
+metro¦meter
+metros¦meters
+litro¦liter
+litros¦liters
+quilo¦kilogram
+quilos¦kilograms
+par¦pair
+pares¦pairs
+jogo¦set
+jogos¦sets
+caixa¦box
+caixas¦boxes
+pacote¦pack
+pacotes¦packs
+rolo¦roll
+rolos¦rolls
+barra¦bar
+barras¦bars
+lata¦can
+latas¦cans
+galão¦gallon
+galões¦gallons
+Editar solicitação¦Edit request
+Solicitar compra de item cadastrado¦Request purchase of a registered item
+Solicitar item novo¦Request new item
+Se a peça já tem cadastro, ache no PartFinder e use “Solicitar compra” nela.¦If the part is already registered, find it in PartFinder and use “Request purchase” there.
+Escolha¦Choose
+Item¦Item
+Modelo¦Model
+Fabricante¦Manufacturer
+Fornecedor¦Supplier
+Quem vende¦Who sells it
+Quanto tem hoje no estoque (0 se zerou)¦Quantity in stock today (0 if none)
+Quantidade a comprar¦Quantity to buy
+Estoque mínimo que deve ter¦Minimum stock required
+Salvar solicitação¦Save request
+Tipo de material¦Material type
+Não sei o fornecedor¦I don't know the supplier
+Unidade de medida¦Unit of measure
+Criticidade¦Criticality
+Responda as três perguntas e o portal calcula o nível.¦Answer the three questions and the portal works out the level.
+Por que precisa comprar¦Why it needs to be purchased
+Mínimo de 20 caracteres.¦At least 20 characters.
+Contato: {}¦Contact: {}
+Nível: {}¦Level: {}
+Nível:¦Level:
+Faltam # caracteres.¦# more characters needed.
+# de # caracteres.¦# of # characters.
+Já existe solicitação em aberto desta peça¦There is already an open request for this part
+Já existe solicitação em aberto desta peça: {}¦There is already an open request for this part: {}
+Esse modelo já tem cadastro:¦This model is already registered:
+Nível atual:¦Current level:
+Nível atual: {}. Responda as três perguntas só se quiser mudar.¦Current level: {}. Answer the three questions only if you want to change it.
+. Responda as três perguntas só se quiser mudar.¦. Answer the three questions only if you want to change it.
+Confira o campo “{}”.¦Check the “{}” field.
+Responda as três perguntas de criticidade.¦Answer the three criticality questions.
+Explique com pelo menos 20 caracteres por que precisa comprar.¦Explain in at least 20 characters why it needs to be purchased.
+A solicitação foi salva, mas o saldo da peça não foi atualizado.¦The request was saved, but the part's stock balance was not updated.
+nome@zf.com; outro@zf.com¦name@zf.com; other@zf.com
+Opcional¦Optional
+Solicitação salva¦Request saved
+Agora avise o suprimentos por e-mail. O texto abre pronto; você confere e envia.¦Now notify purchasing by e-mail. The text opens ready; you check it and send it.
+Cópia¦Cc
+Abrir e-mail¦Open e-mail
+Copiar texto¦Copy text
+Ver solicitações¦View requests
+Confira os endereços de e-mail.¦Check the e-mail addresses.
+Copiado¦Copied
+Não deu para copiar¦Could not copy
+Item novo¦New item
+Cadastrado sem AA¦Registered without AA
+fornecedor não informado¦supplier not provided
+fornecedor {}¦supplier {}
+Contato do fornecedor: {}¦Supplier contact: {}
+{}. {} por {} em {}¦{}. {} by {} on {}
+Situação¦Status
+Situação: {}¦Status: {}
+Editar¦Edit
+Apagar¦Delete
+Criticidade {}¦Criticality {}
+Comprar {}¦Buy {}
+Comprar {}, mínimo {}. {}¦Buy {}, minimum {}. {}
+Comprar {}, mínimo {}.¦Buy {}, minimum {}.
+Comprar¦Buy
+Enviar por e-mail¦Send by e-mail
+Nenhuma solicitação em aberto.¦No open requests.
+Nenhuma solicitação.¦No requests.
+E-mails que recebem as solicitações (separe por ponto e vírgula)¦E-mails that receive the requests (separate with semicolons)
+Em cópia¦In copy
+Salvar e-mails¦Save e-mails
+Peça já cadastrada: ache no¦Part already registered: find it in
+e use “Solicitar compra”.¦and use “Request purchase”.
+Só em aberto¦Open only
+Só em aberto (#)¦Open only (#)
+Confirmar: apagar esta solicitação¦Confirm: delete this request
+Confira os endereços.¦Check the addresses.
+Salvo.¦Saved.
+Solicitar compra¦Request purchase
+Atualizar saldo¦Update stock
+Informar células¦Set cells
+Quanto tem no local agora¦Quantity on site now
+Salvar saldo¦Save stock
+Vale aqui no portal. Não muda o SAP nem a lista do Kanban: a mudança fica em Alterações de saldo, para o suprimentos acertar.¦Applies to this portal only. It does not change SAP or the Kanban list: the change is logged in Stock changes for purchasing to correct.
+Saldo atualizado e registrado em¦Stock updated and logged in
+Contagem salva. O saldo é o mesmo que já constava.¦Count saved. The balance is the same as before.
+Salvar células¦Save cells
+Células atualizadas.¦Cells updated.
+{} é hoje a máquina {} ({}, {})¦{} is now machine {} ({}, {})
+“{}” também procura {}¦“{}” also searches for {}
+{} lido como célula {}¦{} read as cell {}
+Não achei “{}”; procurei “{}”¦“{}” not found; searched for “{}”
+Carregando…¦Loading…
+Não foi possível carregar: {}¦Could not load: {}
+Nome e sobrenome¦First and last name
+Nome, código Z ou centro de trabalho¦Name, Z code or work center
+Buscar pessoa¦Search person
+Filtrar por nível¦Filter by level
+# pessoas com código Z liberado, com ou sem senha criada. O nível vale no portal e no PlanBoard. Quem mudar de nível precisa recarregar a página.¦# people with an authorized Z code, with or without a password. The level applies to both the portal and PlanBoard. Anyone whose level changes must reload the page.
+Adicionar pessoa¦Add person
+Nome¦Name
+Centro de trabalho¦Work center
+Nível¦Level
+Níveis de acesso¦Access levels
+Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível. Um nível novo não abre nada até as permissões dele serem definidas.¦Create, rename or remove. A level can only be removed when nobody has it. A new level opens nothing until its permissions are defined.
+A definir (#)¦To be set (#)
+{} (#)¦{} (#)
+Todos os níveis¦All levels
+# de # pessoas¦# of # people
+Retirar¦Remove
+A definir¦To be set
+Nível de {}¦Level of {}
+Ninguém encontrado.¦Nobody found.
+Confirmar: tirar o acesso¦Confirm: remove access
+pessoa¦person
+pessoas¦people
+# pessoa¦# person
+# pessoas¦# people
+Ainda sem permissões definidas.¦No permissions defined yet.
+Em uso¦In use
+Fixo¦Fixed
+Nome do nível¦Level name
+Nome do nível novo¦New level name
+Adicionar¦Add
+Já existe um nível com esse nome.¦A level with this name already exists.
+O nível precisa de um nome.¦The level needs a name.
+Digite o nome do nível.¦Enter the level name.
+Digite o nome da pessoa.¦Enter the person's name.
+O código Z é a letra Z e os números, sem espaços.¦The Z code is the letter Z followed by the numbers, without spaces.
+Escolha o nível de acesso.¦Choose the access level.
+O código {} já está na lista, com o nome {}.¦Code {} is already on the list, under the name {}.
+{} já pode criar a senha em “Primeiro acesso”, no portal ou no PlanBoard.¦{} can now create a password under “First access”, in the portal or in PlanBoard.
+sem data¦no date
+Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.¦Material search: find the part by the name you use and see AA code, location and stock.
+Solicite item novo ou reposição e avise o suprimentos.¦Request a new item or a replenishment and notify purchasing.
+O que mudou no PartFinder e falta acertar no Kanban, no SAP ou comprar.¦What changed in PartFinder and still needs correcting in Kanban or SAP, or purchasing.
+O que já foi comprado ou consertado, por quanto e com quem.¦What has been purchased or repaired, for how much and from whom.
+O que já foi comprado ou consertado e com quem.¦What has been purchased or repaired and from whom.
+Arquivos da rede Z:, por máquina, fornecedor e ano.¦Files from network drive Z:, by machine, supplier and year.
+Ensine à busca como a equipe chama cada peça.¦Teach the search what the team calls each part.
+Quem tem código Z liberado e o nível de cada pessoa. Só administradores veem.¦Who has an authorized Z code and each person's level. Administrators only.
+Dados: Kanban de {}, estoque do SAP de {}, listas técnicas de {} e compras de {}.¦Data: Kanban as of {}, SAP stock as of {}, bills of material as of {} and purchases as of {}.
+Atualizar dados¦Update data
+Programação da manutenção.¦Maintenance scheduling.
+Mapa de vazamentos¦Leak map
+Pontos de vazamento da planta.¦Leak points in the plant.
+Ex.: pistão B080, rolamento 6205, AA03.207.253¦E.g. pistão B080, rolamento 6205, AA03.207.253
+Todas as células¦All cells
+Todos os tipos¦All types
+Barracão¦Building
+Todos os depósitos¦All storage locations
+Célula¦Cell
+Equipamento¦Equipment
+Tipo¦Type
+Depósito¦Storage location
+Só com saldo¦In stock only
+Ex.: drive J010, bomba Smartflow, 4502872205¦E.g. drive J010, bomba Smartflow, 4502872205
+Todos os anos¦All years
+Tipo de registro¦Record type
+Ano¦Year
+Ex.: Baralhas 2018, LF000478, laminadora¦E.g. Baralhas 2018, LF000478, laminadora
+Todos os equipamentos¦All equipment
+Nenhum equipamento informado¦No equipment specified
+Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.¦Search materials by common name, model, AA code, cell or equipment. The records are in Portuguese.
+A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.¦The search looks at file and folder names, not contents. To open a file, copy the path and paste it into File Explorer.
+Limpar¦Clear
+a máquina {}¦machine {}
+a célula {}¦cell {}
+o código {}¦code {}
+Nada com todas as palavras. Mostrando sem {}¦Nothing matches all the words. Showing results without {}
+Outras # peças da célula {} não têm equipamento informado; para ver, escolha só a célula.¦Another # parts in cell {} have no equipment specified; to see them, choose only the cell.
+# registro¦# record
+# registros¦# records
+# arquivo¦# file
+# arquivos¦# files
+# material¦# material
+# materiais¦# materials
+Copiar caminho¦Copy path
+Arquivo¦File
+Máquina¦Machine
+ou o nome que está na etiqueta.¦or the name on the label.
+Há filtros ligados: use Limpar para tirar.¦Filters are on: use Clear to remove them.
+Cadastrar “{}” como nome popular¦Register “{}” as a common name
+Nada encontrado.¦Nothing found.
+Tente menos palavras, só o modelo da peça{}¦Try fewer words, only the part model{}
+Tente menos palavras, só o modelo da peça¦Try fewer words, only the part model
+Mostrar mais¦Show more
+mais¦more
+# no Kanban¦# in Kanban
+# no SAP¦# in SAP
+# na contagem¦# in count
+Sem saldo¦Out of stock
+Sem local cadastrado¦No location registered
+Valor total¦Total value
+Orç. {}¦Quote {}
+Data¦Date
+Contato do fornecedor¦Supplier contact
+Qtd.¦Qty.
+RC / PO¦PR / PO
+Sem célula¦No cell
+Ver na planta¦View on floor plan
+Lista¦List
+Planta¦Floor plan
+o desenho da planta não foi encontrado¦the floor plan drawing was not found
+Carregando a planta…¦Loading the floor plan…
+Não foi possível abrir a planta: {}¦Could not open the floor plan: {}
+… e mais #¦… and # more
+nenhum material¦no materials
+célula¦cell
+células¦cells
+{}: # material¦{}: # material
+{}: # materiais¦{}: # materials
+# materiais em # células¦# materials in # cells
+# material em # célula¦# material in # cell
+Nenhum destes materiais tem célula informada.¦None of these materials has a cell specified.
+não têm célula informada.¦have no cell specified.
+Um material usado em mais de uma célula conta em cada uma.¦A material used in more than one cell counts in each of them.
+Materiais por célula:¦Materials per cell:
+Fora do desenho:¦Outside the drawing:
+Fechar¦Close
+Planta da SRC2 com a quantidade de materiais em cada célula¦SRC2 floor plan with the number of materials in each cell
+nenhum¦none
+Clique numa célula colorida para ver a lista.¦Click a colored cell to see the list.
+Contagem da equipe:¦Team count:
+{} (mais antiga que o Kanban, não conta no saldo)¦{} (older than the Kanban, not counted in the balance)
+em {}, por {}¦on {}, by {}
+Outras descrições¦Other descriptions
+Fornecedor no cadastro¦Supplier in master data
+Nome no Kanban¦Name in Kanban
+(mínimo #)¦(minimum #)
+# (mínimo #)¦# (minimum #)
+Ver foto no SharePoint¦View photo on SharePoint
+Abrir no SharePoint¦Open in SharePoint
+# itens do Kanban usam este mesmo código AA. Confira o nome antes de retirar.¦# Kanban items use this same AA code. Check the name before taking the part.
+Kanban da manutenção ({})¦Maintenance Kanban ({})
+Local¦Location
+Quantidade¦Quantity
+sem posição¦no bin
+Estoque no SAP ({})¦Stock in SAP ({})
+Posição¦Bin
+Saldo¦Stock
+Centro¦Plant
+{} (já comprado para)¦{} (previously purchased for)
+Onde é usado¦Where it is used
+Compras e reparos com este código AA¦Purchases and repairs with this AA code
+Compras e reparos com a mesma referência na descrição (confira se é a mesma peça)¦Purchases and repairs with the same reference in the description (check it is the same part)
+Nenhuma compra ou reparo encontrado para esta peça.¦No purchases or repairs found for this part.
+Copie o caminho:¦Copy the path:
+Criar senha e entrar¦Create password and sign in
+Já tenho senha¦I already have a password
+Primeiro acesso? Crie sua senha¦First access? Create your password
+Digite seu código Z e escolha uma senha de pelo menos 6 caracteres. Ela vale também no PlanBoard.¦Enter your Z code and choose a password of at least 6 characters. It also works in PlanBoard.
+Use o mesmo código Z e a mesma senha do PlanBoard.¦Use the same Z code and password as in PlanBoard.
+Digite seu código Z: a letra Z e os números, sem espaços.¦Enter your Z code: the letter Z followed by the numbers, without spaces.
+As senhas não são iguais.¦The passwords do not match.
+Esse código Z não está liberado. Fale com o PCM.¦This Z code is not authorized. Contact the maintenance planning team (PCM).
+Esse código Z já tem senha. Use “Já tenho senha”.¦This Z code already has a password. Use “I already have a password”.
+Senha fraca: use pelo menos 6 caracteres.¦Weak password: use at least 6 characters.
+Código Z ou senha incorretos.¦Incorrect Z code or password.
+Muitas tentativas. Espere alguns minutos.¦Too many attempts. Wait a few minutes.
+Não foi possível entrar: {}¦Could not sign in: {}
+os dados estão sendo atualizados agora. Recarregue em um minuto¦the data is being updated right now. Reload in a minute
+Conferindo o arquivo…¦Checking the file…
+o arquivo não parece ser o dados.json.gz¦the file does not appear to be dados.json.gz
+este arquivo é antigo e traz os valores misturados. Gere de novo com o gerar_dados.py atual¦this file is outdated and has the prices mixed in. Generate it again with the current gerar_dados.py
+Enviando parte # de #…¦Uploading part # of #…
+Dados atualizados para todos.¦Data updated for everyone.
+Não foi possível atualizar: {}¦Could not update: {}
+Carregando os dados…¦Loading data…
+Seu nível de acesso ainda não foi definido. Fale com o PCM.¦Your access level has not been set yet. Contact the maintenance planning team (PCM).
+Os dados ainda não foram carregados.¦The data has not been loaded yet.
+Carregar dados¦Load data
+Seu código Z não tem acesso aos materiais. Fale com o PCM.¦Your Z code does not have access to materials. Contact the maintenance planning team (PCM).
+Não foi possível abrir: {}¦Could not open: {}
+Criado por Samuel Miranda¦Created by Samuel Miranda
+Junte os nomes que querem dizer a mesma peça. Quem buscar por qualquer um deles acha todos. Vale para todos, em português, inglês ou alemão.¦Group the names that mean the same part. Searching for any of them finds them all. Applies to everyone, in Portuguese, English or German.
+Alemão:¦German:
+Corrente elétrica¦Current
+material¦material
+materiais¦materials
+registro¦record
+registros¦records
+arquivo¦file
+arquivos¦files
+Unidade¦Unit
+Metro¦Meter
+Litro¦Liter
+Quilo¦Kilogram
+Par¦Pair
+Jogo¦Set
+Pacote¦Pack
+Rolo¦Roll
+Barra¦Bar
+Lata¦Can
+Galão¦Gallon
+Concluído¦Completed
+Aguardando Material¦Waiting for material
+Aguardando Aprv 1¦Waiting for approval 1
+Aguard. Anexo Orçamento¦Waiting for quotation attachment
+Chave de segurança / lingueta¦Safety switch / actuator key
+Cilindro / atuador¦Cylinder / actuator
+Rolamento¦Bearing
+Correia¦Belt
+Eletroválvula¦Solenoid valve
+Válvula¦Valve
+Cortina / barreira de luz¦Light curtain / barrier
+Sensor indutivo¦Inductive sensor
+Sensor fotoelétrico¦Photoelectric sensor
+Sensor magnético¦Magnetic sensor
+Pressostato¦Pressure switch
+Fim de curso¦Limit switch
+Inversor / drive¦Inverter / drive
+Servo motor¦Servo motor
+Relé¦Relay
+Contator¦Contactor
+Disjuntor¦Circuit breaker
+Vedação¦Seal
+Mangueira¦Hose
+Conexão¦Fitting
+Amortecedor¦Shock absorber
+Garra / castanha¦Gripper / chuck jaw
+Grampo¦Clamp
+Fusível¦Fuse
+Fonte¦Power supply
+CLP¦PLC
+IHM / painel¦HMI / panel
+Conector¦Connector
+Cabo¦Cable
+Botoeira¦Push button
+Filtro¦Filter
+Bomba¦Pump
+Acoplamento¦Coupling
+Régua óptica¦Linear scale
+Ventilador¦Fan
+Guia linear¦Linear guide
+Eixo árvore / spindle¦Spindle
+Fuso¦Ball screw
+Ventosa¦Suction cup
+Engrenagem¦Gear
+Polia¦Pulley
+Corrente¦Chain
+Regulador de ar¦Air regulator
+Lâmpada / sinaleiro¦Lamp / signal light
+Bateria¦Battery
+Placa eletrônica¦Electronic board
+Mola¦Spring
+Parafuso¦Screw
+Indexador¦Indexing plunger
+Graxa / óleo¦Grease / oil
+Manômetro¦Pressure gauge
+Inserto / pastilha¦Insert
+Broca¦Drill bit
+materiais. {}¦materials. {}
+material. {}¦material. {}
+registros. {}¦records. {}
+registro. {}¦record. {}
+arquivos. {}¦files. {}
+arquivo. {}¦file. {}
+{}. “{}” também procura {}¦{}. “{}” also searches for {}
+{}. {} lido como célula {}¦{}. {} read as cell {}
+{}. Não achei “{}”; procurei “{}”¦{}. “{}” not found; searched for “{}”
+Kanban da manutenção¦Maintenance Kanban
+Estoque no SAP¦Stock in SAP
+{} lido como célula {}. Não achei “{}”; procurei “{}”¦{} read as cell {}. “{}” not found; searched for “{}”
+Não achei “{}”; procurei “{}”. {} lido como célula {}¦“{}” not found; searched for “{}”. {} read as cell {}
+“{}” também procura {}. {} lido como célula {}¦“{}” also searches for {}. {} read as cell {}
+{} lido como célula {}. “{}” também procura {}¦{} read as cell {}. “{}” also searches for {}`;
+/* Idioma: o site é escrito em português; em inglês, este tradutor troca os textos da tela pelo dicionário DIC (português¦inglês). "#" = número, "{}" = trecho livre. */
+(()=>{
+const NUM="\\d+(?:[.,/:]\\d+)*",RN=new RegExp(NUM,"g"),EX=new Map(),PT=[],CA=new Map(),TX=new WeakMap(),AT=new WeakMap(),ATR=["title","placeholder","aria-label","alt"],PULA="script,style,textarea,[translate=no],[lang=en]:not(html)";
+let EN=false,ob=null;
+DIC.trim().split("\n").forEach(l=>{const[a,b]=l.split("¦");if(b===undefined)return;
+  if(a.includes("{}"))PT.push([new RegExp("^"+a.replace(RN,"#").replace(/[.*+?^$()|[\]\\]/g,"\\$&").replace(/#/g,"("+NUM+")").replace(/\{\}/g,"([^]+?)")+"$"),a.replace(RN,"#").match(/#|\{\}/g),b.replace(RN,m=>m).replace(/(\{\d\})|\d+(?:[.,/:]\d+)*/g,(m,g)=>g||"#"),a.replace(/#|\{\}/g,"").length]);
+  else EX.set(a.replace(RN,"#"),b.replace(RN,"#"))});
+PT.sort((a,b)=>b[3]-a[3]);
+function acha(s){
+  const n=s.match(RN)||[],e=EX.get(n.length?s.replace(RN,"#"):s);
+  if(e!==undefined){let i=0;return e.replace(/#/g,()=>n[i++]??"")}
+  for(const[r,tk,en]of PT){const m=r.exec(s);if(!m)continue;const ns=[],ts=[];tk.forEach((t,i)=>(t==="#"?ns:ts).push(m[i+1]));let i=0,j=0;
+    return en.replace(/#|\{(\d?)\}/g,(x,k)=>x==="#"?ns[i++]??"":k?T(ts[k-1]):T(ts[j++]))}
+  return null}
+function parte(s){
+  let r=acha(s);if(r!==null)return r;
+  for(const sp of["\n"," · "," • "," — "]){if(s.includes(sp))return s.split(sp).map(T).join(sp)}
+  const m=/^([^\p{L}\p{N}]*)([^]*?)([^\p{L}\p{N}]*)$/u.exec(s);
+  if(m&&m[2]&&(m[1]||m[3])){r=acha(m[2]);if(r!==null)return m[1]+r+m[3];if(m[1]||m[3]){const x=dois(m[2]);if(x!==null)return m[1]+x+m[3]}}
+  r=dois(s);if(r!==null)return r;
+  if(window.FALTA)FALTA.add(s);return s}
+function dois(s){const i=s.indexOf(": ");if(i<1)return null;const a=acha(s.slice(0,i+1))??acha(s.slice(0,i));return a===null?null:a.replace(/:$/,"")+": "+T(s.slice(i+2))}
+function T(o){
+  if(!/\p{L}/u.test(o))return o;
+  let r=CA.get(o);if(r!==undefined)return r;
+  const m=/^(\s*)([^]*?)(\s*)$/.exec(o);r=m[1]+parte(m[2].replace(/[^\S\n]+/g," "))+m[3];
+  if(CA.size>20000)CA.clear();CA.set(o,r);if(window.FEITO&&r!==o)FEITO.set(o,r);return r}
+function noTexto(n){
+  const p=n.parentElement;if(!p||p.closest(PULA))return;
+  const v=n.data,g=TX.get(n);if(g&&g[1]===v)return;
+  const t=T(v.replace(/\s*\n\s*/g," "));
+  if(t===v||t===v.replace(/\s*\n\s*/g," "))return;
+  if(p.tagName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",p.value);
+  TX.set(n,[v,t]);n.data=t}
+function noAtr(e,a){
+  const v=e.getAttribute(a);if(!v||e.closest(PULA.replace("textarea,","")))return;
+  let g=AT.get(e);if(!g)AT.set(e,g={});if(g[a]&&g[a][1]===v)return;
+  const t=T(v);if(t!==v){g[a]=[v,t];e.setAttribute(a,t)}}
+function anda(n,f,h){
+  if(n.nodeType===3)return f(n);if(n.nodeType!==1)return;
+  const el=[n,...n.querySelectorAll("[title],[placeholder],[aria-label],[alt]")];for(const e of el)for(const a of ATR)if(e.hasAttribute(a))h(e,a);
+  const w=document.createTreeWalker(n,4);let x;while(x=w.nextNode())f(x)}
+function liga(){
+  if(!ob)ob=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>anda(n,noTexto,noAtr));else if(m.type==="attributes")noAtr(m.target,m.attributeName);else noTexto(m.target)}});
+  ob.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATR});
+  anda(document.documentElement,noTexto,noAtr)}
+function volta(){
+  ob?.disconnect();
+  anda(document.documentElement,n=>{const g=TX.get(n);if(g&&g[1]===n.data)n.data=g[0];TX.delete(n)},(e,a)=>{const g=AT.get(e)?.[a];if(g&&g[1]===e.getAttribute(a))e.setAttribute(a,g[0]);if(g)delete AT.get(e)[a]})}
+const botoes=()=>document.querySelectorAll("[data-idi]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.idi==="en")===EN)));
+function idioma(en){EN=en;document.documentElement.lang=en?"en":"pt-BR";en?liga():volta();botoes()}
+window.TRAD=s=>EN?T(s):s;
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-idi]");if(!b)return;const en=b.dataset.idi==="en";try{localStorage.setItem("idiomaSRC2",en?"en":"pt")}catch(_){}if(en!==EN)idioma(en)});
+document.addEventListener("DOMContentLoaded",botoes);
+let g="pt";try{g=localStorage.getItem("idiomaSRC2")}catch(_){}if(g==="en")idioma(true);
+})();
+</script>
 </head>
 <body>
 <div id="login" hidden><form id="fm">
@@ -96,15 +665,16 @@ body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
   <button class="bt p" id="lgB">Entrar</button>
   <div class="er" id="lgE" role="alert"></div>
   <button type="button" class="lnk sm" id="lgM"></button>
+  <span class="idi lg" role="group" aria-label="Idioma / Language" translate="no"><button type="button" data-idi="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.2 25.2 10 14 17.8 2.8 10z"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.7 8.9c3.2-.5 6.300.4 8.700 2.500" fill="none" stroke="#fff" stroke-width=".9"/></svg></button><button type="button" data-idi="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.800 2h9.600M3 4.200h7.200M1.800 6.400h9.600M3 8.600h7.200"/></svg></button></span>
 </form></div>
 <header><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg><span lang="en">Maintenance Portal</span></b>
   <nav id="nav"><a href="#/">Início</a><a href="#/materiais">PartFinder</a><a href="#/pedidos">Solicitações de compra</a><a href="#/saldos">Alterações de saldo<span id="navS" class="ct" hidden></span></a><a href="#/historico">Compras e reparos</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/nomes">Nomes populares</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a></nav>
-  <button id="sair" hidden>Sair</button></header>
+  <span class="dir"><span class="idi" role="group" aria-label="Idioma / Language" translate="no"><button type="button" data-idi="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.2 25.2 10 14 17.8 2.8 10z"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.7 8.9c3.2-.5 6.300.4 8.700 2.500" fill="none" stroke="#fff" stroke-width=".9"/></svg></button><button type="button" data-idi="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.800 2h9.600M3 4.200h7.200M1.800 6.400h9.600M3 8.600h7.200"/></svg></button></span><button id="sair" hidden>Sair</button></span></header>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main><div id="marca"></div><!-- marca d'água de autoria: o texto vem de config/credito {t}, no banco -->
 <script>
 "use strict";
 const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ß/g,"ss");
 const plano=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim(),junto=s=>norm(s).replace(/[^a-z0-9]+/g,"");
 const DEP={"5900":"Almoxarifado da manutenção (5900)","5300":"Almoxarifado logístico (5300)","5902":"Depósito 5902"};
 /* ícones: desenho de cada seção e a cor dele (as cinco do ZF Way) */
@@ -179,6 +749,64 @@ Graxa / óleo|graxa,lubrificante,=oleo,grease
 Manômetro|manometro,relogio de pressao,gauge
 Inserto / pastilha|inserto,pastilha,insert
 Broca|broca,drill`.split("\n").map(l=>{const[n,m]=l.split("|");return{n,m:m.split(",")}});
+/* nomes em alemão; quem digita ue, ae, oe ou ss no lugar de ü, ä, ö ou ß também acha */
+const ALEMAO=`Chave de segurança / lingueta|Sicherheitsschalter,Türschalter,Zuhaltung
+Cilindro / atuador|Zylinder,=Kolben,Stellantrieb
+Rolamento|Kugellager,Wälzlager,Rollenlager,Nadellager
+Correia|=Riemen,Keilriemen,Zahnriemen
+Eletroválvula|Magnetventil,Wegeventil
+Válvula|=Ventil,=Ventile
+Cortina / barreira de luz|Lichtvorhang,Lichtschranke,Lichtgitter
+Sensor indutivo|Induktiver Sensor,Näherungsschalter
+Sensor fotoelétrico|Fotozelle,Lichttaster
+Sensor magnético|Reedschalter,Zylinderschalter
+Pressostato|Druckschalter,Drucksensor
+Fim de curso|Endschalter,Grenztaster
+Sensor|Messfühler
+Inversor / drive|Frequenzumrichter,Umrichter,Wechselrichter
+Servo motor|Servomotor
+Motor|Getriebemotor,Elektromotor
+Relé|=Relais
+Contator|Schütz
+Disjuntor|Leistungsschalter,Schutzschalter,Leitungsschutzschalter
+Vedação|Dichtung,Wellendichtring,Dichtring
+Mangueira|Schlauch
+Conexão|Verschraubung,Anschlussstück,Steckverschraubung
+Amortecedor|Stoßdämpfer
+Garra / castanha|Greifer,Spannbacke,Spannfutter,Spannzange
+Grampo|Spanner,=Klemme
+Fusível|Schmelzsicherung,=Sicherung
+Fonte|Netzteil,Stromversorgung
+CLP|Steuerung,=SPS
+IHM / painel|Bedienpanel,Bedienfeld,Bildschirm
+Conector|Stecker,Steckverbinder
+Cabo|=Kabel,=Leitung
+Botoeira|Drucktaster,Taster,Not-Aus
+Filtro|Filterelement
+Bomba|=Pumpe
+Acoplamento|=Kupplung
+Encoder|Drehgeber
+Régua óptica|Längenmessgerät,Glasmaßstab
+Ventilador|Lüfter,Gebläse
+Guia linear|Linearführung,Führungsschiene
+Eixo árvore / spindle|=Spindel
+Fuso|Kugelgewindetrieb,Kugelumlaufspindel
+Ventosa|Saugnapf,Sauger
+Engrenagem|Zahnrad,Ritzel,Zahnstange
+Polia|Riemenscheibe
+Corrente|=Kette,Rollenkette
+Regulador de ar|Druckregler,Wartungseinheit
+Lâmpada / sinaleiro|=Lampe,Leuchte,Signalsäule
+Bateria|Batterie,=Akku
+Placa eletrônica|Platine,Leiterplatte,Steckkarte
+Mola|=Feder,Druckfeder,Zugfeder
+Parafuso|Schraube
+Indexador|Rastbolzen
+Graxa / óleo|Schmierfett,=Fett,=Öl
+Manômetro|Druckmesser
+Inserto / pastilha|Wendeschneidplatte,Schneideinsatz
+Broca|=Bohrer,Spiralbohrer`.split("\n");
+GRUPOS.forEach(g=>{g.pt=g.m;const l=ALEMAO.find(x=>x.split("|")[0]===g.n);g.de=l?l.split("|")[1].split(","):[];const s=x=>x.toLowerCase().replace(/ß/g,"ss"),f=x=>s(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/-/g," "),u=x=>s(x).replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/-/g," ");g.m=[...new Set([...g.pt,...g.de.flatMap(x=>[f(x),u(x)])])]});
 const VAZIAS=new Set("de da do das dos para pra p com c e o a os as em no na um uma onde tem codigo aa preciso".split(" "));
 /* chave = nome sem "de/da/o"; "=" no começo do nome quer dizer palavra inteira (=corr não pode achar "corrente") */
 const limpo=s=>s.replace("=",""),chave=s=>{const w=limpo(s).split(" "),f=w.filter(x=>!VAZIAS.has(x));return f.join(" ")||w.join(" ")};
@@ -221,18 +849,18 @@ function preparar(d){const val=veValor()&&d.val;delete d.val;if(val)val.v.forEac
   d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14]};mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j].join(" "));return o});
   d.orc=d.orc.map(([p,f])=>{const x=d.pastas[p],m=MQ.get(x[1]);const o={p:x[0],f,s:x[1],c:m?m.c:"",mq:m?m.n:x[2],a:x[3]};o.F=" "+plano(f)+" ";o.T=o.F+plano(x[2]+" "+x[3]+" "+o.mq+" "+o.s+" "+o.c)+" ";o.C=junto(f);return o});
   VOC=[...v]}
-function grupo(t){for(const g of GRUPOS)if(g.m.some(m=>tem(t,m)))return g.n;return "Outros"}
+function grupo(t){for(const g of GRUPOS)if(g.pt.some(m=>tem(t,m)))return g.n;return "Outros"}
 
 /* ---------- nomes que a equipe cadastra ---------- */
 const semBanco=()=>location.search==="?local"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 async function lerNomes(F){const s=await F.getDocs(F.collection(F.fdb,"nomes"));NOMES=s.docs.map(d=>({id:d.id,...d.data()}));montar()}
 function telaNomes(ini="",msg="",ed=null){const cx='style="width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)"',G=conjuntos(),meu=g=>ADM||g.docs.every(n=>n.por===EU);
-  $("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Junte os nomes que querem dizer a mesma peça. Quem buscar por qualquer um deles acha todos. Vale para todos, em português ou inglês.</p>
+  $("pg").innerHTML=`${h1("nomes","Nomes populares")}<p class="mut">Junte os nomes que querem dizer a mesma peça. Quem buscar por qualquer um deles acha todos. Vale para todos, em português, inglês ou alemão.</p>
   <form id="fn" class="pn" style="padding:16px;margin:16px 0;display:grid;gap:12px;max-width:620px">${ed?"<b>Alterando um conjunto de nomes</b>":""}<label>Como a equipe chama (um ou mais, separe por vírgula)<br><input id="nN" required maxlength="400" placeholder="lâmpada, refletor" ${cx} value="${E(ed?ed.nomes.join(", "):ini)}"></label>
   <label>Como está no cadastro (um ou mais, separe por vírgula)<br><input id="nC" required maxlength="200" placeholder="luminária, LED" ${cx} value="${E(ed?ed.como.join(", "):"")}"></label>
   <div><button class="bt p">${ed?"Salvar alteração":"Salvar nomes"}</button> ${ed?'<button type="button" class="lnk" id="nX">Cancelar</button> ':""}<span id="nE" class="sm" role="status">${E(msg)}</span></div></form>
   <h2>Cadastrados pela equipe</h2><div class="pn tb" style="padding:4px 16px;margin:8px 0 24px">${G.length?`<table><tr><th>Como a equipe chama</th><th>Como está no cadastro</th><th>Quem</th><th></th></tr>${G.map((g,i)=>`<tr><td><b>${E(g.nomes.join(", "))}</b></td><td>${E(g.como.join(", "))}</td><td>${E([...new Set(g.docs.map(n=>n.por))].join(", "))}</td><td>${meu(g)?`<button class="lnk" data-ed="${i}">Alterar</button> <button class="lnk" data-rm="${i}">Remover</button>`:""}</td></tr>`).join("")}</table>`:'<p class="mut" style="padding:12px 0">Nenhum ainda.</p>'}</div>
-  <h2>Já vêm prontos</h2><div class="pn tb" style="padding:4px 16px;margin-top:8px"><table>${GRUPOS.map(g=>`<tr><td><b>${E(g.n)}</b></td><td>${E([...new Set(g.m.map(limpo))].join(", "))}</td></tr>`).join("")}</table></div>`;
+  <h2>Já vêm prontos</h2><div class="pn tb" style="padding:4px 16px;margin-top:8px"><table>${GRUPOS.map(g=>`<tr><td><b>${E(g.n)}</b></td><td><span translate="no">${E([...new Set(g.pt.map(limpo))].join(", "))}</span>${g.de.length?`<div class="mut"><span>Alemão:</span> <span lang="de" translate="no">${E(g.de.map(limpo).join(", "))}</span></div>`:""}</td></tr>`).join("")}</table></div>`;
   const err=x=>$("nE").textContent=/permission/.test(x.code||"")?"Seu código Z não pode alterar os nomes.":"Não foi possível salvar: "+x.message;
   /* grava e apaga de uma vez só: ou vale tudo, ou nada */
   const troca=async(poe,tira)=>{if(semBanco()){NOMES=NOMES.filter(n=>!tira.includes(n)).concat(poe.map((n,i)=>({id:"x"+Date.now()+i,...n})));montar();return}
@@ -296,7 +924,7 @@ const CRITQ=[["par","Se a peça faltar, o que acontece com a máquina?",[["para"
   ["alt","Tem alternativa (peça parecida, reserva ou outra máquina)?",[["n","Não"],["s","Sim"]]],["seg","É item de segurança ou de qualidade da peça produzida?",[["n","Não"],["s","Sim"]]]];
 const CRITT={Alta:"Alta: item de segurança ou qualidade, ou a máquina para e não há alternativa.",Média:"Média: a máquina para, mas há alternativa, ou ela roda com limitação.",Baixa:"Baixa: a máquina continua normal."};
 const critica=r=>r.par&&r.alt&&r.seg?r.seg==="s"||(r.par==="para"&&r.alt==="n")?"Alta":r.par==="nada"?"Baixa":"Média":"";
-const CAR={"Elétrico":[["Tensão","tensao","24 VCC"],["Corrente","corrente","2 A"],["Potência","potencia","1,5 kW"],["Sinal ou contato","sinal","PNP, NA"],["Outras características","outras",""]],"Mecânico":[["Medidas","medidas","25 x 52 x 15 mm"],["Material","material","Aço, NBR"],["Outras características","outras",""]]};
+const CAR={"Elétrico":[["Tensão","tensao","24 VCC"],["Corrente elétrica","corrente","2 A"],["Potência","potencia","1,5 kW"],["Sinal ou contato","sinal","PNP, NA"],["Outras características","outras",""]],"Mecânico":[["Medidas","medidas","25 x 52 x 15 mm"],["Material","material","Aço, NBR"],["Outras características","outras",""]]};
 const ELET=/^(Inversor|Servo|Motor|Relé|Contator|Disjuntor|Fus[ií]|Fonte|CLP|IHM|Conector|Cabo|Botoeira|Encoder|Régua|Ventilador|Lâmpada|Bateria|Placa|Sensor|Cortina|Chave|Fim|Pressostato|Eletroválvula)/;
 
 /* unidade de medida: [singular, plural, aceita fração]. A solicitação guarda qtd como texto com a unidade ("2,5 metros"), porque as regras do banco só aceitam os campos já listados. Solicitações antigas têm só o número. */
@@ -368,7 +996,7 @@ function telaPedidos(){const L=PEDS.filter(p=>!PABR||ST.indexOf(p.status)<2).sor
   const er=x=>$("pM2").textContent=falha(x),ac=(a,f)=>document.querySelectorAll(`[data-${a}]`).forEach(b=>{const p=PEDS.find(x=>x.id===b.dataset[a]);b[a==="st"?"onchange":"onclick"]=()=>f(p,b)});
   $("pA").onchange=e=>{PABR=e.target.checked;telaPedidos()};ac("ml",p=>telaEnviar(p));ac("ep",p=>{EDP=p;telaPedir();scrollTo(0,0)});
   ac("st",async(p,b)=>{const x={status:b.value,stPor:EU,stEm:new Date().toISOString()};try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"pedidos",p.id),x)}Object.assign(p,x);telaPedidos()}catch(y){er(y);b.value=p.status}});
-  ac("ap",async(p,b)=>{if(b.textContent==="Apagar"){b.textContent="Confirmar: apagar esta solicitação";return}try{if(!semBanco()){const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"pedidos",p.id))}PEDS=PEDS.filter(x=>x!==p);telaPedidos()}catch(y){er(y)}});
+  ac("ap",async(p,b)=>{if(!b.dataset.cf){b.dataset.cf=1;b.textContent="Confirmar: apagar esta solicitação";return}try{if(!semBanco()){const F=await conecta();await F.deleteDoc(F.doc(F.fdb,"pedidos",p.id))}PEDS=PEDS.filter(x=>x!==p);telaPedidos()}catch(y){er(y)}});
   if(ADM)$("fe").onsubmit=async e=>{e.preventDefault();const v=$("eM").value.trim(),k=$("eK").value.trim();if(ruim(lista(v))||ruim(lista(k))){$("eX").textContent="Confira os endereços.";return}try{if(!semBanco()){const F=await conecta();await F.setDoc(F.doc(F.fdb,"config","portal"),{emails:v,copia:k})}MAILS=v;COPIA=k;$("eX").textContent="Salvo."}catch(x){$("eX").textContent=falha(x)}}}
 
 /* dentro da peça: pedir compra, contar saldo, informar células */
@@ -435,7 +1063,7 @@ async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuári
     const tem=z=>US.niveis.some(x=>x.id===US.pessoas[z].nv),q=plano(UQ).split(" ").filter(Boolean),L=P.filter(p=>{const t=plano(p.n+" "+p.z+" "+(p.ct||""));return q.every(w=>t.includes(w))&&(!UN||(UN==="-"?!tem(p.z):US.pessoas[p.z].nv===UN))});
     $("uT").textContent=L.length===P.length?"":`${L.length} de ${P.length} pessoas`;
     $("uL").innerHTML=L.map(p=>`<div class="us"><div><b>${E(p.n)}</b><br><span class="mut sm">${E([p.z,p.ct].filter(Boolean).join(" · "))}</span>${p.por?` <button type="button" class="lnk sm" data-tp="${E(p.z)}">Retirar</button>`:""}</div><select data-nv="${E(p.z)}" aria-label="Nível de ${E(p.n)}">${op(nv(),US.pessoas[p.z].nv,"A definir")}</select></div>`).join("")||'<div class="us">Ninguém encontrado.</div>';
-    $("uL").querySelectorAll("[data-tp]").forEach(b=>b.onclick=async()=>{if(b.textContent==="Retirar"){b.textContent="Confirmar: tirar o acesso";return}const z=b.dataset.tp;er();b.disabled=true;try{await tiraUs(z);delete US.pessoas[z];telaUsuarios()}catch(x){b.disabled=false;er(x)}});
+    $("uL").querySelectorAll("[data-tp]").forEach(b=>b.onclick=async()=>{if(!b.dataset.cf){b.dataset.cf=1;b.textContent="Confirmar: tirar o acesso";return}const z=b.dataset.tp;er();b.disabled=true;try{await tiraUs(z);delete US.pessoas[z];telaUsuarios()}catch(x){b.disabled=false;er(x)}});
     $("uL").querySelectorAll("[data-nv]").forEach(s=>s.onchange=async()=>{const z=s.dataset.nv,a=US.pessoas[z].nv||"";er();s.disabled=true;try{await nivelUs(z,s.value);US.pessoas[z].nv=s.value;const f=document.activeElement;lista();niveis();if(f===document.body||f===s)document.querySelector(`[data-nv="${z}"]`)?.focus()}catch(x){s.value=a;s.disabled=false;er(x)}})};
   const niveis=()=>{$("uV").innerHTML=US.niveis.map(x=>{const t=tot(x.id);return`<div class="us"><div><input data-rn="${E(x.id)}" value="${E(x.n)}" maxlength="40" aria-label="Nome do nível"> <span class="mut sm" style="display:inline-block;white-space:nowrap">${t} ${t===1?"pessoa":"pessoas"}</span><br><span class="mut sm">${E(NIVEIS[x.id]||"Ainda sem permissões definidas.")}</span></div>${t||NIVEIS[x.id]?`<span class="mut sm">${t?"Em uso":"Fixo"}</span>`:`<button class="lnk" data-rv="${E(x.id)}">Remover</button>`}</div>`}).join("")+`<form class="us" id="uF"><div><input id="uNv" maxlength="40" placeholder="Nome do nível novo" aria-label="Nome do nível novo"> <button class="bt p">Adicionar</button></div></form><p class="er" id="uY" role="alert" style="padding:0 18px"></p>`;
     const troca=async(L,ok)=>{try{await gravaUs({niveis:L});US.niveis=L;lista();niveis();if(ok)ok()}catch(x){niveis();$("uY").textContent=falha(x)}},rep=(n,id)=>US.niveis.some(x=>x.id!==id&&plano(x.n)===plano(n));
@@ -585,7 +1213,7 @@ function detalhe(m){const hs=m.h.map(i=>D.hist[i]),R=refs(m),ps=R.length?D.hist.
 $("pg").addEventListener("click",async e=>{const b=e.target.closest("[data-m]"),c=e.target.closest("[data-cp]"),g=e.target.closest("[data-pc],[data-qt],[data-uz]");
   if(g){const a=Object.keys(g.dataset)[0];return abrePeca(a,+g.dataset[a],g)}
   if(b){const x=b.nextElementSibling;if(x)x.remove();else b.insertAdjacentHTML("afterend",detalhe(D.mat[+b.dataset.m]));b.setAttribute("aria-expanded",String(!x))}
-  if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent="Copiado"}catch(_){prompt("Copie o caminho:",c.dataset.cp)}setTimeout(()=>c.textContent="Copiar caminho",1800)}});
+  if(c){try{await navigator.clipboard.writeText(c.dataset.cp);c.textContent="Copiado"}catch(_){prompt(TRAD("Copie o caminho:"),c.dataset.cp)}setTimeout(()=>c.textContent="Copiar caminho",1800)}});
 function rota(){const k=ehPro()?"":location.hash.replace(/^#\/?/,"");document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#/"+(k==="pedir"?"pedidos":TELA[k]?k:""))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(D)(TELA[k]||TELA[""])()}
 addEventListener("hashchange",rota);
 
