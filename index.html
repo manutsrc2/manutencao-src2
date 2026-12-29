@@ -285,6 +285,8 @@ Nível atual: {}. Responda as três perguntas só se quiser mudar.¦Current leve
 . Responda as três perguntas só se quiser mudar.¦. Answer the three questions only if you want to change it.
 Confira o campo “{}”.¦Check the “{}” field.
 Responda as três perguntas de criticidade.¦Answer the three criticality questions.
+Este item já tem no cadastro:¦This item already has on record:
+. Indicar célula e equipamento é opcional; preencha só para corrigir ou completar.¦. Selecting cell and equipment is optional; fill in only to correct or complete.
 Explique com pelo menos 20 caracteres por que precisa comprar.¦Explain in at least 20 characters why it needs to be purchased.
 A solicitação foi salva, mas o saldo da peça não foi atualizado.¦The request was saved, but the part's stock balance was not updated.
 nome@zf.com; outro@zf.com¦name@zf.com; other@zf.com
@@ -935,7 +937,7 @@ function seletor(el,cels,maqs){const C=[...cels],M=new Set(maqs);const des=()=>{
     el.querySelector("[data-add]").onchange=e=>{if(e.target.value){C.push(e.target.value);des()}};
     el.querySelectorAll("[data-tira]").forEach(b=>b.onclick=()=>{C.splice(C.indexOf(b.dataset.tira),1);D.maq.forEach(m=>{if(m.c===b.dataset.tira)M.delete(m.s)});des()});
     el.querySelectorAll("input").forEach(i=>i.onchange=()=>i.checked?M.add(i.value):M.delete(i.value))};des();
-  return()=>{const falta=C.filter(c=>!D.maq.some(m=>m.c===c&&M.has(m.s)));return{cels:[...C],maqs:[...M],erro:!C.length?"Escolha pelo menos uma célula.":falta.length?"Marque o equipamento da célula "+falta.join(", ")+".":""}}}
+  return()=>{const falta=C.filter(c=>!D.maq.some(m=>m.c===c&&M.has(m.s)));return{cels:[...C],maqs:[...M],falta,erro:!C.length?"Escolha pelo menos uma célula.":falta.length?"Marque o equipamento da célula "+falta.join(", ")+".":""}}}
 
 const CRITQ=[["par","Se a peça faltar, o que acontece com a máquina?",[["para","Para"],["limita","Roda com limitação"],["nada","Continua normal"]]],
   ["alt","Tem alternativa (peça parecida, reserva ou outra máquina)?",[["n","Não"],["s","Sim"]]],["seg","É item de segurança ou de qualidade da peça produzida?",[["n","Não"],["s","Sim"]]]];
@@ -952,9 +954,14 @@ const unDe=p=>UNS.find(u=>u.includes(String(p.qtd).split(" ")[1])),qMin=p=>comUn
    porque as regras do banco só aceitam os campos já listados. Solicitação antiga não tem resposta. */
 const NORIG=[["mel","Melhoria: funciona melhor que o original"],["mod","Modificação da máquina"],["obs","O original está obsoleto (saiu de linha)"],["pra","O original demora ou não se acha para comprar"],["sim","Similar de outro fabricante"],["add","A máquina não tem esse item hoje"],["man","Não achei no manual ou não tenho o manual"],["out","Outro motivo"]];
 const orig=p=>{if(p.tipo!=="novo"||!p.peca)return null;try{const o=JSON.parse(p.peca);return o&&(o.o==="s"||o.o==="n")?o:null}catch(_){return null}},norTx=o=>(NORIG.find(x=>x[0]===o.m)||["","Outro motivo"])[1];
+/* Item cadastrado que já tem célula ou equipamento: indicar é opcional. As regras do banco não aceitam lista vazia, então o que falta vai como texto
+   (as células sem equipamento marcado numa entrada só); na peça grava-se apenas o que a pessoa marcou de verdade. */
+const usoPed=(u,bc,bm)=>{const cels=u.cels.length?u.cels:bc,sem=u.cels.length?u.falta:bm.length?[]:bc;
+  const maqs=[...u.maqs,...(u.cels.length||u.maqs.length?[]:bm),...(sem.length?[(sem.length>1?"Células ":"Célula ")+sem.join(", ")+" (equipamento não indicado)"]:[])];
+  return{cels:cels.length?cels:["Célula não informada"],maqs:maqs.length?maqs:["Não informado"]}};
 /* EDP = solicitação que está sendo editada */
 let EDP=null;
-function telaPedir(){const pe=EDP;EDP=null;let novo=false;const m=pe?pe.tipo==="existente"&&D.mat.find(x=>chavePeca(x)===pe.peca)||null:PRE;PRE=null;novo=pe?pe.tipo==="novo":!m;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
+function telaPedir(){const pe=EDP;EDP=null;let novo=false;const m=pe?pe.tipo==="existente"&&D.mat.find(x=>chavePeca(x)===pe.peca)||null:PRE;PRE=null;novo=pe?pe.tipo==="novo":!m;const bc=m?m.c:pe&&pe.tipo==="existente"?pe.cels:[],bm=m?m.m:pe&&pe.tipo==="existente"?pe.maqs:[],jaTem=bc.length+bm.length>0;const t=(id,l,v,x="")=>`<label>${l}<input id="${id}" value="${E(v)}" ${x}></label>`,h=m&&m.h.map(i=>D.hist[i]).sort((a,b)=>b.dt.localeCompare(a.dt)).find(h=>h.fo);
   $("pg").innerHTML=`${h1("pedidos",pe?"Editar solicitação":m?"Solicitar compra de item cadastrado":"Solicitar item novo")}<p class="mut">${pe&&!m?"":m?E((m.a||"Sem código AA")+" · "+m.d):"Se a peça já tem cadastro, ache no PartFinder e use “Solicitar compra” nela."}</p>
   <form id="fp" class="pn fg" novalidate>
   <label>Tipo de material<select id="pN" required>${op(["Elétrico","Mecânico"],m?ELET.test(m.g)?"Elétrico":m.g==="Outros"?"":"Mecânico":"","Escolha")}</select></label>
@@ -965,11 +972,11 @@ function telaPedir(){const pe=EDP;EDP=null;let novo=false;const m=pe?pe.tipo==="
   <datalist id="dlF">${[...new Set(D.mat.filter(x=>x.k.length).map(x=>x.f).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist><datalist id="dlO">${[...new Set(D.hist.map(x=>x.fo).filter(Boolean))].sort().map(x=>`<option value="${E(x)}">`).join("")}</datalist>
   <div id="pC" class="s2 fg"></div>
   ${m?t("pS","Quanto tem hoje no estoque (0 se zerou)",m.ct&&m.ct.vale?m.ct.q:"",'required type="number" min="0" max="99999" step="1"'):""}${t("pQ","Quantidade a comprar","",'required type="number" min="1" max="99999" step="1"')}<label>Unidade de medida<select id="pUn">${UNS.map((u,i)=>`<option value="${i}">${u[0][0].toUpperCase()+u[0].slice(1)}</option>`).join("")}</select></label>${t("pE","Estoque mínimo que deve ter",m&&m.k[0]&&m.k[0][5]!=null?m.k[0][5]:"",'required type="number" min="0" max="99999" step="1"')}
-  <div id="pU" class="s2 fg"></div>
+  ${jaTem?`<p class="s2 sm mut" id="pUi" style="margin:0">Este item já tem no cadastro: <span translate="no">${E([...bc,...bm.map(maqTx)].slice(0,12).join("; "))}${bc.length+bm.length>12?"…":""}</span>. Indicar célula e equipamento é opcional; preencha só para corrigir ou completar.</p>`:""}<div id="pU" class="s2 fg"></div>
   <div class="s2 fg"><b class="s2">Criticidade</b>${CRITQ.map(([k,q,o])=>`<label>${q}<select data-cr="${k}">${op(o,"","Escolha")}</select></label>`).join("")}<div id="pR" class="s2 sm mut">Responda as três perguntas e o portal calcula o nível.</div></div>
   <label class="s2">Por que precisa comprar<textarea id="pT" rows="4" maxlength="600" required></textarea><span class="mut sm" id="pTn">Mínimo de 20 caracteres.</span></label>
   <div class="s2"><button class="bt p" id="pB">${pe?"Salvar alteração":"Salvar solicitação"}</button> <span class="er" id="pX" role="alert"></span></div></form>`;
-  const ped0=pe&&pe.saldo,uso=seletor($("pU"),pe?pe.cels:m?m.c.filter(c=>CELS.has(c)):[],pe?pe.maqs:m?m.m.filter(s=>MQ.has(s)):[]),cr={};
+  const ped0=pe&&pe.saldo,uso=seletor($("pU"),(pe?pe.cels:m?m.c:[]).filter(c=>CELS.has(c)),(pe?pe.maqs:m?m.m:[]).filter(s=>MQ.has(s))),cr={};
   const car=()=>{$("pC").innerHTML=(CAR[$("pN").value]||[]).map(([l,k,ph])=>`<label>${l} <span class='mut'>(opcional)</span><input data-car="${l}" data-id="${k}" maxlength="120" placeholder="${ph}"></label>`).join("")};car();$("pN").onchange=car;
   $("pUn").onchange=()=>{const f=UNS[$("pUn").value][2];for(const i of ["pS","pQ","pE"])if($(i))$(i).step=f?"any":"1";$("pQ").min=f?"0.001":"1"};
   const oc=()=>{const n=$("pO").value.trim();$("pOc").innerHTML=n?"Contato: "+contH(n):""};$("pO").oninput=oc;oc();
@@ -990,9 +997,9 @@ function telaPedir(){const pe=EDP;EDP=null;let novo=false;const m=pe?pe.tipo==="
   $("fp").onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$("pX").textContent=t;if(i)i.focus()};er("");
     for(const i of $("fp").querySelectorAll("[required]"))if(!i.value.trim()||!i.checkValidity()){if(i.id!=="pT")return er(`Confira o campo “${i.closest("label").firstChild.textContent.trim()}”.`,i)}
     if($("pGx")&&$("pGx").value.trim().length<20)return er("Explique com pelo menos 20 caracteres por que o item não é o original.",$("pGx"));
-    const u=uso();if(u.erro)return er(u.erro,$("pU").querySelector("select"));const n=critica(cr)||(pe&&!Object.values(cr).some(Boolean)?pe.crit:"");if(!n)return er("Responda as três perguntas de criticidade.",document.querySelector("[data-cr]"));
+    const u=uso(),up=jaTem?usoPed(u,bc,bm):u;if(u.erro&&!jaTem)return er(u.erro,$("pU").querySelector("select"));const n=critica(cr)||(pe&&!Object.values(cr).some(Boolean)?pe.crit:"");if(!n)return er("Responda as três perguntas de criticidade.",document.querySelector("[data-cr]"));
     const mt=$("pT").value.trim();if(mt.length<20)return er("Explique com pelo menos 20 caracteres por que precisa comprar.",$("pT"));
-    const v=i=>$(i).value.trim(),p={tipo:pe?pe.tipo:m?"existente":"novo",nat:v("pN"),item:v("pI"),aa:pe?pe.aa:m?m.a:"",peca:novo?JSON.stringify($("pG").value==="s"?{o:"s"}:{o:"n",m:$("pGm").value,x:$("pGx").value.trim()}):pe?pe.peca:m?chavePeca(m):"",mod:v("pM"),fab:v("pF"),forn:$("pOn").checked?"Não sei":v("pO"),carac:[...$("pC").querySelectorAll("input")].filter(i=>i.value.trim()).map(i=>i.dataset.car+": "+i.value.trim()).join("; "),saldo:m?+v("pS"):pe?pe.saldo:0,qtd:comUn(+v("pQ"),UNS[v("pUn")]),min:+v("pE"),cels:u.cels,maqs:u.maqs,crit:n,motivo:mt,...(pe?{}:{status:"Novo",por:EU,nome:NOME,em:new Date().toISOString()})};
+    const v=i=>$(i).value.trim(),p={tipo:pe?pe.tipo:m?"existente":"novo",nat:v("pN"),item:v("pI"),aa:pe?pe.aa:m?m.a:"",peca:novo?JSON.stringify($("pG").value==="s"?{o:"s"}:{o:"n",m:$("pGm").value,x:$("pGx").value.trim()}):pe?pe.peca:m?chavePeca(m):"",mod:v("pM"),fab:v("pF"),forn:$("pOn").checked?"Não sei":v("pO"),carac:[...$("pC").querySelectorAll("input")].filter(i=>i.value.trim()).map(i=>i.dataset.car+": "+i.value.trim()).join("; "),saldo:m?+v("pS"):pe?pe.saldo:0,qtd:comUn(+v("pQ"),UNS[v("pUn")]),min:+v("pE"),cels:up.cels,maqs:up.maqs,crit:n,motivo:mt,...(pe?{}:{status:"Novo",por:EU,nome:NOME,em:new Date().toISOString()})};
     $("pB").disabled=true;if(pe){try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"pedidos",pe.id),p)}Object.assign(pe,p);let av="";if(m&&p.saldo!==ped0)try{await gravaPeca(m,{qtd:p.saldo,qPor:EU,qEm:hoje()},"solicitação")}catch(x){av="A solicitação foi salva, mas o saldo da peça não foi atualizado."}return telaEnviar(pe,av)}catch(x){er(falha(x));$("pB").disabled=false;return}}
     try{let id="x"+Date.now();if(!semBanco()){const F=await conecta();id=(await F.addDoc(F.collection(F.fdb,"pedidos"),p)).id}p.id=id;PEDS.push(p);
       let av="";if(m)try{await gravaPeca(m,{qtd:p.saldo,qPor:EU,qEm:hoje(),cels:[...new Set([...(PECAS.get(chavePeca(m))?.cels||[]),...u.cels])],maqs:[...new Set([...(PECAS.get(chavePeca(m))?.maqs||[]),...u.maqs])]},"solicitação")}catch(x){av="A solicitação foi salva, mas o saldo da peça não foi atualizado."}
@@ -1002,7 +1009,7 @@ function telaPedir(){const pe=EDP;EDP=null;let novo=false;const m=pe?pe.tipo==="
 const lista=s=>s.split(/[;,\s]+/).filter(Boolean),ruim=L=>L.some(x=>!/^[^@\s?&]+@[^@\s?&]+\.[a-z]+$/i.test(x));
 const W1252={"€":128,"‚":130,"„":132,"…":133,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151,"™":153};
 const encW=s=>[...String(s).normalize("NFC")].map(c=>{if(/[A-Za-z0-9_.~-]/.test(c))return c;const n=W1252[c]||c.codePointAt(0);return n<256?"%"+n.toString(16).toUpperCase().padStart(2,"0"):""}).join("");
-const maqTx=s=>{const q=MQ.get(s);return q?`${q.c} · ${q.s} · ${q.n}`:s};
+const maqTx=s=>{const q=MQ.get(s);return q?[q.c,q.s,q.n].filter(Boolean).join(" · "):s};
 const assunto=p=>`Solicitação de compra - ${p.item} - ${p.cels.join(", ")} - criticidade ${p.crit.toLowerCase()}`.slice(0,150);
 const corpo=p=>["Olá,","",p.tipo==="novo"?"Solicitação de compra de item novo (sem cadastro):":"Solicitação de compra de item cadastrado:","","Item: "+p.item,!!p.aa&&"Código AA: "+p.aa,...(o=>!o?[]:o.o==="s"?["Original da máquina: sim, consta no manual"]:["Original da máquina: NÃO - "+norTx(o),"Por que não é o original: "+o.x])(orig(p)),"Modelo: "+p.mod,"Fabricante: "+p.fab,"Fornecedor: "+(p.forn==="Não sei"?"não informado (o solicitante não sabe)":p.forn),p.forn!=="Não sei"&&"Contato do fornecedor: "+contT(p.forn),"Tipo: "+p.nat,!!p.carac&&"Características: "+p.carac,p.tipo==="existente"&&"Saldo atual: "+(p.saldo?qSal(p):"zerado"),"Quantidade a comprar: "+p.qtd,"Estoque mínimo: "+qMin(p),"Criticidade: "+CRITT[p.crit],"Equipamentos: "+p.maqs.map(maqTx).join("; "),"","Motivo: "+p.motivo,"","Solicitante: "+[p.nome,p.por].filter(Boolean).join(" - ")].filter(x=>typeof x==="string").join("\r\n");
 function telaEnviar(p,av=""){const cp=corpo(p).replace(/(\r\n){3,}/g,"\r\n\r\n");$("pg").innerHTML=`<h1>Solicitação salva</h1><p class="mut">Agora avise o suprimentos por e-mail. O texto abre pronto; você confere e envia.</p>${av?`<p class="er">${E(av)}</p>`:""}
