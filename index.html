@@ -132,6 +132,13 @@ Almoxarifado logístico (5300)¦Logistics warehouse (5300)
 Depósito 5902¦Storage location 5902
 Compra¦Purchase
 Compra de baixo valor¦Low-value purchase
+Compra (SAP)¦Purchase (SAP)
+Sem pedido¦No PO yet
+Pedido feito¦PO issued
+Recebido¦Received
+Recebido em parte¦Partly received
+a lista de compras do SAP veio incompleta¦the SAP purchases list came incomplete
+Compras do SAP atualizadas em {}.¦SAP purchases updated on {}.
 Reparo¦Repair
 Caixa¦Box
 Vê e altera tudo, exclui e gere os usuários.¦Views and changes everything, deletes and manages users.
@@ -790,7 +797,7 @@ const ICO={"":["#fff","M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"],
  vazamentos:["#35bdf5","M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"]};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k][1]}"/></svg>`,tile=k=>`<span class="tl" style="color:${ICO[k][0]}">${ic(k)}</span>`,h1=(k,t)=>`<h1 class="ti">${tile(k)}${t}</h1>`;
 document.querySelectorAll("#nav a").forEach(a=>{const h=a.getAttribute("href");a.insertAdjacentHTML("afterbegin",ic(h.startsWith("#")?h.slice(2):"planboard"))});
-const TIPO={C:"Compra",B:"Compra de baixo valor",R:"Reparo"};
+const TIPO={C:"Compra",B:"Compra de baixo valor",S:"Compra (SAP)",R:"Reparo"};
 
 /* ---------- nomes populares: cada linha é um grupo; o primeiro nome vira o tipo no filtro ---------- */
 const GRUPOS=`Chave de segurança / lingueta|lingueta,atuador de porta,chave de seguranca,chave mecanica,trava de seguranca,safety switch,interlock,door switch
@@ -1242,7 +1249,7 @@ const TELA={
   <a class="pn" href="https://manutsrc2.github.io/planboard-src2/">${tile("planboard")}<div><h2>PlanBoard</h2><p>Programação da manutenção.</p></div></a>
   <a class="pn" href="https://manutsrc2.github.io/mapa-vazamentos/">${tile("vazamentos")}<div><h2>Mapa de vazamentos</h2><p>Pontos de vazamento da planta.</p></div></a>
   ${ADM?`<a class="pn" href="#/usuarios">${tile("usuarios")}<div><h2>Gestão de usuários</h2><p>Quem tem código Z liberado e o nível de cada pessoa. Só administradores veem.</p></div></a>`:""}</div>
-  ${ehPro()?"":`<p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.${D.datas.reparos?` Reparos atualizados em ${br(D.datas.reparos)}.`:""}</p>`}
+  ${ehPro()?"":`<p class="mut sm" style="margin-top:24px">Dados: Kanban de ${br(D.datas.kanban)}, estoque do SAP de ${br(D.datas.sap)}, listas técnicas de ${br(D.datas.ih01)} e compras de ${br(D.datas.compras)}.${D.datas.reparos?` Reparos atualizados em ${br(D.datas.reparos)}.`:""}</p>${D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}`}
   ${DONO?`<p class="sm" style="margin-top:12px"><button class="lnk" id="up">Atualizar dados</button><input type="file" id="arq" accept=".gz" hidden></p>`:""}`;
   /* cartões em ordem alfabética */
   const cs=document.querySelector(".cards"),tt=a=>a.querySelector("h2").textContent;cs.append(...[...cs.children].sort((a,b)=>tt(a).localeCompare(tt(b),"pt")));
@@ -1473,16 +1480,21 @@ const fechar=async o=>new Uint8Array(await new Response(new Blob([JSON.stringify
 async function baixar(F){const g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"materiais",i));return d.exists()?d.data():null};const m=await g("meta");if(!m)return null;
   const ps=await Promise.all(Array.from({length:m.partes},(_,i)=>g("p"+m.slot+"-"+i)));if(ps.some(p=>!p||p.v!==m.v))throw new Error("os dados estão sendo atualizados agora. Recarregue em um minuto");
   const bs=ps.map(p=>p.b.toUint8Array()),u=new Uint8Array(bs.reduce((s,b)=>s+b.length,0));let o=0;for(const b of bs){u.set(b,o);o+=b.length}const[d,val]=await Promise.all([abrir(u),veValor()?baixarVal(F,m):null]);d.val=val;return d}
-/* reparos.json.gz (atualizar_reparos.py, todo dia): troca só os reparos dos dados que estão no ar. Lê de novo do banco, para não apagar o que outra pessoa atualizou */
-async function juntaReparos(r){const F=await conecta(),d=semBanco()?await abrir(await(await fetch("dados.json.gz")).arrayBuffer()):await baixar(F);if(!d||!d.val||d.val.v.length!==d.hist.length)throw new Error("não consegui ler os dados que estão no ar");
-  const velhos=d.hist.filter(h=>h[0]==="R").length;if(r.val.v.length!==r.hist.length||r.hist.some(h=>h[0]!=="R")||r.hist.length<velhos*.9)throw new Error("a lista de reparos veio incompleta");
-  const novo=new Map,hist=[],v=[],x={};d.hist.forEach((h,i)=>{if(h[0]==="R")return;novo.set(i,hist.length);if(d.val.x[i])x[hist.length]=d.val.x[i];v.push(d.val.v[i]);hist.push(h)});
+/* reparos.json.gz (atualizar_reparos.py) e compras.json.gz (atualizar_compras.py), todo dia: troca só os reparos (R) ou só as compras do SAP (S) dos dados
+   que estão no ar. Lê de novo do banco, para não apagar o que outra pessoa atualizou */
+async function juntaParte(r){const T=r.compras?"S":"R",F=await conecta(),d=semBanco()?await abrir(await(await fetch("dados.json.gz")).arrayBuffer()):await baixar(F);if(!d||!d.val||d.val.v.length!==d.hist.length)throw new Error("não consegui ler os dados que estão no ar");
+  const velhos=d.hist.filter(h=>h[0]===T).length,ruim=r.val.v.length!==r.hist.length||r.hist.some(h=>h[0]!==T);
+  const novo=new Map,hist=[],v=[],x={};d.hist.forEach((h,i)=>{if(h[0]===T)return;novo.set(i,hist.length);if(d.val.x[i])x[hist.length]=d.val.x[i];v.push(d.val.v[i]);hist.push(h)});
+  /* compra do SAP que já está nas compras ou nos reparos do SharePoint (mesma RC ou mesmo pedido) fica de fora: lá um registro costuma resumir a compra toda */
+  const nums=s=>String(s||"").match(/\d{7,10}/g)||[],ja=new Set(T==="S"?hist.flatMap(h=>[...nums(h[5]),...nums(h[6])]):[]),mq=new Map(d.maq.map(m=>[m.s,m]));
+  const entra=r.hist.map((h,i)=>i).filter(i=>{const h=r.hist[i];return T!=="S"||![...nums(h[5]),...nums(h[6])].some(n=>ja.has(n))});
+  if(ruim||!entra.length||entra.length<velhos*.9)throw new Error(T==="S"?"a lista de compras do SAP veio incompleta":"a lista de reparos veio incompleta");
   const por=new Map;for(const m of d.mat){m.h=m.h.filter(i=>novo.has(i)).map(i=>novo.get(i));if(m.a)por.set(m.a,m)}
-  r.hist.forEach((h,i)=>{const n=hist.length;if(r.val.x[i])x[n]=r.val.x[i];v.push(r.val.v[i]);hist.push(h);for(const a of h[3])por.get(a)?.h.push(n)});
+  for(const i of entra){const h=r.hist[i],n=hist.length,q=T==="S"&&mq.get(h[8]);if(q){h[9]=h[9]||q.c;h[10]=q.n}if(r.val.x[i])x[n]=r.val.x[i];v.push(r.val.v[i]);hist.push(h);for(const a of h[3])por.get(a)?.h.push(n)}
   for(const[k,L]of Object.entries(r.forn)){const a=(d.forn||={})[k]||[];d.forn[k]=[...L,...a.filter(c=>!L.some(y=>y[0]===c[0]))].slice(0,3)}
-  d.hist=hist;d.val={...d.val,v,x};d.datas.reparos=r.data;return d}
+  d.hist=hist;d.val={...d.val,v,x};d.datas[T==="S"?"comprasSap":"reparos"]=r.data;return d}
 /* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
-async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{let d=await abrir(await f.arrayBuffer());if(d.reparos)d=await juntaReparos(d);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
+async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{let d=await abrir(await f.arrayBuffer());if(d.reparos||d.compras)d=await juntaParte(d);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
     const val=d.val;delete d.val;if(!val||val.v.length!==d.hist.length||d.hist.some(h=>h[12]))throw new Error("este arquivo é antigo e traz os valores misturados. Gere de novo com o gerar_dados.py atual");
     const u=await fechar(d),vb=await fechar(val);
     const F=await conecta(),r=F.doc(F.fdb,"materiais","meta"),a=await F.getDoc(r),slot=a.exists()&&a.data().slot===0?1:0,v=Date.now(),T=700000,n=Math.ceil(u.length/T);
