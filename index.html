@@ -138,6 +138,12 @@ Vê e altera tudo, exclui e gere os usuários.¦Views and changes everything, de
 Vê os valores. No PlanBoard cria e edita, com ordem SAP obrigatória na atividade nova, mas não exclui.¦Sees prices. In PlanBoard, creates and edits (SAP order required for new activities) but cannot delete.
 Não vê valores. No PlanBoard só consulta, adiciona anotações, manda sugestões e lança a própria ausência.¦Does not see prices. In PlanBoard, view only, plus adding notes, sending suggestions and entering their own absences.
 Não entra no PartFinder nem nas compras. No PlanBoard vê Sugestões, Backlog e Andamento.¦No access to PartFinder or purchasing. In PlanBoard, sees Suggestions, Backlog and Progress.
+Cópia de segurança¦Backup
+Baixa um arquivo com todos os dados do Portal, do PlanBoard e do Mapa de Vazamentos. Ele tem nomes e valores de compra: guarde em pasta restrita. As senhas não entram.¦Downloads a file with all data from the Portal, PlanBoard and Leak Map. It contains names and purchase prices: keep it in a restricted folder. Passwords are not included.
+Baixar cópia de segurança¦Download backup
+Lendo os dados…¦Reading the data…
+Cópia gerada: 1 registros. Confira na pasta de downloads.¦Backup created: 1 records. Check your downloads folder.
+A cópia não foi gerada: {}¦The backup was not created: {}
 Administrador¦Administrator
 Gestão¦Management
 Operação¦Operations
@@ -305,6 +311,8 @@ Responda as três perguntas de criticidade.¦Answer the three criticality questi
 Este item já tem no cadastro:¦This item already has on record:
 . Indicar célula e equipamento é opcional; preencha só para corrigir ou completar.¦. Selecting cell and equipment is optional; fill in only to correct or complete.
 Dados: Kanban de {}, estoque do SAP de {}, listas técnicas de {} e compras de {}. Reparos atualizados em {}.¦Data: Kanban as of {}, SAP stock as of {}, bills of material as of {} and purchases as of {}. Repairs updated on {}.
+não consegui ler os dados que estão no ar¦could not read the live data
+a lista de reparos veio incompleta¦the repairs list came incomplete
 Explique com pelo menos 20 caracteres por que precisa comprar.¦Explain in at least 20 characters why it needs to be purchased.
 A solicitação foi salva, mas o saldo da peça não foi atualizado.¦The request was saved, but the part's stock balance was not updated.
 nome@zf.com; outro@zf.com¦name@zf.com; other@zf.com
@@ -1177,6 +1185,14 @@ async function nivelUs(z,nv){if(semBanco())return;const F=await conecta(),b=F.wr
 async function tiraUs(z){if(semBanco())return;const F=await conecta(),b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z]:F.deleteField()});b.delete(acRef(F,z));await b.commit()}
 /* inclui a pessoa e o nome que aparece em "Criado por" nos dois sites. Lê de novo antes, para não passar por cima de outro administrador */
 async function poeUs(z,p){if(semBanco())return;const F=await conecta(),d=await F.getDoc(usRef(F));if(d.data()?.pessoas?.[z]){US=d.data();throw{ja:1}}const b=F.writeBatch(F.fdb);b.update(usRef(F),{["pessoas."+z]:p});b.set(F.doc(F.fdb,"config","nome-"+z),{nome:p.n});b.set(acRef(F,z),{nv:p.nv,ct:p.ct||""});await b.commit()}
+/* cópia de segurança: todas as coleções das regras do Firestore. Coleção nova nas regras precisa entrar aqui.
+   Lê do servidor, não do cache, e só gera o arquivo se todas vierem. Os Bytes viram texto pelo toJSON do Firebase e voltam com Bytes.fromJSON */
+const BKC=["acesso","config","materiais","valores","nomes","pedidos","pecas","saldos","mo","ativ","anot","aus","backlog","vazPontos","vazDados"];
+async function lerBk(F){const S=await Promise.all(BKC.map(c=>F.getDocsFromServer(F.collection(F.fdb,c))));return{projeto:FIREBASE.projectId,em:new Date().toISOString(),dados:Object.fromEntries(BKC.map((c,i)=>[c,Object.fromEntries(S[i].docs.map(d=>[d.id,d.data()]))]))}}
+async function baixaBk(){const m=t=>{if($("bkM"))$("bkM").textContent=t},b=$("bkB");b.disabled=true;m("Lendo os dados…");
+  try{const k=await lerBk(await conecta()),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(k)],{type:"application/json"}));a.download=`backup-manutencao-src2-${hoje()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+    m(`Cópia gerada: ${nBr(Object.values(k.dados).reduce((s,c)=>s+Object.keys(c).length,0))} registros. Confira na pasta de downloads.`)}
+  catch(x){m("A cópia não foi gerada: "+x.message)}finally{b.disabled=false}}
 async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuários");
   if(!US){$("pg").innerHTML=topo+'<p class="mut">Carregando…</p>';try{if(semBanco())US={niveis:[],pessoas:{}};else{const F=await conecta(),d=await F.getDoc(usRef(F));US={niveis:[],pessoas:{},...(d.exists()?d.data():{})}}}catch(x){$("pg").innerHTML=topo+`<p class="er">Não foi possível carregar: ${E(x.message)}</p>`;return}if(location.hash!=="#/usuarios"||!ADM)return}
   const P=Object.entries(US.pessoas).map(([z,p])=>({z,...p})).sort((a,b)=>a.n.localeCompare(b.n,"pt-BR")),nv=()=>US.niveis.map(x=>[x.id,x.n]),tot=id=>P.filter(p=>US.pessoas[p.z].nv===id).length;
@@ -1184,7 +1200,9 @@ async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuári
   <form id="uA" class="pn fg"><b class="s2">Adicionar pessoa</b><label>Nome<input id="aN" maxlength="80" required placeholder="Nome e sobrenome"></label><label>Código Z<input id="aZ" maxlength="10" required placeholder="Z0000000" autocapitalize="characters" spellcheck="false"></label><label>Centro de trabalho <span class="mut">(opcional)</span><input id="aC" maxlength="20" placeholder="TEC-004Z"></label><label>Nível<select id="aV"></select></label><div class="s2"><button class="bt p" id="aB">Adicionar pessoa</button> <span id="aX" class="sm" role="status"></span></div></form>
   <div class="fil" style="margin-top:20px"><input id="uQ" type="search" value="${E(UQ)}" placeholder="Nome, código Z ou centro de trabalho" aria-label="Buscar pessoa" style="flex:1 1 240px;min-width:0;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)"><select id="uN" aria-label="Filtrar por nível"></select></div>
   <p class="mut sm" id="uT" role="status"></p><p class="er" id="uX" role="alert"></p><div class="pn" id="uL" style="padding:6px 0"></div>
-  <h2 style="margin:28px 0 4px">Níveis de acesso</h2><p class="mut sm">Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível. Um nível novo não abre nada até as permissões dele serem definidas.</p><div class="pn" id="uV" style="padding:6px 0;margin-top:10px"></div>`;
+  <h2 style="margin:28px 0 4px">Níveis de acesso</h2><p class="mut sm">Crie, renomeie ou remova. Para remover, ninguém pode estar com o nível. Um nível novo não abre nada até as permissões dele serem definidas.</p><div class="pn" id="uV" style="padding:6px 0;margin-top:10px"></div>
+  <h2 style="margin:28px 0 4px">Cópia de segurança</h2><p class="mut sm">Baixa um arquivo com todos os dados do Portal, do PlanBoard e do Mapa de Vazamentos. Ele tem nomes e valores de compra: guarde em pasta restrita. As senhas não entram.</p><p style="margin-top:10px"><button type="button" class="bt" id="bkB">Baixar cópia de segurança</button> <span id="bkM" class="sm" role="status"></span></p>`;
+  $("bkB").onclick=baixaBk;
   const er=x=>$("uX").textContent=x?falha(x):"";
   const lista=()=>{if(UN&&UN!=="-"&&!US.niveis.some(x=>x.id===UN))UN="";$("uN").innerHTML=op([...nv().map(([i,n])=>[i,`${n} (${tot(i)})`]),["-",`A definir (${P.length-US.niveis.reduce((s,x)=>s+tot(x.id),0)})`]],UN,"Todos os níveis");
     const tem=z=>US.niveis.some(x=>x.id===US.pessoas[z].nv),q=plano(UQ).split(" ").filter(Boolean),L=P.filter(p=>{const t=plano(p.n+" "+p.z+" "+(p.ct||""));return q.every(w=>t.includes(w))&&(!UN||(UN==="-"?!tem(p.z):US.pessoas[p.z].nv===UN))});
@@ -1455,8 +1473,16 @@ const fechar=async o=>new Uint8Array(await new Response(new Blob([JSON.stringify
 async function baixar(F){const g=async i=>{const d=await F.getDoc(F.doc(F.fdb,"materiais",i));return d.exists()?d.data():null};const m=await g("meta");if(!m)return null;
   const ps=await Promise.all(Array.from({length:m.partes},(_,i)=>g("p"+m.slot+"-"+i)));if(ps.some(p=>!p||p.v!==m.v))throw new Error("os dados estão sendo atualizados agora. Recarregue em um minuto");
   const bs=ps.map(p=>p.b.toUint8Array()),u=new Uint8Array(bs.reduce((s,b)=>s+b.length,0));let o=0;for(const b of bs){u.set(b,o);o+=b.length}const[d,val]=await Promise.all([abrir(u),veValor()?baixarVal(F,m):null]);d.val=val;return d}
+/* reparos.json.gz (atualizar_reparos.py, todo dia): troca só os reparos dos dados que estão no ar. Lê de novo do banco, para não apagar o que outra pessoa atualizou */
+async function juntaReparos(r){const F=await conecta(),d=semBanco()?await abrir(await(await fetch("dados.json.gz")).arrayBuffer()):await baixar(F);if(!d||!d.val||d.val.v.length!==d.hist.length)throw new Error("não consegui ler os dados que estão no ar");
+  const velhos=d.hist.filter(h=>h[0]==="R").length;if(r.val.v.length!==r.hist.length||r.hist.some(h=>h[0]!=="R")||r.hist.length<velhos*.9)throw new Error("a lista de reparos veio incompleta");
+  const novo=new Map,hist=[],v=[],x={};d.hist.forEach((h,i)=>{if(h[0]==="R")return;novo.set(i,hist.length);if(d.val.x[i])x[hist.length]=d.val.x[i];v.push(d.val.v[i]);hist.push(h)});
+  const por=new Map;for(const m of d.mat){m.h=m.h.filter(i=>novo.has(i)).map(i=>novo.get(i));if(m.a)por.set(m.a,m)}
+  r.hist.forEach((h,i)=>{const n=hist.length;if(r.val.x[i])x[n]=r.val.x[i];v.push(r.val.v[i]);hist.push(h);for(const a of h[3])por.get(a)?.h.push(n)});
+  for(const[k,L]of Object.entries(r.forn)){const a=(d.forn||={})[k]||[];d.forn[k]=[...L,...a.filter(c=>!L.some(y=>y[0]===c[0]))].slice(0,3)}
+  d.hist=hist;d.val={...d.val,v,x};d.datas.reparos=r.data;return d}
 /* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
-async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{const d=await abrir(await f.arrayBuffer());if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
+async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{let d=await abrir(await f.arrayBuffer());if(d.reparos)d=await juntaReparos(d);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
     const val=d.val;delete d.val;if(!val||val.v.length!==d.hist.length||d.hist.some(h=>h[12]))throw new Error("este arquivo é antigo e traz os valores misturados. Gere de novo com o gerar_dados.py atual");
     const u=await fechar(d),vb=await fechar(val);
     const F=await conecta(),r=F.doc(F.fdb,"materiais","meta"),a=await F.getDoc(r),slot=a.exists()&&a.data().slot===0?1:0,v=Date.now(),T=700000,n=Math.ceil(u.length/T);
