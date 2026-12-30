@@ -1395,7 +1395,7 @@ async function telaMaquinas(){const topo=h1("maquinas","Localizador de máquinas
   if(id)return fichaMaq(topo,LC.maq.find(m=>m.i===id));
   $("pg").innerHTML=`${topo}<p class="mut sm">Busca por nº SAP, LF, posição, nome, fabricante, série ou TAG de componente.</p><div class="busca"><input id="q" type="search" placeholder="Ex.: 159623, LF001502, G015, Romi" aria-label="Localizador de máquinas" autocomplete="off" value="${E(MQQ)}"></div><div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>${upMaq()}`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{if(!$("rs"))return;MQQ=e.target.value;MQN=40;resMaq()},140)};ligaUp();resMaq();if(matchMedia("(hover:hover)").matches)$("q").focus()}
-const upMaq=()=>DONO?'<p class="sm" style="margin-top:24px"><button class="lnk" id="mqU">Atualizar dados das máquinas</button><input type="file" id="mqF" accept=".gz" hidden> <span class="er" id="mqE" role="alert"></span></p>':"";
+const upMaq=()=>ADM?'<p class="sm" style="margin-top:24px"><button class="lnk" id="mqU">Atualizar dados das máquinas</button><input type="file" id="mqF" accept=".gz" hidden> <span class="er" id="mqE" role="alert"></span></p>':"";
 function ligaUp(){if($("mqU")){$("mqU").onclick=()=>$("mqF").click();$("mqF").onchange=e=>enviarMaq(e.target.files[0])}}
 /* pasta: [nome, caminho no SharePoint, caminho no Z:, [[categoria, nome, arquivos]]]. O navegador não abre o Z:, então copia o caminho */
 const abreP=(p,s,txt,cls)=>p[1]?`<a class="${cls}" target="_blank" rel="noopener" href="${E(spU(p[1]+(s?"/"+s:"")))}">${E(txt)}</a>`:"";
