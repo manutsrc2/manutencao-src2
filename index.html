@@ -36,7 +36,11 @@ p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
 .busca{display:flex;gap:8px;margin:16px 0 10px}
 .busca input{flex:1;min-width:0;padding:13px 16px;border:2px solid var(--zf);border-radius:10px;background:var(--pn);font-size:18px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.fil select{flex:1 1 180px;min-width:0;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)}
+.cb{position:relative;flex:1 1 180px;min-width:0}
+.cb input{width:100%;padding:8px 28px 8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);text-overflow:ellipsis}.cb input::placeholder{color:var(--ink);opacity:1}.cb input:focus::placeholder{color:var(--mut)}
+.cb::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.cb ul{position:absolute;z-index:5;top:calc(100% + 4px);left:0;right:0;max-height:min(320px,45vh);overflow:auto;margin:0;padding:4px;list-style:none;background:var(--pn);border:1px solid var(--ln);border-radius:10px;box-shadow:0 8px 28px #0f1b2d40;font-size:15px}
+.cb li{padding:8px 10px;border-radius:6px;cursor:pointer;overflow-wrap:anywhere}.cb li.on,.cb li[data-v]:hover{background:var(--soft)}.cb li[aria-selected=true]{font-weight:700}
 .fil label{display:flex;gap:6px;align-items:center;padding:6px 4px}
 .bt{border:1px solid var(--ln);background:var(--pn);border-radius:8px;padding:8px 14px;cursor:pointer}
 .bt.p{background:var(--zf);border-color:var(--zf);color:light-dark(#fff,#08182c);font-weight:600}
@@ -85,7 +89,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 #marca{position:fixed;right:12px;bottom:8px;z-index:5;pointer-events:none;user-select:none;font-size:12px;font-weight:600;color:light-dark(#0b1e3a,#fff);opacity:.42;text-shadow:0 0 3px light-dark(#fff,#000)}@media(max-width:900px){#marca{position:static;text-align:center;padding:10px 12px 18px;opacity:.6}}#marca:empty{display:none}
 #st{margin:20px 0}#st:empty{display:none}
 
-@media(max-width:560px){header{padding:0 12px 8px}header b{padding:12px 0 8px}.dir{flex:0 0 100%;justify-content:space-between;margin-bottom:8px}nav{grid-template-columns:1fr 1fr;gap:2px}nav a{font-size:14px;gap:7px;padding:8px 6px}.fil select{flex:1 1 45%;max-width:none}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
+@media(max-width:560px){header{padding:0 12px 8px}header b{padding:12px 0 8px}.dir{flex:0 0 100%;justify-content:space-between;margin-bottom:8px}nav{grid-template-columns:1fr 1fr;gap:2px}nav a{font-size:14px;gap:7px;padding:8px 6px}.cb{flex:1 1 45%}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
 body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
 </style>
 <style>.idi{display:inline-flex;gap:6px;align-items:center}
@@ -413,6 +417,8 @@ Ex.: drive J010, bomba Smartflow, 4502872205¦E.g. drive J010, bomba Smartflow, 
 Todos os anos¦All years
 Todos os fornecedores¦All suppliers
 Fornecedor não identificado¦Supplier not identified
+Sem fornecedor informado¦No supplier given
+Nenhuma opção com esse texto¦No option with this text
 Tipo de registro¦Record type
 Ano¦Year
 Ex.: Baralhas 2018, LF000478, laminadora¦E.g. Baralhas 2018, LF000478, laminadora
@@ -875,8 +881,10 @@ function fornecedores(d){const nm=new Map,cab={},ini=o=>o.F.trim().split(" ")[0]
   const acha=t=>{const w=t.trim().split(" ");for(let i=0;i<w.length;i++)for(let n=3;n;n--){const k=w.slice(i,i+n).join("");if(k.length>2&&/[a-z]/.test(k)&&!FGEN.has(k)&&nm.has(k))return k}return ""};
   for(const o of d.orc){o.fk=acha(o.F)||acha(plano(o.p.split(/or[çc]amentos/i).slice(1).join(" ")));if(!o.fk){const w=ini(o);if(w.length>3&&!/\d/.test(w)&&!FGEN.has(w)&&!FNAO.test(w))cab[w]=(cab[w]||0)+1}}
   /* sem compra registrada: nome que abre 4 ou mais arquivos */
-  for(const o of d.orc)if(!o.fk){const w=ini(o);if(cab[w]>3){o.fk=w;if(!nm.has(w))nm.set(w,w[0].toUpperCase()+w.slice(1))}else o.fk="?"}}
-function fornOp(k,s){return op([...new Set(D[k].map(o=>o.fk).filter(f=>f&&f!=="?"))].map(f=>[f,D.fn.get(f)]).sort((a,b)=>a[1].localeCompare(b[1],"pt")).concat(k==="orc"?[["?","Fornecedor não identificado"]]:[]),s.fo,"Todos os fornecedores")}
+  for(const o of d.orc)if(!o.fk){const w=ini(o);if(cab[w]>3){o.fk=w;if(!nm.has(w))nm.set(w,w[0].toUpperCase()+w.slice(1))}else o.fk="?"}
+  /* material: fornecedor do cadastro ("A|B" = dois) e quem já vendeu */
+  for(const m of d.mat){m.fk=new Set(m.h.map(i=>d.hist[i].fk).filter(Boolean));for(const n of(m.n||"").split("|").map(x=>x.trim()))if(plano(n)){const k=chaveF(n);m.fk.add(k);if(!nm.has(k))nm.set(k,n)}if(!m.fk.size)m.fk.add("?")}}
+function fornOp(k,s){return op([...new Set(D[k].flatMap(o=>k==="mat"?[...o.fk]:o.fk).filter(f=>f&&f!=="?"))].map(f=>[f,D.fn.get(f)]).sort((a,b)=>a[1].localeCompare(b[1],"pt")).concat(k==="hist"?[]:[["?",k==="orc"?"Fornecedor não identificado":"Sem fornecedor informado"]]),s.fo,"Todos os fornecedores")}
 function preparar(d){const val=veValor()&&d.val;delete d.val;if(val)val.v.forEach((x,i)=>{const h=d.hist[i];h[12]=x;for(const c in val.x[i]||{})h[c]=val.x[i][c]});else d.hist.forEach(h=>h[12]="");
   D=d;MQ=new Map(d.maq.map(m=>[m.s,m]));LF=new Map(d.maq.filter(m=>m.l).map(m=>[+m.l.slice(2),m]));CELS=new Set(d.maq.map(m=>m.c).filter(Boolean));
   const v=new Set,mk=(o,forte,resto)=>{o.F=" "+plano(forte)+" ";const r=plano(resto);o.T=o.F+r+" ";o.C=junto(forte)+"|"+junto(resto);o.T.split(" ").forEach(w=>{if(w.length>3&&!/\d/.test(w))v.add(w)})};
@@ -948,7 +956,7 @@ function telaSaldos(){const foco=document.activeElement?.dataset?.sk,L=SALD.filt
     <div><div class="mv">${s.ant===null?"":`${nBr(s.ant)} → `}<span class="${s.qtd>0?"":"z"}">${nBr(s.qtd)}</span> ${df?`<small>(${df>0?"+":"−"}${nBr(Math.abs(df))})</small>`:""}${s.de?`<br><small>antes: ${E(s.de)}</small>`:"<br><small>sem saldo anterior</small>"}</div><label><input type="checkbox" data-sk="${E(s.id)}"${s.ok?" checked":""}> Tratado</label>${s.ok?`<div class="mut sm" style="text-align:right">${E(s.okNome||s.okPor)}, ${quando(s.okEm)}</div>`:""}</div></div>`}).join("")||`<div class="pn" style="padding:20px">${SPEN&&SALD.length?"Tudo tratado. Desmarque o filtro para ver as alterações antigas.":"Nenhuma alteração de saldo ainda."}</div>`}${SALD.length>=SLIM?`<p class="mut sm" style="margin-top:12px">Mostrando as ${SLIM} alterações mais recentes.</p>`:""}`;
   $("sP").onchange=e=>{SPEN=e.target.checked;telaSaldos();$("sP").focus()};
   document.querySelectorAll("[data-sk]").forEach(b=>b.onchange=async()=>{const s=SALD.find(x=>x.id===b.dataset.sk),x={ok:b.checked,okPor:EU,okNome:NOME||"",okEm:new Date().toISOString()};b.disabled=true;try{if(!semBanco()){const F=await conecta();await F.updateDoc(F.doc(F.fdb,"saldos",s.id),x)}const o=SALD.find(y=>y.id===s.id);if(o)Object.assign(o,x);navS();if(location.hash==="#/saldos")telaSaldos()}catch(y){if(!$("sE"))return;telaSaldos();$("sE").textContent=falha(y)}});
-  document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const s=SALD.find(x=>x.id===b.dataset.sv);PLON=false;Object.assign(S.materiais,{cl:"",q:s.aa||s.item,c:"",e:"",t:"",d:"",s:false,n:40});location.hash="#/materiais";scrollTo(0,0)});
+  document.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const s=SALD.find(x=>x.id===b.dataset.sv);PLON=false;Object.assign(S.materiais,{cl:"",q:s.aa||s.item,c:"",e:"",t:"",fo:"",d:"",s:false,n:40});location.hash="#/materiais";scrollTo(0,0)});
   if(foco)document.querySelector(`[data-sk="${CSS.escape(foco)}"]`)?.focus()}
 const falha=x=>/permission/.test(x.code||"")?"Seu código Z não pode gravar isso. Fale com o PCM.":"Não foi possível salvar: "+x.message;
 
@@ -1162,6 +1170,7 @@ const TELA={
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
     <select data-k="e" aria-label="Equipamento">${maqOp("materiais",s)}</select>
     <select data-k="t" aria-label="Tipo">${op([...GRUPOS.map(g=>g.n).sort((a,b)=>a.localeCompare(b,"pt")),"Outros"],s.t,"Todos os tipos")}</select>
+    <select data-k="fo" aria-label="Fornecedor">${fornOp("mat",s)}</select>
     <select data-k="d" aria-label="Depósito">${op([...Object.entries(DEP),...(D.mat.some(m=>m.br)?[["barracao","Barracão"]]:[])],s.d,"Todos os depósitos")}</select>
     <label><input type="checkbox" data-k="s"${s.s?" checked":""}> Só com saldo</label>`),
  historico:()=>moldura("historico","Compras e reparos","Ex.: drive J010, bomba Smartflow, 4502872205",s=>
@@ -1184,10 +1193,31 @@ const maqsDe=(k,o)=>k==="materiais"?[...o.m,...o.h.map(i=>D.hist[i].s)]:[o.s],na
 function maqOp(k,s){const u=new Set;for(const o of D[{materiais:"mat",historico:"hist",orcamentos:"orc"}[k]])if(naCel(k,o,s.c))for(const q of maqsDe(k,o))u.add(q);
   const L=D.maq.filter(m=>u.has(m.s)&&(!s.c||m.c===s.c)).sort((a,b)=>(a.c||"~").localeCompare(b.c||"~")||a.n.localeCompare(b.n,"pt",{numeric:true}));if(!L.some(m=>m.s===s.e))s.e="";
   return op(L.map(m=>[m.s,(s.c?[m.n,m.s]:[m.c,m.n,m.s]).filter(Boolean).join(" · ")]),s.e,L.length?"Todos os equipamentos":"Nenhum equipamento informado")}
+/* filtro em que dá para escrever: o <select> continua guardando o valor (escondido) e o campo mostra só as opções que têm o que foi escrito */
+let NCB=0;
+function combo(sel){const cx=document.createElement("div"),id="cb"+NCB++;cx.className="cb";sel.replaceWith(cx);sel.hidden=true;
+  cx.innerHTML=`<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}" aria-label="${E(sel.getAttribute("aria-label"))}" autocomplete="off" spellcheck="false"><ul id="${id}" role="listbox" hidden></ul>`;cx.append(sel);
+  const inp=cx.firstChild,ul=inp.nextSibling;let at=-1;
+  const mostra=sel.mostra=()=>{inp.placeholder=sel.options[0].text;inp.value=sel.value?TRAD(sel.selectedOptions[0].text):""},
+  fecha=()=>{ul.hidden=true;at=-1;inp.setAttribute("aria-expanded","false");inp.removeAttribute("aria-activedescendant")},
+  marcar=i=>{ul.children[at]?.classList.remove("on");at=i;const li=ul.children[i];if(!li)return;li.classList.add("on");li.scrollIntoView({block:"nearest"});inp.setAttribute("aria-activedescendant",li.id)},
+  escolhe=v=>{fecha();const mudou=sel.value!==v;sel.value=v;mostra();if(mudou)sel.onchange()},
+  abre=tx=>{const P=plano(tx).split(" ").filter(Boolean),ini=o=>plano(o.text).startsWith(P.join(" ")),L=[...sel.options].filter(o=>P.every(w=>plano(o.text).includes(w))&&(!P.length||o.value));if(P.length)L.sort((a,b)=>ini(b)-ini(a));
+    ul.innerHTML=L.map((o,i)=>`<li role="option" id="${id}_${i}" data-v="${E(o.value)}" aria-selected="${o.value===sel.value}">${E(o.text)}</li>`).join("")||'<li class="mut" role="option" aria-disabled="true">Nenhuma opção com esse texto</li>';
+    ul.hidden=false;inp.setAttribute("aria-expanded","true");at=-1;if(L.length)marcar(P.length?0:Math.max(0,L.findIndex(o=>o.value===sel.value)))};
+  inp.onclick=()=>{if(ul.hidden){inp.select();abre("")}};
+  inp.oninput=()=>{if(!inp.value.trim()&&sel.value){escolhe("")}abre(inp.value)};
+  inp.onkeydown=e=>{const n=ul.children.length;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(ul.hidden)abre("");else marcar((at+(e.key==="ArrowDown"?1:n-1))%n)}
+    else if(e.key==="Enter"){const v=ul.children[at]?.dataset.v;if(!ul.hidden&&v!==undefined){e.preventDefault();escolhe(v)}}
+    else if(e.key==="Escape"&&!ul.hidden){e.preventDefault();fecha();mostra()}};
+  inp.onblur=()=>{const x=plano(inp.value),o=x&&!ul.hidden&&[...sel.options].find(o=>o.value&&plano(o.text)===x);if(o)escolhe(o.value);else{fecha();mostra()}};
+  ul.onmousedown=e=>e.preventDefault();ul.onclick=e=>{const v=e.target.closest("li")?.dataset.v;if(v!==undefined)escolhe(v)};
+  mostra()}
 function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
   <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div>${k==="materiais"?plSw():""}<div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
-  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c")document.querySelector("[data-k=e]").innerHTML=maqOp(k,s);res(k)});
+  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c"){const e=document.querySelector("[data-k=e]");e.innerHTML=maqOp(k,s);e.mostra()}res(k)});
+  document.querySelectorAll("select[data-k]").forEach(combo);
   $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",fo:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
   if($("plSw"))$("plSw").onclick=()=>{PLON=!PLON;s.n=40;try{localStorage.setItem("pfPlanta",PLON?"1":"")}catch(_){}$("plSw").setAttribute("aria-checked",PLON);$("plSw").previousElementSibling.className=PLON?"":"on";$("plSw").nextElementSibling.className=PLON?"on":"";res(k)};
   res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
@@ -1198,7 +1228,7 @@ function achar(k){const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
     for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
   return{L,r}}
 function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).includes(s.e);let L;
-  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>eq(m)&&(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.s||m.ok))
+  if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>eq(m)&&(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.fo||m.fk.has(s.fo))&&(!s.s||m.ok))
       .map(m=>[m,nota(m,r.termos,(o,q)=>o.m.includes(q.s)?20:o.h.some(i=>D.hist[i].s===q.s)?12:o.c.includes(q.c)?6:0,cs)]).filter(x=>x[1]);
     L.sort((a,b)=>b[1]-a[1]||b[0].ok-a[0].ok||a[0].d.localeCompare(b[0].d,"pt"))}
   else if(k==="historico"){L=D.hist.filter(h=>eq(h)&&(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t)&&(!s.a||h.dt.startsWith(s.a))&&(!s.fo||h.fk===s.fo)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
