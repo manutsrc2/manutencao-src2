@@ -450,6 +450,100 @@ Fornecedor não identificado¦Supplier not identified
 Sem fornecedor informado¦No supplier given
 Nenhuma opção com esse texto¦No option with this text
 Quem fez¦Requested by
+Catálogo de fornecedores¦Supplier catalog
+Fornecedores do SAP: país, cidade, contato, condições e se a compra está liberada.¦SAP suppliers: country, city, contact, terms and whether purchasing is allowed.
+O catálogo ainda não foi carregado.¦The catalog has not been loaded yet.
+Cadastro do SAP (MKVZ) de {}. As compras contam as RCs da manutenção desde #/#.¦SAP master data (MKVZ) as of {}. Purchases count maintenance PRs since #/#.
+Ex.: Kuka, rolamentos Sorocaba, #¦E.g.: Kuka, rolamentos Sorocaba, #
+País¦Country
+Cidade¦City
+Situação¦Status
+Centro¦Plant
+Condição de pagamento¦Payment terms
+Moeda¦Currency
+Condições¦Terms
+Endereço¦Address
+Contato¦Contact
+Compras da manutenção¦Maintenance purchases
+Todos os países¦All countries
+Todas as cidades¦All cities
+Liberados e bloqueados¦Allowed and blocked
+Liberado para compra¦Purchasing allowed
+Bloqueado para compra¦Purchasing blocked
+Os dois centros¦Both plants
+Liberado no # (CC)¦Allowed at # (CC)
+Liberado no # (TR)¦Allowed at # (TR)
+Liberado # (CC)¦Allowed # (CC)
+Liberado # (TR)¦Allowed # (TR)
+Bloqueado # (CC)¦Blocked # (CC)
+Bloqueado # (TR)¦Blocked # (TR)
+Todas as condições de pagamento¦All payment terms
+Todas as moedas¦All currencies
+Só os que a manutenção já usou¦Only those maintenance has used
+Conta ocasional¦One-time account
+1 item¦1 item
+# itens¦# items
+Última em {}¦Last on {}
+Ver compras¦See purchases
+Nenhuma¦None
+fornecedor¦supplier
+fornecedores¦suppliers
+Brasil¦Brazil
+Alemanha¦Germany
+Estados Unidos¦United States
+Espanha¦Spain
+Turquia¦Turkey
+França¦France
+Índia¦India
+Países Baixos¦Netherlands
+Itália¦Italy
+Tailândia¦Thailand
+Eslováquia¦Slovakia
+Dinamarca¦Denmark
+República Tcheca¦Czech Republic
+México¦Mexico
+Eslovênia¦Slovenia
+Bélgica¦Belgium
+Romênia¦Romania
+Finlândia¦Finland
+Sérvia¦Serbia
+Coreia do Sul¦South Korea
+Japão¦Japan
+Suíça¦Switzerland
+Reino Unido¦United Kingdom
+Suécia¦Sweden
+Áustria¦Austria
+Polônia¦Poland
+Hungria¦Hungary
+Canadá¦Canada
+Brasil (#)¦Brazil (#)
+Alemanha (#)¦Germany (#)
+Estados Unidos (#)¦United States (#)
+Espanha (#)¦Spain (#)
+Turquia (#)¦Turkey (#)
+França (#)¦France (#)
+Índia (#)¦India (#)
+Países Baixos (#)¦Netherlands (#)
+Itália (#)¦Italy (#)
+Tailândia (#)¦Thailand (#)
+Eslováquia (#)¦Slovakia (#)
+Dinamarca (#)¦Denmark (#)
+República Tcheca (#)¦Czech Republic (#)
+México (#)¦Mexico (#)
+Eslovênia (#)¦Slovenia (#)
+Bélgica (#)¦Belgium (#)
+Romênia (#)¦Romania (#)
+Finlândia (#)¦Finland (#)
+Sérvia (#)¦Serbia (#)
+Coreia do Sul (#)¦South Korea (#)
+Japão (#)¦Japan (#)
+Suíça (#)¦Switzerland (#)
+Reino Unido (#)¦United Kingdom (#)
+Suécia (#)¦Sweden (#)
+Áustria (#)¦Austria (#)
+Polônia (#)¦Poland (#)
+Hungria (#)¦Hungary (#)
+Canadá (#)¦Canada (#)
 Tipo de registro¦Record type
 Ano¦Year
 Ex.: Baralhas 2018, LF000478, laminadora¦E.g. Baralhas 2018, LF000478, laminadora
@@ -778,7 +872,7 @@ let g="pt";try{g=localStorage.getItem("idiomaSRC2")}catch(_){}if(g==="en")idioma
 <header><button type="button" id="mnB" aria-haspopup="dialog" aria-controls="mnu"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span translate="no">Menu</span><span id="mnS" class="ct" hidden></span></button><b><svg class="zf" viewBox="0 0 567 567" role="img" aria-label="ZF"><path fill="#fff" d="m 565.5,283.5 c 0,-155.9 -126.4,-282 -282,-282 -155.9,0 -282,126.4 -282,282 0,155.9 126.4,282 282,282 155.6,0 282,-126.4 282,-282 M 60.1,160.6 H 197.4 L 84.2,440.7 H 483.7 C 437.1,500 364.7,538 283.3,538 142.5,538 28.5,424 28.5,283.3 28.7,238.9 40,197.1 60.1,160.6 M 446.7,282.5 V 248 h -69.1 v -87.2 h 128.8 c 20.1,36.4 31.4,78.2 31.4,122.8 0,44.6 -11.3,86.4 -31.4,122.8 h -326 L 293.5,126.3 H 83 C 129.6,67 202,29 283.4,29 c 81.2,0 153.7,38 200.4,97.3 h -182 v 254.8 h 76 v -98.7 h 68.9 z"/></svg><span lang="en">Maintenance Portal</span></b>
   <span class="dir"><span class="idi" role="group" aria-label="Idioma / Language" translate="no"><button type="button" data-idi="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.2 25.2 10 14 17.8 2.8 10z"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.7 8.9c3.2-.5 6.300.4 8.700 2.500" fill="none" stroke="#fff" stroke-width=".9"/></svg></button><button type="button" data-idi="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.800 2h9.600M3 4.200h7.200M1.800 6.400h9.600M3 8.600h7.200"/></svg></button></span><button id="sair" hidden>Sair</button></span></header>
 <dialog id="mnu" aria-label="Menu"><div class="mnT"><b translate="no">Menu</b><button type="button" id="mnX">Fechar</button></div>
-  <nav id="nav"><a href="#/">Início</a><a href="#/saldos">Alterações de saldo<span id="navS" class="ct" hidden></span></a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a><a href="#/maquinas">Localizador de máquinas</a><a href="#/nomes">Nomes populares</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/materiais">PartFinder</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/reparos">Reparo de equipamentos</a><a href="#/compras">Requisições e pedidos de compra</a><a href="#/pedidos">Solicitações de compra</a></nav></dialog>
+  <nav id="nav"><a href="#/">Início</a><a href="#/saldos">Alterações de saldo<span id="navS" class="ct" hidden></span></a><a href="#/fornecedores">Catálogo de fornecedores</a><a href="#/usuarios" id="navU" hidden>Gestão de usuários</a><a href="#/maquinas">Localizador de máquinas</a><a href="#/nomes">Nomes populares</a><a href="#/orcamentos">Orçamentos antigos</a><a href="#/materiais">PartFinder</a><a href="https://manutsrc2.github.io/planboard-src2/">PlanBoard</a><a href="#/reparos">Reparo de equipamentos</a><a href="#/compras">Requisições e pedidos de compra</a><a href="#/pedidos">Solicitações de compra</a></nav></dialog>
 <main><div id="st" class="mut" role="status"></div><div id="pg"></div></main><div id="marca"></div><!-- marca d'água de autoria: o texto vem de config/credito {t}, no banco -->
 <script>
 "use strict";
@@ -794,6 +888,7 @@ const ICO={"":["#fff","M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"],
  compras:["#35bdf5","M5 8h14l1 13H4zM8.500 11V6.500a3.500 3.500 0 0 1 7 0V11"],
  reparos:["#bd8bff","M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"],
  orcamentos:["#2fe04a","M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"],
+ fornecedores:["#ffd21f","M3 10l2-6h14l2 6zM4.500 10v10h15V10M10 20v-5.500h4V20"],
  nomes:["#ff6b70","M4 4h16v12h-9l-5 4v-4H4zM8 8.5h8M8 12h5"],
  usuarios:["#ffd21f","M9 11.5a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 20.5a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 7.2M18.5 14.5a7 7 0 0 1 3.5 6"],
  planboard:["#35bdf5","M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 17h3"],
@@ -947,7 +1042,8 @@ let D=null,VOC=[],CELS=new Set,MQ=new Map,LF=new Map,EU="",DONO=false,ADM=false,
 const NIVEIS={adm:"Vê e altera tudo, exclui e gere os usuários.",mge:"Vê os valores. No PlanBoard cria e edita, com ordem SAP obrigatória na atividade nova, mas não exclui.",mop:"Não vê valores. No PlanBoard só consulta, adiciona anotações, manda sugestões e lança a própria ausência.",pro:"Não entra no PartFinder nem nas compras. No PlanBoard vê Sugestões, Backlog e Andamento."};
 const veValor=()=>NV==="adm"||NV==="mge",ehPro=()=>NV==="pro";
 /* contatos do fornecedor: D.forn[nome simplificado] = [[e-mail, telefone], ...] */
-const contatos=n=>(D.forn&&n&&n!=="Não sei"&&D.forn[plano(n)])||[];
+/* sem o nome igual, vale o contato de um nome mais curto ou mais longo da mesma empresa: "Kuka" e "Kuka Roboter do Brasil Ltda." */
+const contatos=n=>{if(!D.forn||!n||n==="Não sei")return[];const k=plano(n);if(D.forn[k])return D.forn[k];const M=D.fornM||=new Map;if(!M.has(k)){const c=chaveF(n),a=k?Object.keys(D.forn).filter(x=>(k.startsWith(x+" ")||x.startsWith(k+" "))&&chaveF(x)===c&&!FGEN.has(x)&&x.length>2&&(x.includes(" ")||new Set((D.fornCat||[]).map(o=>plano(o.n).split(" ")).filter(w=>w[0]===x).map(w=>w[1])).size<2)).sort((x,y)=>y.length-x.length)[0]:0;M.set(k,a?D.forn[a]:[])}return M.get(k)};
 const contH=n=>contatos(n).map(([e,f])=>[e&&`<a href="mailto:${E(encodeURIComponent(e).replace("%40","@"))}">${E(e)}</a>`,f&&E(f)].filter(Boolean).join("<br>")).join("<br>")||'<span class="mut">não informado</span>',contT=n=>contatos(n).map(c=>c.filter(Boolean).join(" ")).join("; ")||"não informado";
 
 /* fornecedor para o filtro (o.fk): junta grafias do mesmo nome pela primeira palavra que o distingue. Orçamento antigo não tem o campo: sai do nome do arquivo ou da pasta.
@@ -977,6 +1073,7 @@ function preparar(d){const val=veValor()&&d.val;delete d.val;if(val)val.v.forEac
   d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14],rq:h[15]||""};mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j,o.rq].join(" "));return o});
   d.orc=d.orc.map(([p,f])=>{const x=d.pastas[p],m=MQ.get(x[1]);const o={p:x[0],f,s:x[1],c:m?m.c:"",mq:m?m.n:x[2],a:x[3]};o.F=" "+plano(f)+" ";o.T=o.F+plano(x[2]+" "+x[3]+" "+o.mq+" "+o.s+" "+o.c)+" ";o.C=junto(f);return o});
   fornecedores(d);d.compras=d.hist.filter(h=>h.tp!=="R");d.reparos=d.hist.filter(h=>h.tp==="R");
+  d.fornCat=(d.cat||[]).map(x=>{const o={id:x[0],n:x[1],rua:x[2],p:x[3],cep:x[4],l:x[5],gr:x[6],cr:x[7],g:x[8],inc:x[9],m:x[10],ven:x[11],fone:x[12],org:x[13],oc:x[15],qt:x[16],ult:x[17]};o.lib=Object.values(o.org).some(Boolean);o.T=" "+plano([o.n,o.id,o.cr,o.rua,o.l,PAIS[o.p]||o.p,o.cep,o.ven].join(" "))+" ";return o});
   VOC=[...v]}
 function grupo(t){for(const g of GRUPOS)if(g.pt.some(m=>tem(t,m)))return g.n;return "Outros"}
 
@@ -1239,8 +1336,29 @@ async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuári
 /* ---------- telas ---------- */
 const op=(L,v,t)=>`<option value="">${t}</option>`+L.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?" selected":""}>${E(b)}</option>`}).join("");
 const br=d=>d?d.split("-").reverse().join("/"):"sem data";
-const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},compras:{q:"",c:"",t:"",a:"",n:40},reparos:{q:"",c:"",a:"",n:40},orcamentos:{q:"",c:"",a:"",n:60}};
+const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},compras:{q:"",c:"",t:"",a:"",n:40},reparos:{q:"",c:"",a:"",n:40},fornecedores:{q:"",p:"",l:"",o:"",b:"",g:"",m:"",u:false,n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
+/* ---------- catálogo de fornecedores: lista da MKVZ do SAP, vem no compras.json.gz (atualizar_compras.py) ---------- */
+const PAIS={BR:"Brasil",DE:"Alemanha",US:"Estados Unidos",CN:"China",ES:"Espanha",TR:"Turquia",FR:"França",IN:"Índia",NL:"Países Baixos",IT:"Itália",AR:"Argentina",TH:"Tailândia",SK:"Eslováquia",DK:"Dinamarca",CZ:"República Tcheca",MX:"México",SI:"Eslovênia",BE:"Bélgica",RO:"Romênia",FI:"Finlândia",RS:"Sérvia",KR:"Coreia do Sul",TW:"Taiwan",JP:"Japão",CH:"Suíça",GB:"Reino Unido",SE:"Suécia",CL:"Chile",AT:"Áustria",PL:"Polônia",PT:"Portugal",HU:"Hungria",CA:"Canadá"},ORG={"5801":"CC","5802":"TR"};
+const cidOp=s=>{const L=[...new Set(D.fornCat.filter(o=>!s.p||o.p===s.p).map(o=>o.l).filter(x=>/[a-z]/i.test(x)))].sort((a,b)=>a.localeCompare(b,"pt"));if(!L.includes(s.l))s.l="";return op(L,s.l,"Todas as cidades")};
+const contaOp=(k,s,t,nm=x=>x)=>{const n={};for(const o of D.fornCat)if(o[k])n[o[k]]=(n[o[k]]||0)+1;return op(Object.keys(n).sort((a,b)=>n[b]-n[a]).map(x=>[x,`${nm(x)} (${n[x]})`]),s[k],t)};
+const telaForn=()=>{if(!D.fornCat.length){$("pg").innerHTML=h1("fornecedores","Catálogo de fornecedores")+'<p class="mut">O catálogo ainda não foi carregado.</p>';return}
+  moldura("fornecedores","Catálogo de fornecedores","Ex.: Kuka, rolamentos Sorocaba, 62640",s=>
+   `<select data-k="p" aria-label="País">${contaOp("p",s,"Todos os países",x=>PAIS[x]||x)}</select>
+    <select data-k="l" aria-label="Cidade">${cidOp(s)}</select>
+    <select data-k="b" aria-label="Situação">${op([["1","Liberado para compra"],["0","Bloqueado para compra"]],s.b,"Liberados e bloqueados")}</select>
+    <select data-k="o" aria-label="Centro">${op([["5801","Liberado no 5801 (CC)"],["5802","Liberado no 5802 (TR)"]],s.o,"Os dois centros")}</select>
+    <select data-k="g" aria-label="Condição de pagamento">${contaOp("g",s,"Todas as condições de pagamento")}</select>
+    <select data-k="m" aria-label="Moeda">${contaOp("m",s,"Todas as moedas")}</select>
+    <label><input type="checkbox" data-k="u"${s.u?" checked":""}> Só os que a manutenção já usou</label>`)};
+function filtraForn(s){const W=plano(s.q).split(" ").filter(Boolean),r={termos:W.map(pal=>({pal})),notas:[]};
+  return{r,L:D.fornCat.filter(o=>W.every(w=>o.T.includes(/^\d+$/.test(w)?" "+w:w))&&(!s.p||o.p===s.p)&&(!s.l||o.l===s.l)&&(!s.b||o.lib===(s.b==="1"))&&(!s.o||o.org[s.o])&&(!s.g||o.g===s.g)&&(!s.m||o.m===s.m)&&(!s.u||o.qt))}}
+const tabF=(L,T)=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Fornecedor</th><th>Local</th><th>Endereço</th><th>Situação</th><th>Condições</th><th>Contato</th><th>Compras da manutenção</th></tr>${L.map(o=>{const c=contatos(o.n).length||!(o.ven||o.fone)?contH(o.n):"",ct=[E([o.ven,o.fone].filter(Boolean).join(" · ")),c].filter(Boolean).join("<br>");
+  return`<tr><td translate="no"><b>${marca(o.n,T)}</b><br><span class="mut">${E([o.id,o.cr].filter(Boolean).join(" · "))}</span></td><td>${E(o.l)}<br><span class="mut">${E(PAIS[o.p]||o.p)}</span></td><td translate="no">${E(o.rua)}<br><span class="mut">${E(o.cep)}</span></td>
+  <td>${o.lib?"":'<span class="tag no">Bloqueado para compra</span><br>'}${o.lib?Object.keys(o.org).sort().map(k=>`<span class="tag${o.org[k]?"":" no"}">${o.org[k]?"Liberado":"Bloqueado"} ${k} (${ORG[k]||k})</span>`).join("<br>"):""}${o.oc?'<br><span class="tag">Conta ocasional</span>':""}</td>
+  <td translate="no">${E([o.m,o.g].filter(Boolean).join(" · "))}<br><span class="mut">${E(o.inc)}</span></td><td class="sm">${ct}</td>
+  <td>${o.qt?`<span>${o.qt===1?"1 item":o.qt+" itens"}</span><br><span class="mut">Última em ${br(o.ult)}</span>${D.fn.has(chaveF(o.n))?`<br><button class="lnk sm" data-vc="${E(chaveF(o.n))}">Ver compras</button>`:""}`:'<span class="mut">Nenhuma</span>'}</td></tr>`}).join("")}</table></div>`;
+$("pg").addEventListener("click",e=>{const b=e.target.closest("[data-vc]");if(!b)return;Object.assign(S.compras,{q:"",c:"",e:"",t:"",a:"",fo:b.dataset.vc,n:40});location.hash="#/compras";scrollTo(0,0)});
 /* compras (C, B, S) e reparos (R) usam a mesma tela e a mesma tabela */
 const telaHist=(k,tit,ph)=>moldura(k,tit,ph,s=>
    `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
@@ -1253,6 +1371,7 @@ const TELA={
   <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartFinder</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
   <a class="pn" href="#/pedidos">${tile("pedidos")}<div><h2>Solicitações de compra</h2><p>Solicite item novo ou reposição e avise o suprimentos.</p></div></a>
   <a class="pn" href="#/saldos">${tile("saldos")}<div><h2>Alterações de saldo</h2><p>O que mudou no PartFinder e falta acertar no Kanban, no SAP ou comprar.</p></div></a>
+  <a class="pn" href="#/fornecedores">${tile("fornecedores")}<div><h2>Catálogo de fornecedores</h2><p>Fornecedores do SAP: país, cidade, contato, condições e se a compra está liberada.</p></div></a>
   <a class="pn" href="#/compras">${tile("compras")}<div><h2>Requisições e pedidos de compra</h2><p>RCs e pedidos: o que foi comprado, com quem${veValor()?", por quanto":""} e a situação.</p></div></a>
   <a class="pn" href="#/reparos">${tile("reparos")}<div><h2>Reparo de equipamentos</h2><p>O que já foi para conserto, com quem${veValor()?", por quanto":""} e a situação.</p></div></a>
   <a class="pn" href="#/orcamentos">${tile("orcamentos")}<div><h2>Orçamentos antigos</h2><p>Arquivos da rede Z:, por máquina, fornecedor e ano.</p></div></a>
@@ -1275,6 +1394,7 @@ const TELA={
     <select data-k="fo" aria-label="Fornecedor">${fornOp("mat",s)}</select>
     <select data-k="d" aria-label="Depósito">${op([...Object.entries(DEP),...(D.mat.some(m=>m.br)?[["barracao","Barracão"]]:[])],s.d,"Todos os depósitos")}</select>
     <label><input type="checkbox" data-k="s"${s.s?" checked":""}> Só com saldo</label>`),
+ fornecedores:()=>telaForn(),
  compras:()=>telaHist("compras","Requisições e pedidos de compra","Ex.: drive J010, correia, 4502872205"),
  reparos:()=>telaHist("reparos","Reparo de equipamentos","Ex.: bomba Smartflow, servo motor J010, 159481"),
  pedidos:telaPedidos,
@@ -1312,17 +1432,17 @@ function combo(sel){const cx=document.createElement("div"),id="cb"+NCB++;cx.clas
   inp.onblur=()=>{const x=plano(inp.value),o=x&&!ul.hidden&&[...sel.options].find(o=>o.value&&plano(o.text)===x);if(o)escolhe(o.value);else{fecha();mostra()}};
   ul.onmousedown=e=>e.preventDefault();ul.onclick=e=>{const v=e.target.closest("li")?.dataset.v;if(v!==undefined)escolhe(v)};
   mostra()}
-function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
+function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="fornecedores"?`<p class="mut sm">Cadastro do SAP (MKVZ) de ${br(D.datas.fornCat)}. As compras contam as RCs da manutenção desde 08/2022.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
   <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div>${k==="materiais"?plSw():""}<div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
-  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c"){const e=document.querySelector("[data-k=e]");e.innerHTML=maqOp(k,s);e.mostra()}res(k)});
+  document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c"){const e=document.querySelector("[data-k=e]");e.innerHTML=maqOp(k,s);e.mostra()}if(x.dataset.k==="p"){const e=document.querySelector("[data-k=l]");e.innerHTML=cidOp(s);e.mostra()}res(k)});
   document.querySelectorAll("select[data-k]").forEach(combo);
-  $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",fo:"",d:"",s:false,n:40});TELA[k]();$("q").focus()};
+  $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",fo:"",d:"",s:false,p:"",l:"",o:"",b:"",g:"",m:"",u:false,n:40});TELA[k]();$("q").focus()};
   if($("plSw"))$("plSw").onclick=()=>{PLON=!PLON;s.n=40;try{localStorage.setItem("pfPlanta",PLON?"1":"")}catch(_){}$("plSw").setAttribute("aria-checked",PLON);$("plSw").previousElementSibling.className=PLON?"":"on";$("plSw").nextElementSibling.className=PLON?"on":"";res(k)};
   res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
 
 /* sem resultado com todas as palavras: tira uma por vez (célula ou máquina primeiro) e avisa */
-function achar(k){const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
+function achar(k){if(k==="fornecedores")return filtraForn(S[k]);const s=S[k],r=ler(s.q);let L=filtrar(k,s,r.termos);
   if(!L.length&&r.termos.length>1){const T=r.termos,nm=t=>t.maq?"a máquina "+t.maq.s:t.cel?"a célula "+t.cel.join(" ou "):t.cod?"o código "+t.cod.toUpperCase():`“${limpo(t.dir||t.pal)}”`;
     for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
   return{L,r}}
@@ -1334,11 +1454,11 @@ function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).includes(s
   else{L=D.orc.filter(h=>eq(h)&&(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)&&(!s.fo||h.fk===s.fo)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
   return L.map(x=>x[0])}
 const semEq=s=>{const c=MQ.get(s.e).c,n=c?D.mat.filter(m=>naCel("materiais",m,c)&&!maqsDe("materiais",m).some(q=>MQ.get(q)?.c===c)).length:0;return n?`<br>Outras ${n} peças da célula ${E(c)} não têm equipamento informado; para ver, escolha só a célula.`:""};
-function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],compras:["registro","registros"],reparos:["registro","registros"],orcamentos:["arquivo","arquivos"]}[k];
+function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],compras:["registro","registros"],reparos:["registro","registros"],fornecedores:["fornecedor","fornecedores"],orcamentos:["arquivo","arquivos"]}[k];
   $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}${k==="materiais"&&s.e?semEq(s):""}`;
   if(k==="materiais"&&PLON&&L.length)return resPlanta(L,r);
-  $("rs").innerHTML=(L.length?({materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k]||(V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`))(V):
-    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.fo||s.d||s.s?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
+  $("rs").innerHTML=(L.length?({fornecedores:V=>tabF(V,r.termos),materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k]||(V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`))(V):
+    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.fo||s.d||s.s||s.p||s.l||s.b||s.o||s.g||s.m||s.u?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
   if($("mais"))$("mais").onclick=()=>{s.n+=80;res(k)}}
 const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.ok?"t":"z"}">${[m.ct&&m.ct.vale?`${nBr(m.ct.q)} na contagem`:"",kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
@@ -1503,6 +1623,7 @@ async function juntaParte(r){const T=r.compras?"S":"R",F=await conecta(),d=semBa
   for(const[k,L]of Object.entries(r.forn)){const a=(d.forn||={})[k]||[];d.forn[k]=[...L,...a.filter(c=>!L.some(y=>y[0]===c[0]))].slice(0,3)}
   /* quem fez as compras antigas: só vale se a lista bater com a que está no ar */
   if(r.quem){const A=hist.filter(h=>h[0]==="C"||h[0]==="B");if(A.length===r.quem.length&&A.every((h,i)=>h[5]===r.quem[i][0]&&h[6]===r.quem[i][1]))A.forEach((h,i)=>h[15]=r.quem[i][2])}
+  if(r.cat){d.cat=r.cat;d.datas.fornCat=r.datacat}
   d.hist=hist;d.val={...d.val,v,x};d.datas[T==="S"?"comprasSap":"reparos"]=r.data;return d}
 /* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
 async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{let d=await abrir(await f.arrayBuffer());if(d.reparos||d.compras)d=await juntaParte(d);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
