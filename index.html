@@ -155,7 +155,7 @@ BD Aquisição¦BD Aquisição
 BD Aquisição + SAP¦BD Aquisição + SAP
 BD PO Baixo Valor¦BD PO Baixo Valor
 BD PO Baixo Valor + SAP¦BD PO Baixo Valor + SAP
-Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 no total.¦Requisition: no purchase order yet. Low-value: purchase order under R$ 2,000 in total.
+Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 feito sem requisição (vem do BD Aquisição).¦Requisition: no purchase order yet. Low-value: purchase order under R$ 2,000 made without a requisition (from BD Aquisição).
 Clique no nome para ver só ele, ou marque os quadradinhos para ver vários.¦Click a name to see only that one, or tick the boxes to see several.
 Buscar na lista¦Search the list
 Marcar junto com outros¦Tick together with others
@@ -1766,7 +1766,7 @@ $("clP").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
 $("clP").addEventListener("change",e=>{if(e.target.id==="clM")CL.m=+e.target.value;else if(e.target.id==="clY")CL.y=+e.target.value;else return;const i=e.target.id;clDes();$(i).focus({preventScroll:true})});
 $("clP").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();return clFecha(true)}const d=e.target.dataset?.cd,p={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!d||!p)return;e.preventDefault();const n=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)+p),t=dISO(n);if(n.getMonth()!==CL.m){CL.y=n.getFullYear();CL.m=n.getMonth();clDes()}$("clP").querySelector(`[data-cd="${t}"]`)?.focus({preventScroll:true})});
 document.addEventListener("pointerdown",e=>{if(CL&&!e.target.closest("#clP,#clB"))clFecha()});addEventListener("hashchange",()=>clFecha());
-function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="compras"?'<p class="mut sm">Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 no total.</p>':""}${k==="fornecedores"?`<p class="mut sm">Cadastro do SAP (MKVZ) de ${br(D.datas.fornCat)}. As compras contam as RCs da manutenção desde 01/2019.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
+function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="compras"?'<p class="mut sm">Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 feito sem requisição (vem do BD Aquisição).</p>':""}${k==="fornecedores"?`<p class="mut sm">Cadastro do SAP (MKVZ) de ${br(D.datas.fornCat)}. As compras contam as RCs da manutenção desde 01/2019.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
   <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div>${k==="materiais"?plSw():k==="compras"?cpBarra():""}<div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
   document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c"){const e=document.querySelector("[data-k=e]");e.innerHTML=maqOp(k,s);e.mostra()}if(x.dataset.k==="p"){const e=document.querySelector("[data-k=l]");e.innerHTML=cidOp(s);e.mostra()}res(k)});
@@ -1961,10 +1961,11 @@ async function juntaParte(r){const T=r.compras?"S":"R",F=await conecta(),d=semBa
   if(r.quem){const A=hist.filter(h=>h[0]==="C"||h[0]==="B");if(A.length===r.quem.length&&A.every((h,i)=>h[5]===r.quem[i][0]&&h[6]===r.quem[i][1]))A.forEach((h,i)=>{h[17]=r.quem[i][2];h[15]=r.quem[i][3]||"";h[18]=r.quem[i][4]||0;h[19]=r.quem[i][5]||"";h[22]=r.quem[i][6]||""})}
   if(r.ccm)d.ccm=r.ccm;
   if(r.cat){d.cat=r.cat;d.cats=r.cats||{};d.datas.fornCat=r.datacat}
-  /* tipo de cada compra. O total do pedido vem do SAP (r.pv: 1 = baixo valor); sem ele, vale a soma do que está aqui. Só o tipo fica gravado, não o valor */
-  if(T==="S"){const sm=new Map,nv=t=>/^(R\$ ?)?[\d.]*\d(,\d+)?$/.test(t)?+t.replace(/[^\d,]/g,"").replace(",","."):t?1e9:0,pv=r.pv||{};
+  /* tipo de cada compra. O extrato do SAP só tem compra com RC, e baixo valor não tem RC: por isso só o BD pode ser baixo valor (aba PO Baixo Valor, ou BD Aquisição
+     sem RC e com a soma do pedido abaixo de R$ 2.000). Só o tipo fica gravado, não o valor */
+  if(T==="S"){const sm=new Map,nv=t=>/^(R\$ ?)?[\d.]*\d(,\d+)?$/.test(t)?+t.replace(/[^\d,]/g,"").replace(",","."):t?1e9:0;
     hist.forEach((h,i)=>{const p=h[0]!=="R"&&poDe(h[6]||h[22]);if(p)sm.set(p,(sm.get(p)||0)+nv(String(v[i]||"").trim()))});
-    hist.forEach(h=>{if(h[0]==="R")return;const p=poDe(h[6]||h[22]),t=sm.get(p);h[15]=h[15]||"";h[16]=!p?h[0]==="B"?"b":"r":(p in pv?pv[p]:h[0]==="B"||t>0&&t<2000)?"b":"p"})}
+    hist.forEach(h=>{if(h[0]==="R")return;const p=poDe(h[6]||h[22]),t=sm.get(p);h[15]=h[15]||"";h[16]=h[0]==="B"?"b":!p?"r":h[0]==="C"&&!h[18]&&!nums(h[5]).length&&t>0&&t<2000?"b":"p"})}
   /* valor de cada compra do BD pelo total do pedido no SAP; pedido com várias linhas é repartido na proporção do que foi digitado. Fica junto dos valores (val.x) */
   if(r.pvv){const G=new Map;hist.forEach((h,i)=>{if(x[i]&&"24"in x[i]){x[i]={...x[i]};delete x[i][24]}const p=(h[0]==="C"||h[0]==="B")&&poDe(h[6]||h[22]);if(p&&p in r.pvv)G.has(p)?G.get(p).push(i):G.set(p,[i])});
     for(const[p,L]of G){const w=L.map(i=>vNum({v:v[i]})||0),t=w.reduce((a,b)=>a+b,0);L.forEach((i,j)=>{x[i]={...x[i],24:Math.round(r.pvv[p]*(t?w[j]/t:1/L.length)*100)/100}})}}
