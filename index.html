@@ -43,6 +43,11 @@ p{margin:0}.mut{color:var(--mut)}.sm{font-size:14px}
 .busca input{flex:1;min-width:0;padding:13px 16px;border:2px solid var(--zf);border-radius:10px;background:var(--pn);font-size:18px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
 .fil select{flex:1 1 180px;min-width:0;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn)}
+.fsb{flex:1 1 180px;min-width:0;display:flex;align-items:center;gap:6px;position:relative;padding:8px 28px 8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.fsb.on{border-color:var(--zf);box-shadow:inset 0 0 0 1px var(--zf)}.fsv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fsb b{background:var(--zf);color:var(--pn);border-radius:99px;font-size:12px;padding:1px 7px}
+.fsb::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#fsP{position:absolute;z-index:40;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 34px #0004;padding:8px}#fsP[hidden],.fsr[hidden],.fsz[hidden]{display:none!important}.fsh{font-size:13px;color:var(--mut);padding:2px 6px 8px}#fsQ{width:100%;min-height:38px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);padding:0 10px;margin-bottom:6px}
+.fsl{position:relative;max-height:min(340px,50vh);overflow:auto;overscroll-behavior:contain}.fsr{display:flex;align-items:stretch;border-radius:8px}.fsr:hover,.fsr.on{background:var(--soft)}.fsr button{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;font-size:15px;padding:8px;min-height:38px;cursor:pointer;overflow-wrap:anywhere}.fsr.on button{font-weight:700}.fsr label{display:flex;align-items:center;justify-content:center;width:44px;flex:none;cursor:pointer}.fsr input{width:19px;height:19px;margin:0;cursor:pointer;accent-color:var(--zf)}.fsz{padding:10px 8px;color:var(--mut)}
+.th td,.th th{padding-right:10px}.th .og{display:block;white-space:normal;max-width:96px}.th td.sm{min-width:120px;max-width:170px;overflow-wrap:anywhere}
 .cb{position:relative;flex:1 1 180px;min-width:0}
 .cb input{width:100%;padding:8px 28px 8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);text-overflow:ellipsis}.cb input::placeholder{color:var(--ink);opacity:1}.cb input:focus::placeholder{color:var(--mut)}
 .cb::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
@@ -100,7 +105,7 @@ h1.ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 a.it{display:block;padding:12px 16px;text-decoration:none;color:inherit}a.it:hover{border-color:var(--zf)}
 #st{margin:20px 0}#st:empty{display:none}
 
-@media(max-width:560px){header{padding:6px 12px}.fil select{flex:1 1 45%;max-width:none}.cb{flex:1 1 45%}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
+@media(max-width:560px){header{padding:6px 12px}.fil select{flex:1 1 45%;max-width:none}.cb,.fsb{flex:1 1 45%}.it>button{grid-template-columns:1fr}.it .qt{text-align:left}}
 body.pro #nav a[href^="#/"]:not([href="#/"]){display:none}
 </style>
 <style>.idi{display:inline-flex;gap:6px;align-items:center}
@@ -133,6 +138,22 @@ Almoxarifado logístico (5300)¦Logistics warehouse (5300)
 Depósito 5902¦Storage location 5902
 Compra¦Purchase
 Compra de baixo valor¦Low-value purchase
+Pedido¦Purchase order
+Pedido de baixo valor¦Low-value purchase order
+Requisição¦Requisition
+Quem solicitou¦Requested by
+Quem solicitou: todos¦Requested by: all
+Origem do dado¦Data source
+Origem: todas¦Source: all
+BD Aquisição¦BD Aquisição
+BD Aquisição + SAP¦BD Aquisição + SAP
+BD PO Baixo Valor¦BD PO Baixo Valor
+BD PO Baixo Valor + SAP¦BD PO Baixo Valor + SAP
+Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 no total.¦Requisition: no purchase order yet. Low-value: purchase order under R$ 2,000 in total.
+Clique no nome para ver só ele, ou marque os quadradinhos para ver vários.¦Click a name to see only that one, or tick the boxes to see several.
+Buscar na lista¦Search the list
+Marcar junto com outros¦Tick together with others
+Nada encontrado na lista¦Nothing found in the list
 Sem pedido¦No PO yet
 Pedido feito¦PO issued
 Recebido¦Received
@@ -449,8 +470,8 @@ Todos os fornecedores¦All suppliers
 Fornecedor não identificado¦Supplier not identified
 Sem fornecedor informado¦No supplier given
 Nenhuma opção com esse texto¦No option with this text
-Quem fez¦Requested by
-Quem fez: todos¦Requested by: all
+Quem fez¦Created by
+Quem fez: todos¦Created by: all
 Sem nome informado¦No name provided
 Catálogo de fornecedores¦Supplier catalog
 Fornecedores do SAP: país, cidade, contato, condições e se a compra está liberada.¦SAP suppliers: country, city, contact, terms and whether purchasing is allowed.
@@ -1008,7 +1029,10 @@ const ICO={"":["#fff","M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"],
  vazamentos:["#35bdf5","M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"]};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[k][1]}"/></svg>`,tile=k=>`<span class="tl" style="color:${ICO[k][0]}">${ic(k)}</span>`,h1=(k,t)=>`<h1 class="ti">${tile(k)}${t}</h1>`;
 document.querySelectorAll("#nav a").forEach(a=>{const h=a.getAttribute("href");a.insertAdjacentHTML("afterbegin",ic(h.startsWith("#")?h.slice(2):"planboard"))});
-const TIPO={C:"Compra",B:"Compra de baixo valor",S:"Compra",R:"Reparo"};
+/* tipo da compra (h.tc): r = requisição ainda sem pedido, b = pedido com soma abaixo de R$ 2.000, p = os outros pedidos. Vem gravado de juntaParte */
+const TIPO={p:"Pedido",b:"Pedido de baixo valor",r:"Requisição",R:"Reparo"},ORIG={a:"BD Aquisição",x:"BD Aquisição + SAP",b:"BD PO Baixo Valor",y:"BD PO Baixo Valor + SAP",s:"SAP"},poDe=s=>(String(s||"").match(/\b(?:45|55)\d{7,9}\b/)||[""])[0];
+/* filtro com vários valores: guardados numa linha só, separados por \n */
+const noF=(f,v)=>!f||f===v||f.split("\n").includes(v);
 
 /* ---------- nomes populares: cada linha é um grupo; o primeiro nome vira o tipo no filtro ---------- */
 const GRUPOS=`Chave de segurança / lingueta|lingueta,atuador de porta,chave de seguranca,chave mecanica,trava de seguranca,safety switch,interlock,door switch
@@ -1181,7 +1205,7 @@ function preparar(d){const val=veValor()&&d.val;delete d.val;if(val)val.v.forEac
     m.dp=new Set([...m.k.map(k=>k[3]),...m.s.map(s=>s[1])].filter(Boolean));
     m.br=m.k.some(k=>/barrac/i.test(k[1]));if(m.br)m.dp.add("barracao");
     mk(m,m.d,[m.a,m.t,m.f,m.n,...m.x,...m.k.flatMap(k=>[k[1],ende(k[1])]),...m.s.flatMap(s=>[s[2],ende(s[2])])].join(" "));m.g=grupo(m.F+plano(m.t)+" ");aplicar(m)}
-  d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14],rq:h[15]||""};mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j,o.rq].join(" "));return o});
+  d.hist=d.hist.map((h,i)=>{const o={i,tp:h[0],dt:h[1],d:h[2],aa:h[3],st:h[4],rc:h[5],po:h[6],q:h[7],s:h[8],c:h[9],mq:h[10],fo:h[11],v:h[12],nr:h[13],j:h[14],rq:h[0]==="S"||h[17]!==undefined?h[15]||"":"",sol:h[0]==="S"?"":h[17]===undefined?h[15]||"":h[17]||""};o.og=o.tp==="C"?h[18]?"x":"a":o.tp==="B"?h[18]?"y":"b":o.tp==="S"?"s":"";o.tc=o.tp==="R"?"R":h[16]||(o.tp==="B"?"b":poDe(o.po)?"p":"r");mk(o,o.d,[...o.aa,o.rc,o.po,o.s,o.c,o.mq,o.fo,o.nr,o.j,o.rq,o.sol].join(" "));return o});
   d.orc=d.orc.map(([p,f])=>{const x=d.pastas[p],m=MQ.get(x[1]);const o={p:x[0],f,s:x[1],c:m?m.c:"",mq:m?m.n:x[2],a:x[3]};o.F=" "+plano(f)+" ";o.T=o.F+plano(x[2]+" "+x[3]+" "+o.mq+" "+o.s+" "+o.c)+" ";o.C=junto(f);return o});
   fornecedores(d);d.compras=d.hist.filter(h=>h.tp!=="R");d.reparos=d.hist.filter(h=>h.tp==="R");
   d.fornCat=(d.cat||[]).map(x=>{const o={id:x[0],n:x[1],rua:x[2],p:x[3],cep:x[4],l:x[5],gr:x[6],cr:x[7],g:x[8],inc:x[9],m:x[10],ven:x[11],fone:x[12],org:x[13],oc:x[15],qt:x[16],ult:x[17],ct:x[18]||[],og:x[19]||"",ln:x[20]||"",tx:x[21]||"",it:(x[22]||[]).slice(),st:x[23]||0};o.lib=Object.values(o.org).some(Boolean);o.T=" "+plano([o.n,o.id,o.cr,o.rua,o.l,PAIS[o.p]||o.p,o.cep,o.ven,o.tx,...o.ct.map(c=>(d.cats||{})[c]||"")].join(" "))+" ";return o});
@@ -1448,7 +1472,7 @@ async function telaUsuarios(msg=""){const topo=h1("usuarios","Gestão de usuári
 /* ---------- telas ---------- */
 const op=(L,v,t)=>`<option value="">${t}</option>`+L.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${E(a)}"${a===v?" selected":""}>${E(b)}</option>`}).join("");
 const br=d=>d?d.split("-").reverse().join("/"):"sem data";
-const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},compras:{q:"",rq:"",c:"",t:"",a:"",n:40},reparos:{q:"",rq:"",c:"",a:"",n:40},fornecedores:{q:"",ct:"",p:"",l:"",o:"",b:"",g:"",m:"",u:false,n:40},orcamentos:{q:"",c:"",a:"",n:60}};
+const S={materiais:{q:"",c:"",t:"",d:"",s:false,n:40},compras:{q:"",rq:"",sol:"",og:"",c:"",t:"",a:"",n:40},reparos:{q:"",sol:"",c:"",a:"",n:40},fornecedores:{q:"",ct:"",p:"",l:"",o:"",b:"",g:"",m:"",u:false,n:40},orcamentos:{q:"",c:"",a:"",n:60}};
 let NOVO="";
 /* ---------- catálogo de fornecedores: lista da MKVZ do SAP, vem no compras.json.gz (atualizar_compras.py) ---------- */
 const PAIS={BR:"Brasil",DE:"Alemanha",US:"Estados Unidos",CN:"China",ES:"Espanha",TR:"Turquia",FR:"França",IN:"Índia",NL:"Países Baixos",IT:"Itália",AR:"Argentina",TH:"Tailândia",SK:"Eslováquia",DK:"Dinamarca",CZ:"República Tcheca",MX:"México",SI:"Eslovênia",BE:"Bélgica",RO:"Romênia",FI:"Finlândia",RS:"Sérvia",KR:"Coreia do Sul",TW:"Taiwan",JP:"Japão",CH:"Suíça",GB:"Reino Unido",SE:"Suécia",CL:"Chile",AT:"Áustria",PL:"Polônia",PT:"Portugal",HU:"Hungria",CA:"Canadá"},ORG={"5801":"CC","5802":"TR"};
@@ -1477,15 +1501,18 @@ const tabF=(L,T)=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Fo
   <td>${o.lib?"":'<span class="tag no">Bloqueado para compra</span><br>'}${o.lib?Object.keys(o.org).sort().map(k=>`<span class="tag${o.org[k]?"":" no"}">${o.org[k]?"Liberado":"Bloqueado"} ${k} (${ORG[k]||k})</span>`).join("<br>"):""}${o.oc?'<br><span class="tag">Conta ocasional</span>':""}</td>
   <td translate="no">${E([o.m,o.g].filter(Boolean).join(" · "))}<br><span class="mut">${E(o.inc)}</span></td><td class="sm">${ct}</td>
   <td>${o.qt?`<span>${o.qt===1?"1 item":o.qt+" itens"}</span><br><span class="mut">Última em ${br(o.ult)}</span>${D.fn.has(chaveF(o.n))?`<br><button class="lnk sm" data-vc="${E(chaveF(o.n))}">Ver compras</button>`:""}`:'<span class="mut">Nenhuma</span>'}</td></tr>`}).join("")}</table></div>`;
-$("pg").addEventListener("click",e=>{const b=e.target.closest("[data-vc]");if(!b)return;Object.assign(S.compras,{q:"",rq:"",c:"",e:"",t:"",a:"",fo:b.dataset.vc,n:40});location.hash="#/compras";scrollTo(0,0)});
+$("pg").addEventListener("click",e=>{const b=e.target.closest("[data-vc]");if(!b)return;Object.assign(S.compras,{q:"",rq:"",sol:"",og:"",c:"",e:"",t:"",a:"",fo:b.dataset.vc,n:40});location.hash="#/compras";scrollTo(0,0)});
 /* compras (C, B, S) e reparos (R) usam a mesma tela e a mesma tabela */
+const quemOp=(k,c,s,t)=>op([...new Set(D[k].map(h=>h[c]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt")).concat(D[k].some(h=>!h[c])?[["?","Sem nome informado"]]:[]),s[c],t);
 const telaHist=(k,tit,ph)=>moldura(k,tit,ph,s=>
-   `<select data-k="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
-    <select data-k="e" aria-label="Equipamento">${maqOp(k,s)}</select>
-    ${k==="compras"?`<select data-k="t" aria-label="Tipo de registro">${op(Object.entries(TIPO).filter(x=>x[0]==="C"||x[0]==="B"),s.t,"Todos os tipos")}</select>`:""}
-    <select data-k="fo" aria-label="Fornecedor">${fornOp(k,s)}</select>
-    <select data-k="rq" aria-label="Quem fez" translate="no">${op([...new Set(D[k].map(h=>h.rq).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt")).concat(D[k].some(h=>!h.rq)?[["?",TRAD("Sem nome informado")]]:[]),s.rq,TRAD("Quem fez: todos"))}</select>
-    <select data-k="a" aria-label="Ano">${op([...new Set(D[k].map(h=>h.dt.slice(0,4)).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`);
+   `<select data-m="c" aria-label="Célula">${op([...CELS].sort(),s.c,"Todas as células")}</select>
+    <select data-m="e" aria-label="Equipamento">${maqOp(k,s)}</select>
+    ${k==="compras"?`<select data-m="t" aria-label="Tipo de registro">${op(Object.entries(TIPO).filter(x=>x[0]!=="R"),s.t,"Todos os tipos")}</select>`:""}
+    <select data-m="fo" aria-label="Fornecedor">${fornOp(k,s)}</select>
+    <select data-m="sol" aria-label="Quem solicitou">${quemOp(k,"sol",s,"Quem solicitou: todos")}</select>
+    ${k==="compras"?`<select data-m="rq" aria-label="Quem fez">${quemOp(k,"rq",s,"Quem fez: todos")}</select>
+    <select data-m="og" aria-label="Origem do dado">${op(Object.entries(ORIG).filter(x=>D[k].some(h=>h.og===x[0])),s.og,"Origem: todas")}</select>`:""}
+    <select data-m="a" aria-label="Ano">${op([...new Set(D[k].map(h=>h.dt.slice(0,4)).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`);
 const TELA={
  "":()=>{$("pg").innerHTML=`<div class="capa" lang="en"><h1>Maintenance Portal SRC2</h1><p>${ehPro()?"Maintenance scheduling":"Spare parts, purchasing, quotations & maintenance scheduling"} · ZF Sorocaba 2</p></div><div class="cards">${ehPro()?"":`
   <a class="pn" href="#/materiais">${tile("materiais")}<div><h2>PartFinder</h2><p>Busca de materiais: ache a peça pelo nome que você usa e veja código AA, local e saldo.</p></div></a>
@@ -1528,10 +1555,10 @@ const TELA={
     <select data-k="fo" aria-label="Fornecedor">${fornOp("orc",s)}</select>
     <select data-k="a" aria-label="Ano">${op([...new Set(D.orc.map(h=>h.a).filter(Boolean))].sort().reverse(),s.a,"Todos os anos")}</select>`)};
 /* equipamentos que têm algum registro nesta busca, dentro da célula escolhida */
-const maqsDe=(k,o)=>k==="materiais"?[...o.m,...o.h.map(i=>D.hist[i].s)]:[o.s],naCel=(k,o,c)=>!c||(k==="materiais"?o.c.includes(c)||o.hc.includes(c):o.c===c);
+const maqsDe=(k,o)=>k==="materiais"?[...o.m,...o.h.map(i=>D.hist[i].s)]:[o.s],naCel=(k,o,c)=>!c||(k==="materiais"?o.c.includes(c)||o.hc.includes(c):noF(c,o.c));
 function maqOp(k,s){const u=new Set;for(const o of D[{materiais:"mat",orcamentos:"orc"}[k]||k])if(naCel(k,o,s.c))for(const q of maqsDe(k,o))u.add(q);
-  const L=D.maq.filter(m=>u.has(m.s)&&(!s.c||m.c===s.c)).sort((a,b)=>(a.c||"~").localeCompare(b.c||"~")||a.n.localeCompare(b.n,"pt",{numeric:true}));if(!L.some(m=>m.s===s.e))s.e="";
-  return op(L.map(m=>[m.s,(s.c?[m.n,m.s]:[m.c,m.n,m.s]).filter(Boolean).join(" · ")]),s.e,L.length?"Todos os equipamentos":"Nenhum equipamento informado")}
+  const L=D.maq.filter(m=>u.has(m.s)&&noF(s.c,m.c)).sort((a,b)=>(a.c||"~").localeCompare(b.c||"~")||a.n.localeCompare(b.n,"pt",{numeric:true}));s.e=(s.e||"").split("\n").filter(e=>L.some(m=>m.s===e)).join("\n");
+  return op(L.map(m=>[m.s,(s.c&&!s.c.includes("\n")?[m.n,m.s]:[m.c,m.n,m.s]).filter(Boolean).join(" · ")]),s.e,L.length?"Todos os equipamentos":"Nenhum equipamento informado")}
 /* filtro em que dá para escrever: o <select> continua guardando o valor (escondido) e o campo mostra só as opções que têm o que foi escrito */
 let NCB=0;
 function combo(sel){const cx=document.createElement("div"),id="cb"+NCB++;cx.className="cb";sel.replaceWith(cx);sel.hidden=true;
@@ -1552,12 +1579,39 @@ function combo(sel){const cx=document.createElement("div"),id="cb"+NCB++;cx.clas
   inp.onblur=()=>{const x=plano(inp.value),o=x&&!ul.hidden&&[...sel.options].find(o=>o.value&&plano(o.text)===x);if(o)escolhe(o.value);else{fecha();mostra()}};
   ul.onmousedown=e=>e.preventDefault();ul.onclick=e=>{const v=e.target.closest("li")?.dataset.v;if(v!==undefined)escolhe(v)};
   mostra()}
-function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="fornecedores"?`<p class="mut sm">Cadastro do SAP (MKVZ) de ${br(D.datas.fornCat)}. As compras contam as RCs da manutenção desde 01/2019.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
+/* filtro com quadradinhos, igual ao do PlanBoard: clicar no nome = só aquele; no quadradinho = soma ou tira, e a lista fica aberta.
+   O <select data-m> fica escondido só para guardar as opções */
+let FS=null;
+const fsL=()=>FS.s[FS.m]?FS.s[FS.m].split("\n"):[],fsNt=m=>m==="t"||m==="og"?"":' translate="no"';
+document.body.insertAdjacentHTML("beforeend",'<div id="fsP" role="dialog" hidden></div>');
+function quad(sel,k,s){const m=sel.dataset.m,b=document.createElement("button");b.type="button";b.className="fsb";b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");sel.hidden=true;sel.before(b);
+  sel.pinta=()=>{const v=s[m]?s[m].split("\n"):[],nm=x=>([...sel.options].find(o=>o.value===x)||{text:x}).text;b.classList.toggle("on",v.length>0);
+    b.innerHTML=`<span class="fsv">${v.length?v.map(x=>`<span${x==="?"?"":fsNt(m)}>${E(nm(x))}</span>`).join(", "):`<span>${E(sel.options[0].text)}</span>`}</span>${v.length>1?`<b>${v.length}</b>`:""}`};
+  b.onclick=()=>FS&&FS.b===b?fsFecha(true):fsAbre({sel,k,s,m,b});sel.pinta()}
+function fsFecha(foco){if(!FS)return;const b=FS.b;FS=null;$("fsP").hidden=true;$("fsP").innerHTML="";b.setAttribute("aria-expanded","false");if(foco)b.focus({preventScroll:true})}
+function fsPoe(){const b=FS.b.getBoundingClientRect(),p=$("fsP"),L=document.documentElement.clientWidth;p.style.width=Math.min(FS.m==="e"?430:300,L-16)+"px";p.style.left=Math.max(8,Math.min(b.left,L-p.offsetWidth-8))+scrollX+"px";p.style.top=b.bottom+4+scrollY+"px"}
+function fsMarca(){const v=fsL();$("fsP").querySelectorAll(".fsr").forEach(r=>{const x=r.dataset.fv,on=x?v.includes(x):!v.length;r.classList.toggle("on",on);const c=r.querySelector("input");if(c)c.checked=on;r.querySelector("button").setAttribute("aria-pressed",on)})}
+function fsAbre(f){fsFecha();FS=f;const O=[...f.sel.options].map(o=>[o.value,o.text]),p=$("fsP"),nt=fsNt(f.m);p.setAttribute("aria-label",TRAD(f.sel.getAttribute("aria-label")));
+  p.innerHTML=`<div class="fsh">Clique no nome para ver só ele, ou marque os quadradinhos para ver vários.</div>${O.length>15?'<input type="search" id="fsQ" placeholder="Buscar na lista" aria-label="Buscar na lista" autocomplete="off">':""}<div class="fsl">${O.map(([v,l])=>`<div class="fsr" data-fv="${E(v)}"><button type="button"${v&&v!=="?"?nt:""}>${E(l)}</button>${v?`<label title="Marcar junto com outros"><input type="checkbox" aria-label="${E(TRAD("Marcar junto com outros")+": "+TRAD(l))}" translate="no"></label>`:""}</div>`).join("")}<div class="fsz" hidden>Nada encontrado na lista</div></div>`;
+  p.hidden=false;f.b.setAttribute("aria-expanded","true");fsMarca();fsPoe();const q=$("fsQ"),o=p.querySelector(".fsr.on"),l=p.querySelector(".fsl");
+  if(q&&matchMedia("(pointer:fine)").matches)q.focus({preventScroll:true});else o?.querySelector("button").focus({preventScroll:true});if(o&&o.offsetTop>l.clientHeight-40)l.scrollTop=o.offsetTop-60}
+function fsPoeValor(l){const{s,m,k,sel}=FS,ord=[...sel.options].map(o=>o.value);s[m]=l.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b)).join("\n");s.n=40;
+  if(m==="c"){const e=document.querySelector("[data-m=e]");e.innerHTML=maqOp(k,s);e.pinta()}sel.pinta();fsMarca();res(k);fsPoe()}
+$("fsP").addEventListener("click",e=>{const b=e.target.closest(".fsr button");if(!b)return;const v=b.parentNode.dataset.fv;fsPoeValor(v?[v]:[]);fsFecha(true)});
+$("fsP").addEventListener("change",e=>{const r=e.target.closest(".fsr");if(!r)return;const v=r.dataset.fv,l=fsL().filter(x=>x!==v);if(e.target.checked)l.push(v);fsPoeValor(l)});
+$("fsP").addEventListener("input",e=>{if(e.target.id!=="fsQ")return;const q=plano(e.target.value);let t=0;$("fsP").querySelectorAll(".fsr").forEach(r=>{const on=!q||(!!r.dataset.fv&&plano(r.textContent).includes(q));r.hidden=!on;if(on)t++});$("fsP").querySelector(".fsz").hidden=t>0});
+$("fsP").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();return fsFecha(true)}const rs=[...$("fsP").querySelectorAll(".fsr:not([hidden])")];
+  if(e.target.id==="fsQ"&&e.key==="Enter"){e.preventDefault();const v=rs.filter(r=>r.dataset.fv);if(v.length&&e.target.value.trim())v[0].querySelector("button").click();return}
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();const i=rs.indexOf(e.target.closest(".fsr")),n=rs[i<0?0:i+(e.key==="ArrowDown"?1:-1)],c=e.target.type==="checkbox"&&n?.querySelector("input");if(n)(c||n.querySelector("button")).focus();else if(i===0)$("fsQ")?.focus()});
+document.addEventListener("pointerdown",e=>{if(FS&&!e.target.closest("#fsP")&&!FS.b.contains(e.target))fsFecha()});
+$("fsP").addEventListener("focusout",e=>{if(FS&&e.relatedTarget&&!e.relatedTarget.closest("#fsP")&&!FS.b.contains(e.relatedTarget))fsFecha()});
+addEventListener("resize",()=>{if(FS)fsPoe()});addEventListener("hashchange",()=>fsFecha());
+function moldura(k,tit,ph,fil){const s=S[k];$("pg").innerHTML=`${h1(k,tit)}${k==="compras"&&D.datas.comprasSap?`<p class="mut sm">Compras do SAP atualizadas em ${br(D.datas.comprasSap)}.</p>`:""}${k==="compras"?'<p class="mut sm">Requisição: ainda sem pedido. Baixo valor: pedido abaixo de R$ 2.000 no total.</p>':""}${k==="fornecedores"?`<p class="mut sm">Cadastro do SAP (MKVZ) de ${br(D.datas.fornCat)}. As compras contam as RCs da manutenção desde 01/2019.</p>`:""}${k==="reparos"&&D.datas.reparos?`<p class="mut sm">Reparos atualizados em ${br(D.datas.reparos)}.</p>`:""}${k==="materiais"?'<p class="mut sm">Busca de materiais por nome popular, modelo, código AA, célula ou equipamento.</p>':""}${k==="orcamentos"?'<p class="mut sm">A busca olha o nome do arquivo e da pasta, não o conteúdo. Para abrir, copie o caminho e cole no Explorador de Arquivos.</p>':""}
   <div class="busca"><input id="q" type="search" placeholder="${ph}" aria-label="${tit}" autocomplete="off" value="${E(s.q)}"></div><div class="fil">${fil(s)}<button class="lnk" id="lim">Limpar</button></div>${k==="materiais"?plSw():""}<div class="info" id="inf" aria-live="polite"></div><div id="rs"></div>`;
   let tm;$("q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{s.q=e.target.value;s.n=40;res(k)},140)};
   document.querySelectorAll("[data-k]").forEach(x=>x.onchange=()=>{s[x.dataset.k]=x.type==="checkbox"?x.checked:x.value;s.n=40;if(x.dataset.k==="c"){const e=document.querySelector("[data-k=e]");e.innerHTML=maqOp(k,s);e.mostra()}if(x.dataset.k==="p"){const e=document.querySelector("[data-k=l]");e.innerHTML=cidOp(s);e.mostra()}res(k)});
-  document.querySelectorAll("select[data-k]").forEach(combo);
-  $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",fo:"",d:"",s:false,ct:"",p:"",l:"",o:"",b:"",g:"",m:"",u:false,rq:"",n:40});TELA[k]();$("q").focus()};
+  document.querySelectorAll("select[data-k]").forEach(combo);fsFecha();document.querySelectorAll("select[data-m]").forEach(x=>quad(x,k,s));
+  $("lim").onclick=()=>{Object.assign(s,{cl:"",q:"",c:"",e:"",t:"",a:"",fo:"",d:"",s:false,ct:"",p:"",l:"",o:"",b:"",g:"",m:"",u:false,rq:"",sol:"",og:"",n:40});TELA[k]();$("q").focus()};
   if($("plSw"))$("plSw").onclick=()=>{PLON=!PLON;s.n=40;try{localStorage.setItem("pfPlanta",PLON?"1":"")}catch(_){}$("plSw").setAttribute("aria-checked",PLON);$("plSw").previousElementSibling.className=PLON?"":"on";$("plSw").nextElementSibling.className=PLON?"on":"";res(k)};
   res(k);if(matchMedia("(hover:hover)").matches)$("q").focus()}
 
@@ -1566,11 +1620,11 @@ function achar(k){if(k==="fornecedores")return filtraForn(S[k]);const s=S[k],r=l
   if(!L.length&&r.termos.length>1){const T=r.termos,nm=t=>t.maq?"a máquina "+t.maq.s:t.cel?"a célula "+t.cel.join(" ou "):t.cod?"o código "+t.cod.toUpperCase():`“${limpo(t.dir||t.pal)}”`;
     for(const x of[...T].sort((a,b)=>!!(b.maq||b.cel)-!!(a.maq||a.cel))){const U=T.filter(t=>t!==x);L=filtrar(k,s,U);if(L.length){r.termos=U;r.parcial=`Nada com todas as palavras. Mostrando sem ${nm(x)}`;break}}}
   return{L,r}}
-function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).includes(s.e);let L;
+function filtrar(k,s,termos){const r={termos},eq=o=>!s.e||maqsDe(k,o).some(q=>noF(s.e,q));let L;
   if(k==="materiais"){const cs=m=>m.c.concat(m.hc);L=D.mat.filter(m=>eq(m)&&(!s.c||cs(m).includes(s.c))&&(!s.t||m.g===s.t)&&(!s.d||m.dp.has(s.d))&&(!s.fo||m.fk.has(s.fo))&&(!s.s||m.ok))
       .map(m=>[m,nota(m,r.termos,(o,q)=>o.m.includes(q.s)?20:o.h.some(i=>D.hist[i].s===q.s)?12:o.c.includes(q.c)?6:0,cs)]).filter(x=>x[1]);
     L.sort((a,b)=>b[1]-a[1]||b[0].ok-a[0].ok||a[0].d.localeCompare(b[0].d,"pt"))}
-  else if(k==="compras"||k==="reparos"){L=D[k].filter(h=>eq(h)&&(!s.rq||(h.rq||"?")===s.rq)&&(!s.c||h.c===s.c)&&(!s.t||h.tp===s.t||s.t==="C"&&h.tp==="S")&&(!s.a||h.dt.startsWith(s.a))&&(!s.fo||h.fk===s.fo)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
+  else if(k==="compras"||k==="reparos"){L=D[k].filter(h=>eq(h)&&noF(s.rq,h.rq||"?")&&noF(s.sol,h.sol||"?")&&noF(s.og,h.og)&&noF(s.c,h.c)&&noF(s.t,h.tc)&&noF(s.a,h.dt.slice(0,4))&&noF(s.fo,h.fk)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].dt.localeCompare(a[0].dt))}
   else{L=D.orc.filter(h=>eq(h)&&(!s.c||h.c===s.c)&&(!s.a||h.a===s.a)&&(!s.fo||h.fk===s.fo)).map(h=>[h,nota(h,r.termos,(o,q)=>o.s===q.s?20:0,o=>[o.c])]).filter(x=>x[1]);L.sort((a,b)=>b[0].a.localeCompare(a[0].a)||a[0].f.localeCompare(b[0].f,"pt"))}
   return L.map(x=>x[0])}
 const semEq=s=>{const c=MQ.get(s.e).c,n=c?D.mat.filter(m=>naCel("materiais",m,c)&&!maqsDe("materiais",m).some(q=>MQ.get(q)?.c===c)).length:0;return n?`<br>Outras ${n} peças da célula ${E(c)} não têm equipamento informado; para ver, escolha só a célula.`:""};
@@ -1578,14 +1632,14 @@ function res(k){const s=S[k],{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["mat
   $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}${k==="materiais"&&s.e?semEq(s):""}`;
   if(k==="materiais"&&PLON&&L.length)return resPlanta(L,r);
   $("rs").innerHTML=(L.length?({fornecedores:V=>tabF(V,r.termos),materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k]||(V=>`<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos)}</div>`))(V):
-    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.fo||s.d||s.s||s.p||s.l||s.b||s.o||s.g||s.m||s.u||s.rq||s.ct?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
+    `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.fo||s.d||s.s||s.p||s.l||s.b||s.o||s.g||s.m||s.u||s.rq||s.sol||s.og||s.ct?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
   if($("mais"))$("mais").onclick=()=>{s.n+=80;res(k)}}
 const saldo=m=>{const kb=m.k.length?`${m.kq} no Kanban`:"",sp=m.s.length?`${m.sq} no SAP`:"";return`<span class="${m.ok?"t":"z"}">${[m.ct&&m.ct.vale?`${nBr(m.ct.q)} na contagem`:"",kb,sp].filter(Boolean).join(" · ")||"Sem saldo"}</span>`};
 function matHtml(m,T){const loc=[...new Map([...m.k.map(k=>k[1]),...m.s.map(s=>s[2])].filter(Boolean).map(ende).map(x=>[plano(x).replace(/\b0+(?=\d)/g,""),x])).values()];
   return`<div class="it pn"><button data-m="${D.mat.indexOf(m)}" aria-expanded="false"><span class="nm">${marca(m.d,T)}</span><span class="qt">${saldo(m)}</span>
   <span class="ln"><span class="aa">${E(m.a||"Sem código AA")}</span>${m.f?`<span>${E(m.f)}</span>`:""}<span>${E(loc.slice(0,2).join(" | ")||"Sem local cadastrado")}</span>${m.c.length?`<span>Células: ${E(m.c.slice(0,5).join(", "))}</span>`:""}</span></button></div>`}
-const tabH=(L,T)=>`<table><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Quem fez</th><th>Fornecedor</th><th>Contato do fornecedor</th><th>Qtd.</th>${veValor()?"<th>Valor total</th>":""}<th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tp]}</span></td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td translate="no">${E(h.rq)}</td><td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td class="sm">${contH(h.fo)}</td><td>${E(h.q)}</td>${veValor()?`<td class="n">${E(h.v||"não informado")}</td>`:""}<td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
+const tabH=(L,T)=>`<table class="th"><tr><th>Data</th><th>Item</th><th>Máquina</th><th>Quem solicitou</th>${L.some(h=>h.tp!=="R")?"<th>Quem fez</th>":""}<th>Fornecedor</th><th>Contato do fornecedor</th><th>Qtd.</th>${veValor()?"<th>Valor total</th>":""}<th>RC / PO</th></tr>${L.map(h=>`<tr><td class="n">${br(h.dt)}<br><span class="mut">${TIPO[h.tc]}</span>${h.og?`<span class="mut sm og">${ORIG[h.og]}</span>`:""}</td><td>${marca(h.d,T)}<br><span class="mut">${E(h.st)}${h.aa.length?" · "+E(h.aa.join(", ")):""}</span></td><td>${E(h.c)}<br><span class="mut">${E([h.s,h.mq].filter(Boolean).join(" · "))}</span></td><td translate="no">${E(h.sol)}</td>${L.some(h=>h.tp!=="R")?`<td translate="no">${E(h.rq)}</td>`:""}<td>${E(h.fo)}${h.nr?`<br><span class="mut">Orç. ${E(h.nr)}</span>`:""}</td><td class="sm">${contH(h.fo)}</td><td>${E(h.q)}</td>${veValor()?`<td class="n">${E(h.v||"não informado")}</td>`:""}<td>${E(h.rc)}${h.po?"<br>"+E(h.po):""}</td></tr>`).join("")}</table>`;
 /* ---------- PartFinder na planta (mapa de calor por célula) ----------
    O desenho é o mesmo do PlanBoard: vem de config/planta {j:JSON}, atrás do login, nunca neste arquivo. */
 let PLT=null,PLON=false;try{PLON=localStorage.getItem("pfPlanta")==="1"}catch(_){}
@@ -1742,8 +1796,12 @@ async function juntaParte(r){const T=r.compras?"S":"R",F=await conecta(),d=semBa
   for(const i of entra){const h=r.hist[i],n=hist.length,q=T==="S"&&mq.get(h[8]);if(q){h[9]=h[9]||q.c;h[10]=q.n}if(r.val.x[i])x[n]=r.val.x[i];v.push(r.val.v[i]);hist.push(h);for(const a of h[3])por.get(a)?.h.push(n)}
   for(const[k,L]of Object.entries(r.forn)){const a=(d.forn||={})[k]||[];d.forn[k]=[...L,...a.filter(c=>!L.some(y=>y[0]===c[0]))].slice(0,3)}
   /* quem fez as compras antigas: só vale se a lista bater com a que está no ar */
-  if(r.quem){const A=hist.filter(h=>h[0]==="C"||h[0]==="B");if(A.length===r.quem.length&&A.every((h,i)=>h[5]===r.quem[i][0]&&h[6]===r.quem[i][1]))A.forEach((h,i)=>h[15]=r.quem[i][2])}
+  if(r.quem){const A=hist.filter(h=>h[0]==="C"||h[0]==="B");if(A.length===r.quem.length&&A.every((h,i)=>h[5]===r.quem[i][0]&&h[6]===r.quem[i][1]))A.forEach((h,i)=>{h[17]=r.quem[i][2];h[15]=r.quem[i][3]||"";h[18]=r.quem[i][4]||0})}
   if(r.cat){d.cat=r.cat;d.cats=r.cats||{};d.datas.fornCat=r.datacat}
+  /* tipo de cada compra. O total do pedido vem do SAP (r.pv: 1 = baixo valor); sem ele, vale a soma do que está aqui. Só o tipo fica gravado, não o valor */
+  if(T==="S"){const sm=new Map,nv=t=>/^(R\$ ?)?[\d.]*\d(,\d+)?$/.test(t)?+t.replace(/[^\d,]/g,"").replace(",","."):t?1e9:0,pv=r.pv||{};
+    hist.forEach((h,i)=>{const p=h[0]!=="R"&&poDe(h[6]);if(p)sm.set(p,(sm.get(p)||0)+nv(String(v[i]||"").trim()))});
+    hist.forEach(h=>{if(h[0]==="R")return;const p=poDe(h[6]),t=sm.get(p);h[15]=h[15]||"";h[16]=!p?h[0]==="B"?"b":"r":(p in pv?pv[p]:h[0]==="B"||t>0&&t<2000)?"b":"p"})}
   d.hist=hist;d.val={...d.val,v,x};d.datas[T==="S"?"comprasSap":"reparos"]=r.data;return d}
 /* grava em blocos no espaço que não está em uso e só depois troca o "meta": quem estiver lendo não pega dado pela metade */
 async function enviar(f){if(!f)return;$("st").textContent="Conferindo o arquivo…";try{let d=await abrir(await f.arrayBuffer());if(d.reparos||d.compras)d=await juntaParte(d);if(!d.mat||!d.hist||d.mat.length<1000)throw new Error("o arquivo não parece ser o dados.json.gz");
