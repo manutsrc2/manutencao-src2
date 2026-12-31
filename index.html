@@ -489,9 +489,6 @@ Todas¦All
 Contas da manutenção¦Maintenance accounts
 Outras contas¦Other accounts
 Manutenção e outras¦Maintenance and others
-Só contas razão da manutenção.¦Maintenance G/L accounts only.
-# registros de outras contas ficaram de fora.¦# records from other accounts were left out.
-# registros sem conta razão entram.¦# records without a G/L account are included.
 Conta razão da manutenção¦Maintenance G/L account
 Conta razão de outra área¦Another area's G/L account
 Conta razão¦G/L account
@@ -1714,9 +1711,8 @@ const porValor=()=>veValor()&&MET==="v";
 const ctN=c=>D.contas?.[c]||"",contasU=L=>{const n=new Map;for(const h of L)if(h.ct)n.set(h.ct,(n.get(h.ct)||0)+1);return[...n].sort((a,b)=>b[1]-a[1]).map(([c])=>[c,c+(ctN(c)?" · "+ctN(c):"")])};
 /* verde: conta da manutenção; vermelho: saiu por conta de outra área; sem conta, sem cor */
 const ctCor=c=>!c||!D.cman?"":D.cman.includes(c)?"ctS":"ctF";
-/* estatísticas e planta: conta de outra área fica fora, a não ser que a pessoa escolha a conta no filtro; sem conta entra e a tela avisa */
-const ctG=h=>!h.ct?"?":ctCor(h.ct)==="ctF"?"F":"S",soMan=L=>S.compras.cm||S.compras.cr||!D.cman?L:L.filter(h=>ctG(h)!=="F"),
-  notaCt=(L,M)=>{const f=L.length-M.length,q=M.filter(h=>!h.ct).length;return S.compras.cm||S.compras.cr||!D.cman?"":`<span>Só contas razão da manutenção.</span>${f?` <span>${f} registros de outras contas ficaram de fora.</span>`:""}${q?` <span>${q} registros sem conta razão entram.</span>`:""}`};
+/* filtro Área da conta: S = manutenção, F = outra área, ? = sem conta. A estatística soma tudo; quem quiser separar usa o filtro */
+const ctG=h=>!h.ct?"?":ctCor(h.ct)==="ctF"?"F":"S";
 const celCC=c=>Object.keys(D.ccm?.cel||{}).filter(k=>D.ccm.cel[k].includes(c)).sort(),ccRot=c=>{const L=celCC(c);return ccF(c)+(L.length?" · "+L.join(", "):"")};
 /* sw = interruptor Lista/Planta, igual ao do PartFinder */
 const cpBarra=()=>`<div class="cpb"><button type="button" class="bt" id="cpE" aria-expanded="${EST}" aria-controls="est">${EST?"Esconder estatísticas":"Ver estatísticas"}</button>${veValor()?`<span class="seg" role="group" aria-label="Medir por"><button type="button" data-met="v" aria-pressed="${MET==="v"}">Valor</button><button type="button" data-met="q" aria-pressed="${MET!=="v"}">Quantidade</button></span>`:""}${plSw(CCPL)}</div><div id="est"></div>`;
@@ -1836,7 +1832,7 @@ const semEq=s=>{const c=MQ.get(s.e).c,n=c?D.mat.filter(m=>naCel("materiais",m,c)
 function res(k){const s=S[k],nf=Object.entries(s).filter(([c,v])=>v&&!["q","n","or","cl","de","ate"].includes(c)).length;if($("fiN")){$("fiN").textContent=nf||"";$("fiN").hidden=!nf;$("fiB").classList.toggle("on",nf>0)}const{L,r}=achar(k),V=L.slice(0,s.n),nm={materiais:["material","materiais"],compras:["registro","registros"],reparos:["registro","registros"],fornecedores:["fornecedor","fornecedores"],orcamentos:["arquivo","arquivos"]}[k];
   $("inf").innerHTML=`<b>${L.length.toLocaleString("pt-BR")}</b> ${nm[L.length===1?0:1]}${r.parcial?". <b>"+E(r.parcial)+"</b>":""}${r.notas.length?". "+r.notas.map(E).join(". ")+".":""}${k==="materiais"&&s.e?semEq(s):""}`;
   if(k==="materiais"&&PLON&&L.length)return resPlanta(L,r);
-  if(k==="compras"){const M=soMan(L),nt=notaCt(L,M);estat(M);if(EST&&nt)$("est").insertAdjacentHTML("afterbegin",`<p class="mut sm" style="margin:0 0 8px">${nt}</p>`);if(CCPL&&M.length){if(nt)$("inf").insertAdjacentHTML("beforeend",`. ${nt}`);return resCC(M,r)}}
+  if(k==="compras"){estat(L);if(CCPL&&L.length)return resCC(L,r)}
   $("rs").innerHTML=(L.length?({fornecedores:V=>tabF(V,r.termos),materiais:V=>V.map(m=>matHtml(m,r.termos)).join(""),orcamentos:V=>`<div class="pn tb" style="padding:4px 16px"><table><tr><th>Arquivo</th><th>Máquina</th><th>Ano</th><th></th></tr>${V.map(o=>`<tr><td>${marca(o.f,r.termos)}</td><td>${E([o.c,o.s,o.mq].filter(Boolean).join(" · "))}</td><td>${E(o.a)}</td><td class="n"><button class="lnk" data-cp="${E(o.p+"\\"+o.f)}">Copiar caminho</button></td></tr>`).join("")}</table></div>`}[k]||(V=>`${k==="compras"&&D.cman?`<p class="mut sm lgc"><span><i class="s"></i><span>Conta razão da manutenção</span></span><span><i class="f"></i><span>Conta razão de outra área</span></span></p>`:""}<div class="pn tb" style="padding:4px 16px">${tabH(V,r.termos,s)}</div>`))(V):
     `<div class="pn" style="padding:20px"><b>Nada encontrado.</b><p class="mut">Tente menos palavras, só o modelo da peça${k==="materiais"?" ou o nome que está na etiqueta. ":". "}${s.c||s.e||s.t||s.a||s.fo||s.d||s.s||s.p||s.l||s.b||s.o||s.g||s.m||s.u||s.rq||s.sol||s.og||s.cc||s.cr||s.cm||s.de||s.ct?"Há filtros ligados: use Limpar para tirar.":""}</p>${k==="materiais"&&plano(s.q)?`<p style="margin-top:10px"><button class="lnk" id="novo">Cadastrar “${E(s.q.trim())}” como nome popular</button></p>`:""}</div>`)+(L.length>s.n?`<p style="margin-top:12px"><button class="bt" id="mais">Mostrar mais</button></p>`:"");
   if($("novo"))$("novo").onclick=()=>{NOVO=s.q.trim();location.hash="#/nomes"};
